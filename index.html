@@ -56,7 +56,7 @@ const WEEKLY_DATA = {
       "셋째로, 신앙은 타협이 아니라 단절(버림)에서 올바르게 설 수 있음을 알아야 합니다."
     ],
     conclusion: "머뭇머뭇하는 것은 하나님도 세상도 포기하지 못하는 것에서 오는 것입니다. 주인이 누구인지를 분명히 알고 구별과 분별을 잘해 타협을 물리치고 결단하여 복을 누리는 성도들이 되시기를 축원합니다.",
-    // 서울방화예배당 금주 예배별 말씀
+    // 서울방화예배당 예배별 말씀 (주일 날짜는 serviceSermonsTitle에서 표기)
     banghwaSermons: [
       { service: "주일 1부 (오전 6:30)", title: "그늘진 땅에 큰 빛으로", scripture: "사 9:1~7", preacher: "임동훈 목사" },
       { service: "주일 2·3부 (오전 8:30 / 10:30)", title: "짬뽕 신앙", scripture: "왕상 18:20~21", preacher: "이상문 목사" },
@@ -65,7 +65,7 @@ const WEEKLY_DATA = {
       { service: "수요 1부 (오전 11:00)", title: "정한 날", scripture: "말 4:1~3", preacher: "이상문 목사" },
       { service: "수요 2부 (오후 8:00)", title: "기억하라", scripture: "말 4:4~6", preacher: "이상문 목사" }
     ],
-    // 김포운양예배당 금주 예배별 말씀
+    // 김포운양예배당 예배별 말씀
     unyangSermons: [
       { service: "주일 1·2·3부 (7:30 / 9:30 / 11:30)", title: "짬뽕 신앙", scripture: "왕상 18:20~21", preacher: "이상문 목사" },
       { service: "주일 4부 젊은세대 (오후 1:30)", title: "바울을 통해서", scripture: "행 26:11~15", preacher: "남기호 목사" },
@@ -92,7 +92,7 @@ const WEEKLY_DATA = {
     ]
   },
 
-  // 4. 금주 교회 소식
+  // 4. 교회 소식 (11/29 주보 기준)
   news: [
     { category: "예배", title: "오늘 저녁예배는 두란노선교회 헌신예배로 드립니다 (저녁 8시)", detail: "파송 7곳, 협력 40여 곳에 선교헌금을 보냅니다. 매월 일정액의 선교헌금을 개인별·가족별로 드려 주세요. (선교지 모터킹 300만원, 우물파주기 500만원, 예배당건축 3천만원 후원 계속 진행 중)" },
     { category: "예배", title: "이번 주 수요예배 및 목초파성회 안내", detail: "수요 1부(오전 11시)는 운양예배당 연합예배, 수요 2부(오후 8시)는 방화예배당에서 드립니다. (운양은 영상 송출, 목초파성회는 부흥회로 드립니다)" },
@@ -269,7 +269,7 @@ const POSTERS_DATA = [
     campus: "unyang",
     campusLabel: "김포운양예배당",
     badge: "새말 새초를 위한 부흥회",
-    status: "12/3(목)~5(토) · 오늘 개막",
+    status: "12/3(목)~5(토) · 개막",
     title: "은혜로 닫고,\n기적으로 여는 새 날",
     topic: "",
     scripture: "신실하신 하나님의 손길을 기억하라! (신 11:2)",
@@ -1238,13 +1238,13 @@ const MEDIA_CONFIG = {
               </div>
             </div>
 
-            <!-- 우측: 금주 설교 스포트라이트 카드 -->
+            <!-- 우측: 주일 설교 스포트라이트 카드 -->
             <div class="lg:col-span-5">
               <div class="bg-white text-slate-800 rounded-3xl p-6 shadow-2xl border border-white/40 relative overflow-hidden">
                 <div class="absolute top-0 left-0 right-0 h-1.5 bg-logo-gradient"></div>
                 <div class="flex items-center justify-between gap-2 mb-3">
                   <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-duranno-50 text-duranno-600 text-sm font-extrabold border border-duranno-100">
-                    <span class="text-star-orange">✦</span> <span data-bind="sermon.badge">금주 주일예배 말씀</span>
+                    <span class="text-star-orange">✦</span> <span data-bind="sermon.badge">11월 29일 주일예배 말씀</span>
                   </span>
                 </div>
                 <p class="text-sm font-bold text-star-orange mb-1">
@@ -1304,7 +1304,7 @@ const MEDIA_CONFIG = {
               </div>
             </button>
 
-            <!-- 카드 3: 예배·금주설교 -->
+            <!-- 카드 3: 예배·주일 설교 -->
             <button type="button" onclick="navigateTo('worship')" class="group text-left bg-white rounded-3xl p-6 border border-duranno-100 shadow-sm hover:shadow-md hover:border-duranno-300 transition flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between mb-4">
@@ -1823,7 +1823,7 @@ const MEDIA_CONFIG = {
               <!-- 설교 제목 및 설교자 헤더 -->
               <div class="pb-4 border-b border-duranno-100">
                 <div class="flex flex-wrap items-center gap-2 mb-2">
-                  <span class="px-3 py-1 rounded-full bg-duranno-600 text-white text-sm font-bold" data-bind="sermon.badge">금주 주일예배 말씀</span>
+                  <span class="px-3 py-1 rounded-full bg-duranno-600 text-white text-sm font-bold" data-bind="sermon.badge">11월 29일 주일예배 말씀</span>
                   <span class="text-sm font-extrabold text-star-orange" data-bind="sermon.scripture">열왕기상 18:20~21</span>
                   <span class="text-sm text-slate-500 font-medium">· <span data-bind="sermon.preacher">이상문 담임목사</span></span>
                 </div>
@@ -1833,7 +1833,7 @@ const MEDIA_CONFIG = {
               <!-- 성경 본문 말씀 카드 -->
               <div class="bg-gradient-to-br from-duranno-800 to-duranno-600 text-white rounded-2xl p-5 sm:p-6 shadow-sm">
                 <div class="flex items-center justify-between gap-2 mb-2.5">
-                  <span class="text-sm font-extrabold text-star-gold tracking-wider">✦ 오늘의 성경 본문</span>
+                  <span class="text-sm font-extrabold text-star-gold tracking-wider">✦ 11/29 주일 성경 본문</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-sm font-extrabold text-white" data-bind="sermon.scripture">열왕기상 18:20~21</span>
                 </div>
                 <p class="text-sm sm:text-base leading-relaxed text-duranno-50 font-medium" data-bind="sermon.scriptureText"></p>
