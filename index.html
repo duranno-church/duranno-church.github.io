@@ -559,7 +559,7 @@ const MEDIA_CONFIG = {
       background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
       background-size: 22px 22px;
     }
-    /* 홈 히어로 배경 슬라이드쇼: 1초마다 부드럽게 교차 페이드 */
+    /* 홈 히어로 배경 슬라이드쇼: 4초마다 부드럽게 교차 페이드 */
     .hero-slide {
       position: absolute;
       inset: 0;
@@ -3439,9 +3439,9 @@ const MEDIA_CONFIG = {
     }
 
     // ==================== 홈 히어로 배경 슬라이드쇼 ====================
-    /* 교회 사진 9장(운양 6 + 방화 3)이 1초마다 교차 페이드로 넘어갑니다.
+    /* 교회 사진 9장(운양 6 + 방화 3)이 4초마다 교차 페이드로 넘어갑니다.
        타이머는 하나만 유지하고(중복 방지), 홈 화면이 보일 때만 돌립니다. */
-    const HERO_SLIDE_INTERVAL = 1000;
+    const HERO_SLIDE_INTERVAL = 4000;
     let heroSlideTimer = null;
     let heroSlideIndex = 0;
 
