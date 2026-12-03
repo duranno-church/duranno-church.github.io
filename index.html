@@ -514,6 +514,46 @@ const MEDIA_CONFIG = {
     }
   }
 };
+
+/* =========================================================================
+   ★ [행사 사진 앨범 데이터 구역] ★
+   - '소식·나눔 → 행사 사진' 탭에 보이는 행사별 사진 앨범입니다.
+   - 행사 사진을 올리는 방법은 딱 세 단계입니다. HTML은 더 고칠 필요가 없습니다.
+       ① 사진 파일을 `assets/events/행사폴더/` 안에 넣습니다.
+          (예: assets/events/2026-12-revival/01.jpg · 휴대폰 사진은 가로 1600px 정도면 충분합니다)
+       ② 아래 EVENT_PHOTOS_DATA 배열 **맨 앞**에 앨범 한 덩어리를 추가합니다. (최신 행사가 위로)
+       ③ 저장하고 배포하면 앨범 카드·썸네일·크게 보기가 자동으로 만들어집니다.
+   - campus 값: 'all'(두 예배당 함께) · 'banghwa'(서울방화) · 'unyang'(김포운양)
+   - 아직 실제 행사 사진이 없으므로 이 배열은 비어 있습니다. 사진이 준비되면 아래
+     주석 처리된 형식을 그대로 복사해 채우면 됩니다.
+   ========================================================================= */
+const EVENT_PHOTOS_DATA = [
+  /*
+  {
+    id: 'revival-2026-12',                               // 겹치지 않는 영문·숫자 이름
+    title: '2026년 12월 동계 부흥성회',                   // 앨범 제목
+    date: '2026-12-03 ~ 12-05',                          // 행사 날짜 (화면에 그대로 표시)
+    campus: 'unyang',                                    // 'all' | 'banghwa' | 'unyang'
+    campusLabel: '김포운양예배당',
+    desc: '새말 새초를 위한 부흥성회 · 강사 김동기 목사',   // 한 줄 설명
+    photos: [
+      { file: 'assets/events/2026-12-revival/01.jpg', caption: '첫째 날 저녁집회' },
+      { file: 'assets/events/2026-12-revival/02.jpg', caption: '기도하는 성도들' }
+    ]
+  }
+  */
+];
+
+/* 행사 사진이 아직 없는 동안 보여 줄 '사진 준비 중' 예정 카드 (실제 일정 기준) */
+const EVENT_PHOTO_UPCOMING = [
+  {
+    title: '2026년 12월 동계 부흥성회',
+    date: '12/3(목) ~ 12/5(토)',
+    campus: 'unyang',
+    campusLabel: '김포운양예배당',
+    note: '새말 새초를 위한 부흥성회 · 강사 김동기 목사 · 저녁 8시 / 새벽 5시 30분'
+  }
+];
 </script>
 <!-- =================== ★ [매주 수정 구역 끝] ★ =================== -->
 
@@ -898,6 +938,13 @@ const MEDIA_CONFIG = {
                   <span class="block text-sm font-medium text-slate-500 leading-snug">성도들이 운영하는 사업장</span>
                 </span>
               </button>
+              <button type="button" role="menuitem" class="nav-drop-link" onclick="navGo('news','hubPanel-events',{hub:'events'})">
+                <span class="nav-drop-mark" aria-hidden="true">📷</span>
+                <span class="min-w-0">
+                  <span class="block font-extrabold text-duranno-800 leading-snug">행사 사진</span>
+                  <span class="block text-sm font-medium text-slate-500 leading-snug">행사별 사진 앨범 · 방화·운양</span>
+                </span>
+              </button>
             </div>
           </div>
         </div>
@@ -1145,6 +1192,10 @@ const MEDIA_CONFIG = {
             <button type="button" onclick="navGo('news','hubPanel-business',{hub:'business'})" class="w-full text-left px-3.5 py-2.5 rounded-lg bg-white hover:bg-duranno-50 text-slate-700 border border-duranno-100">
               <span class="font-extrabold text-duranno-800">· 가족 사업장</span>
               <span class="block text-sm font-medium text-slate-500">성도들이 운영하는 사업장</span>
+            </button>
+            <button type="button" onclick="navGo('news','hubPanel-events',{hub:'events'})" class="w-full text-left px-3.5 py-2.5 rounded-lg bg-white hover:bg-duranno-50 text-slate-700 border border-duranno-100">
+              <span class="font-extrabold text-duranno-800">· 행사 사진</span>
+              <span class="block text-sm font-medium text-slate-500">행사별 사진 앨범 · 방화·운양</span>
             </button>
             </div>
           </div>
@@ -1429,7 +1480,7 @@ const MEDIA_CONFIG = {
                   <span class="text-sm font-extrabold text-duranno-600 group-hover:translate-x-1 transition">바로가기 →</span>
                 </div>
                 <h3 class="font-display text-xl font-black text-duranno-800 mb-1.5">소식 · 봉사자 · 동아리</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">주간 교회 소식, 다음 주 봉사자·대표기도, 12월 릴레이 기도표, 동아리·가족사업장</p>
+                <p class="text-sm text-slate-600 leading-relaxed">주간 교회 소식, 행사 사진 앨범, 다음 주 봉사자·대표기도, 12월 릴레이 기도표, 동아리·가족사업장</p>
               </div>
             </button>
 
@@ -2256,6 +2307,7 @@ const MEDIA_CONFIG = {
             </div>
             <div class="flex flex-wrap gap-1.5">
               <button type="button" id="hubTab-news" onclick="switchHubTab('news')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-600 text-white transition">11/29 교회 소식</button>
+              <button type="button" id="hubTab-events" onclick="switchHubTab('events')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-50 text-slate-700 hover:bg-duranno-100 transition">행사 사진</button>
               <button type="button" id="hubTab-volunteers" onclick="switchHubTab('volunteers')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-50 text-slate-700 hover:bg-duranno-100 transition">다음 주 봉사자·대표기도</button>
               <button type="button" id="hubTab-relay" onclick="switchHubTab('relay')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-50 text-slate-700 hover:bg-duranno-100 transition">월간 릴레이 기도표</button>
               <button type="button" id="hubTab-clubs" onclick="switchHubTab('clubs')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-50 text-slate-700 hover:bg-duranno-100 transition">동아리 안내</button>
@@ -2362,6 +2414,47 @@ const MEDIA_CONFIG = {
               <div class="p-4 rounded-2xl bg-duranno-50 border border-duranno-100"><p class="font-black text-duranno-800 text-sm">Springs 스프링스 수학학원</p><p class="text-slate-600 mt-1">강민조, 오새봄 집사 · 장기동 1616, 제이타워 502호</p></div>
               <div class="p-4 rounded-2xl bg-duranno-50 border border-duranno-100"><p class="font-black text-duranno-800 text-sm">진 금속</p><p class="text-slate-600 mt-1">이택근 장로 · 금속 창호 공사</p></div>
               <div class="p-4 rounded-2xl bg-duranno-50 border border-duranno-100"><p class="font-black text-duranno-800 text-sm">잘되는 떡방</p><p class="text-slate-600 mt-1">김정민 권사 · 방화동로 16길 10</p></div>
+            </div>
+          </div>
+
+          <!-- 탭 6: 행사 사진 앨범 -->
+          <div id="hubPanel-events" class="hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <p class="font-display text-lg font-black text-duranno-800">행사 사진 앨범</p>
+                <p class="text-sm text-slate-500 mt-0.5">행사 때마다 모인 사진을 앨범으로 남깁니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+              </div>
+              <div id="eventCampusFilters" class="flex flex-wrap gap-1.5" role="group" aria-label="행사 사진 예배당 구분"></div>
+            </div>
+
+            <p id="eventResultSummary" class="text-sm font-extrabold text-duranno-600"></p>
+
+            <div id="eventAlbumsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+            <div id="eventUpcomingWrap" class="space-y-2.5"></div>
+
+            <details id="eventLayoutPreview" class="group rounded-2xl border border-duranno-100 bg-white">
+              <summary class="cursor-pointer list-none px-4 py-3.5 flex items-center justify-between gap-2 text-sm font-extrabold text-duranno-800">
+                <span>🖼️ 사진이 올라오면 이렇게 보입니다 (앨범 화면 미리보기)</span>
+                <span class="text-duranno-500 group-open:rotate-180 transition-transform" aria-hidden="true">▾</span>
+              </summary>
+              <div class="px-4 pb-4">
+                <div class="rounded-2xl border border-duranno-100 overflow-hidden max-w-xl">
+                  <div class="p-3.5 sm:p-4 border-b border-duranno-100 flex items-start justify-between gap-2 flex-wrap">
+                    <div>
+                      <p class="font-display font-black text-duranno-800 text-base">예시 앨범 · 행사 이름</p>
+                      <p class="text-sm text-slate-500 mt-0.5">2026.00.00 · 예배당 · 사진 6장</p>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-duranno-50 text-duranno-600 border border-duranno-100 text-sm font-extrabold">예시 화면</span>
+                  </div>
+                  <div id="eventPreviewGrid" class="grid grid-cols-3 gap-1.5 p-2 bg-duranno-50/50"></div>
+                </div>
+                <p class="text-sm text-slate-500 mt-2.5 leading-relaxed">※ 위 그림은 화면 모양을 보여 드리는 예시입니다. 실제 행사 사진이 등록되면 이 자리에 행사명·날짜와 함께 표시됩니다.</p>
+              </div>
+            </details>
+
+            <div class="bg-duranno-50 rounded-2xl p-4 border border-duranno-100 text-sm text-slate-700 leading-relaxed">
+              <strong class="text-duranno-800">사진을 올리시려면</strong> — 행사 사진 원본을 교회 사무실(<span class="font-bold text-duranno-700">방화 02-2662-5591</span> · <span class="font-bold text-duranno-700">운양 031-987-9106</span>)로 전달해 주세요. 예배당·행사명·날짜와 함께 정리해 앨범으로 올려 드립니다.
             </div>
           </div>
         </div>
@@ -3382,6 +3475,7 @@ const MEDIA_CONFIG = {
     let activeWorshipCampus = "banghwa";
     let activeVolunteerCampus = "banghwa";
     let activeNewsCategory = "전체";
+    let activeEventCampus = "전체";
     let currentGalleryCampus = "unyang";
     let currentPastorPhotoIdx = 0;
     let lightboxState = { items: [], index: 0, badge: "" };
@@ -4000,6 +4094,10 @@ const MEDIA_CONFIG = {
       if (badgeEl) badgeEl.textContent = badge;
       if (titleEl) titleEl.textContent = current.title;
       if (imgEl) {
+        imgEl.onerror = function () {
+          imgEl.onerror = null;
+          imgEl.src = eventPlaceholderSrc('사진을 불러오지 못했습니다', '사진 파일 경로를 확인해 주세요');
+        };
         imgEl.src = current.src || '';
         imgEl.alt = current.title;
       }
@@ -4165,6 +4263,195 @@ const MEDIA_CONFIG = {
       renderPosters();
     }
 
+    // ==================== 행사 사진 앨범 ====================
+    /* 행사 사진은 파일 맨 위 'EVENT_PHOTOS_DATA' 데이터 구역에 앨범을 추가하면 자동으로 표시됩니다.
+       사진 파일이 아직 없거나 불러오지 못하면 회색 자리 표시 그림으로 대신 보여 줍니다. */
+    const EVENT_CAMPUS_FILTERS = [
+      { key: '전체', label: '전체' },
+      { key: 'banghwa', label: '서울방화' },
+      { key: 'unyang', label: '김포운양' }
+    ];
+
+    function eventCampusName(key) {
+      if (key === 'banghwa') return '서울방화예배당';
+      if (key === 'unyang') return '김포운양예배당';
+      if (key === 'all') return '두 예배당 함께';
+      return '예배당 전체';
+    }
+
+    function eventMatchesCampus(album, campusKey) {
+      if (campusKey === '전체') return true;
+      return album.campus === 'all' || album.campus === campusKey;
+    }
+
+    /* 앨범 id는 onclick 안에 들어가므로 영문·숫자·- _ 만 남깁니다. */
+    function eventSafeId(str) {
+      return String(str || '').replace(/[^A-Za-z0-9_-]/g, '');
+    }
+
+    /* 실제 사진이 아직 없을 때 보여 줄 자리 표시 이미지 */
+    function eventPlaceholderSrc(label, note) {
+      const line1 = label || '사진 자리';
+      const line2 = note || '행사 사진이 등록되면 이 자리에 표시됩니다';
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800">'
+        + '<rect width="800" height="800" fill="#E3EFFB"/>'
+        + '<rect x="34" y="34" width="732" height="732" fill="none" stroke="#0B5FA5" stroke-width="6" stroke-dasharray="18 12"/>'
+        + '<text x="400" y="376" text-anchor="middle" font-family="sans-serif" font-size="50" font-weight="bold" fill="#0B5FA5">' + line1 + '</text>'
+        + '<text x="400" y="444" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#475569">' + line2 + '</text>'
+        + '</svg>'
+      );
+    }
+
+    /* 라이트박스(크게 보기)가 쓰는 형식으로 앨범 사진을 바꿉니다. */
+    function eventAlbumPhotos(album) {
+      return (album.photos || []).map((photo, idx) => ({
+        src: photo.file || photo.src || '',
+        title: photo.caption || `${album.title} 사진 ${idx + 1}`,
+        caption: [album.date, album.campusLabel || eventCampusName(album.campus), photo.caption].filter(Boolean).join(' · ')
+      }));
+    }
+
+    function openEventAlbum(albumId, index) {
+      const albums = (typeof EVENT_PHOTOS_DATA === 'undefined') ? [] : EVENT_PHOTOS_DATA;
+      const album = albums.find(a => a.id === albumId);
+      if (!album) return;
+      const photos = eventAlbumPhotos(album);
+      if (!photos.length) return;
+      openLightbox(photos, index || 0, `✦ ${album.title} · ${album.campusLabel || eventCampusName(album.campus)}`);
+    }
+
+    /* 앨범 화면 미리보기용 예시 사진 6장 (실제 행사 사진이 아닌 자리 표시 그림) */
+    const EVENT_PREVIEW_PHOTOS = [1, 2, 3, 4, 5, 6].map(n => ({
+      src: eventPlaceholderSrc(`사진 ${n}`, '실제 행사 사진이 이 자리에 들어갑니다'),
+      title: `예시 앨범 사진 ${n}`,
+      caption: '화면 미리보기입니다 · 실제 행사 사진이 등록되면 이 자리에 표시됩니다'
+    }));
+
+    function openEventPreview(index) {
+      openLightbox(EVENT_PREVIEW_PHOTOS, index || 0, '✦ 행사 사진 앨범 예시');
+    }
+
+    function buildEventAlbumCard(album) {
+      const photos = album.photos || [];
+      const count = photos.length;
+      const fallback = eventPlaceholderSrc('사진 준비 중', '사진 파일을 찾지 못했습니다');
+      const shown = photos.slice(0, 6);
+      const restCount = Math.max(0, count - shown.length);
+      const campusText = album.campusLabel || eventCampusName(album.campus);
+
+      const thumbs = shown.map((photo, idx) => {
+        const src = photo.file || photo.src || fallback;
+        const caption = photo.caption || `${album.title} 사진 ${idx + 1}`;
+        const restBadge = (idx === shown.length - 1 && restCount > 0)
+          ? `<span class="absolute inset-0 bg-duranno-950/60 text-white font-black text-base flex items-center justify-center pointer-events-none">+${restCount}</span>`
+          : '';
+        return `
+          <button type="button" onclick="openEventAlbum('${eventSafeId(album.id)}', ${idx})" aria-label="${escapeHtml(caption)} 크게 보기"
+                  class="group relative aspect-square overflow-hidden rounded-lg bg-duranno-50 border border-duranno-100">
+            <img src="${escapeHtml(src)}" alt="${escapeHtml(caption)}" loading="lazy"
+                 data-fallback="${escapeHtml(fallback)}" onerror="this.onerror=null;this.src=this.dataset.fallback;"
+                 class="w-full h-full object-cover transition duration-200 group-hover:scale-105">
+            <span class="absolute inset-0 bg-duranno-950/0 group-hover:bg-duranno-950/25 transition" aria-hidden="true"></span>
+            ${restBadge}
+          </button>`;
+      }).join('');
+
+      return `
+        <div class="bg-white rounded-3xl border border-duranno-100 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-4 sm:p-5 flex items-start justify-between gap-2 flex-wrap border-b border-duranno-100">
+            <div class="min-w-0">
+              <h3 class="font-display font-black text-duranno-800 text-base leading-snug break-keep">${escapeHtml(album.title)}</h3>
+              <p class="text-sm text-slate-500 mt-1 leading-relaxed">${escapeHtml(album.date || '')}${album.desc ? ' · ' + escapeHtml(album.desc) : ''}</p>
+            </div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-duranno-50 text-duranno-600 border border-duranno-100 text-sm font-extrabold">${escapeHtml(campusText)}</span>
+          </div>
+          <div class="p-2 sm:p-2.5 grid grid-cols-3 gap-1.5 sm:gap-2">
+            ${thumbs}
+          </div>
+          <div class="px-4 py-3 border-t border-duranno-100 flex items-center justify-between gap-2 text-sm font-extrabold text-duranno-600">
+            <span>사진 ${count}장</span>
+            <span class="text-slate-400 font-bold">사진을 누르면 크게 보기 →</span>
+          </div>
+        </div>`;
+    }
+
+    function renderEventPhotos() {
+      const albums = (typeof EVENT_PHOTOS_DATA === 'undefined') ? [] : EVENT_PHOTOS_DATA;
+
+      const filtersEl = document.getElementById('eventCampusFilters');
+      if (filtersEl) {
+        filtersEl.innerHTML = EVENT_CAMPUS_FILTERS.map(c => `
+          <button
+            type="button"
+            onclick="setEventCampus('${c.key}')"
+            aria-pressed="${activeEventCampus === c.key}"
+            class="px-3.5 py-1.5 rounded-lg text-sm font-extrabold transition ${activeEventCampus === c.key ? 'bg-duranno-800 text-white shadow-sm' : 'bg-duranno-50 text-slate-600 border border-duranno-200 hover:bg-duranno-100'}"
+          >${escapeHtml(c.label)}</button>`).join('');
+      }
+
+      const list = albums
+        .filter(a => eventMatchesCampus(a, activeEventCampus))
+        .slice()
+        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+      const summaryEl = document.getElementById('eventResultSummary');
+      if (summaryEl) {
+        const photoTotal = list.reduce((sum, a) => sum + (a.photos || []).length, 0);
+        summaryEl.textContent = `${eventCampusName(activeEventCampus)} · 행사 앨범 ${list.length}개 · 사진 ${photoTotal}장`;
+      }
+
+      const gridEl = document.getElementById('eventAlbumsGrid');
+      if (gridEl) {
+        if (list.length) {
+          gridEl.innerHTML = list.map(buildEventAlbumCard).join('');
+        } else {
+          const otherCampusHasPhotos = albums.length > 0;
+          gridEl.innerHTML = `
+            <div class="col-span-full rounded-2xl border border-duranno-100 bg-duranno-50 p-6 sm:p-8 text-center">
+              <p class="text-3xl mb-2" aria-hidden="true">📷</p>
+              <p class="font-extrabold text-duranno-800">${otherCampusHasPhotos ? '선택하신 예배당의 행사 사진이 아직 없습니다' : '아직 등록된 행사 사진이 없습니다'}</p>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${otherCampusHasPhotos
+                ? '다른 예배당이나 ‘전체’를 선택해 주세요.'
+                : '행사 사진이 등록되면 행사명 · 날짜 · 예배당과 함께 앨범 카드가 이곳에 자동으로 표시됩니다.'}</p>
+            </div>`;
+        }
+      }
+
+      const upcomingEl = document.getElementById('eventUpcomingWrap');
+      if (upcomingEl) {
+        const upcoming = (typeof EVENT_PHOTO_UPCOMING === 'undefined' || list.length) ? [] : EVENT_PHOTO_UPCOMING
+          .filter(u => eventMatchesCampus(u, activeEventCampus));
+        upcomingEl.innerHTML = upcoming.map(u => `
+          <div class="rounded-2xl border-2 border-dashed border-duranno-200 bg-white p-4 sm:p-5 flex items-start gap-3.5">
+            <span class="text-2xl leading-none mt-0.5" aria-hidden="true">📅</span>
+            <div class="min-w-0">
+              <span class="inline-block px-2 py-0.5 rounded-full bg-star-orange/10 text-star-orange text-sm font-extrabold mb-1">사진 준비 중</span>
+              <p class="font-display font-black text-duranno-800 text-base leading-snug break-keep">${escapeHtml(u.title)}</p>
+              <p class="text-sm text-slate-600 mt-1">${escapeHtml(u.date || '')} · ${escapeHtml(u.campusLabel || eventCampusName(u.campus))}</p>
+              ${u.note ? `<p class="text-sm text-slate-500 mt-0.5 leading-relaxed">${escapeHtml(u.note)}</p>` : ''}
+              <p class="text-sm text-duranno-600 font-bold mt-2">행사가 끝나고 사진이 모이면 이 자리에 앨범이 올라갑니다.</p>
+            </div>
+          </div>`).join('');
+      }
+
+      const previewEl = document.getElementById('eventPreviewGrid');
+      if (previewEl && !previewEl.dataset.ready) {
+        previewEl.innerHTML = EVENT_PREVIEW_PHOTOS.map((p, idx) => `
+          <button type="button" onclick="openEventPreview(${idx})" aria-label="예시 앨범 사진 ${idx + 1} 크게 보기"
+                  class="group relative aspect-square overflow-hidden rounded-lg bg-white border border-duranno-100">
+            <img src="${p.src}" alt="예시 앨범 사진 ${idx + 1}" loading="lazy" class="w-full h-full object-cover">
+            <span class="absolute inset-0 bg-duranno-950/0 group-hover:bg-duranno-950/20 transition" aria-hidden="true"></span>
+          </button>`).join('');
+        previewEl.dataset.ready = '1';
+      }
+    }
+
+    function setEventCampus(campusKey) {
+      activeEventCampus = campusKey;
+      renderEventPhotos();
+    }
+
     function openPosterZoom() {
       const poster = POSTERS_DATA.find(p => p.id === currentPosterId);
       if (!poster || !poster.imageSrc) return;
@@ -4303,7 +4590,8 @@ const MEDIA_CONFIG = {
 
     // ==================== 소식 · 봉사자 · 릴레이 기도 · 동아리 허브 ====================
     function switchHubTab(tabKey) {
-      const keys = ['news', 'volunteers', 'relay', 'clubs', 'business'];
+      const keys = ['news', 'events', 'volunteers', 'relay', 'clubs', 'business'];
+      if (tabKey === 'events' && typeof renderEventPhotos === 'function') renderEventPhotos();
       keys.forEach(k => {
         const btn = document.getElementById(`hubTab-${k}`);
         const panel = document.getElementById(`hubPanel-${k}`);
@@ -4465,14 +4753,20 @@ const MEDIA_CONFIG = {
         switchCampusTab('banghwa');
         renderPosters();
         renderNewsSection();
+        renderEventPhotos();
         renderVolunteersSection();
         renderRelayPrayerSection();
 
         updateHeroPhotoEdges();
 
         const initialHash = (window.location.hash || '').replace('#', '');
-        const initialPage = VALID_PAGES.includes(initialHash) ? initialHash : 'home';
+        /* '#event-photos' 까지 포함한 주소로 들어와도 행사 사진 탭이 바로 열립니다. */
+        const isEventPhotoLink = initialHash === 'event-photos';
+        const initialPage = isEventPhotoLink
+          ? 'news'
+          : (VALID_PAGES.includes(initialHash) ? initialHash : 'home');
         navigateTo(initialPage, false);
+        if (isEventPhotoLink && typeof switchHubTab === 'function') switchHubTab('events');
         /* 첫 화면은 기록을 새로 쌓지 않고 replaceState 로 현재 항목만 맞춥니다. */
         try { history.replaceState({ page: initialPage }, '', `#${initialPage}`); } catch (e) {}
         navHistoryStarted = true;
@@ -4483,6 +4777,11 @@ const MEDIA_CONFIG = {
 
     window.addEventListener('hashchange', () => {
       const hashPage = (window.location.hash || '').replace('#', '');
+      if (hashPage === 'event-photos') {
+        if (currentPage !== 'news') navigateTo('news', false);
+        if (typeof switchHubTab === 'function') switchHubTab('events');
+        return;
+      }
       if (VALID_PAGES.includes(hashPage) && hashPage !== currentPage) {
         navigateTo(hashPage, false);
       }
