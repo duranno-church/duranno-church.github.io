@@ -5770,19 +5770,27 @@ const EVENT_PHOTO_UPCOMING = [
 
     /* =========================== 방문자 카운터 (오늘 · 전체) =========================== */
     /* 처음 방문(이 탭 세션)이면 visit(오늘+전체 1 증가), 새로고침이면 stats(증가 없이 현재 값)를 부릅니다. */
+    const VISIT_SESSION_KEY = 'duranno_visit_counted';
+    function visitAlreadyCounted() {
+      try { if (sessionStorage.getItem(VISIT_SESSION_KEY) === '1') return true; } catch (err) {}
+      /* 저장소 사용이 막힌 브라우저(사생활 보호 모드 등)를 위한 같은 탭 폴백 */
+      try { return String(window.name || '').indexOf(VISIT_SESSION_KEY) !== -1; } catch (err) { return false; }
+    }
+    function markVisitCounted() {
+      try { sessionStorage.setItem(VISIT_SESSION_KEY, '1'); } catch (err) {}
+      try { if (String(window.name || '').indexOf(VISIT_SESSION_KEY) === -1) window.name = VISIT_SESSION_KEY; } catch (err) {}
+    }
     function initVisitorCounter() {
       const todayEl = document.getElementById('visitToday');
       const totalEl = document.getElementById('visitTotal');
       if (!todayEl || !totalEl || !boardApiReady()) return;
-      const VISIT_KEY = 'duranno_visit_counted';
-      let counted = false;
-      try { counted = sessionStorage.getItem(VISIT_KEY) === '1'; } catch (err) { counted = false; }
+      const counted = visitAlreadyCounted();
       boardApiGet({ action: counted ? 'stats' : 'visit', t: String(Date.now()) })
         .then(data => {
           if (!data || !data.ok) return;
           todayEl.textContent = Number(data.today || 0).toLocaleString('ko-KR');
           totalEl.textContent = Number(data.total || 0).toLocaleString('ko-KR');
-          try { sessionStorage.setItem(VISIT_KEY, '1'); } catch (err) {}
+          markVisitCounted();
         })
         .catch(err => console.error('방문자 수를 불러오지 못했습니다:', err));
     }
