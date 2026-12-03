@@ -2739,7 +2739,8 @@ const EVENT_PHOTO_UPCOMING = [
 
     <!-- ===================================================================
          [PAGE 9] 새가족 등록 · 기도·심방 요청 게시판 (NEW FAMILY & PRAYER BOARD)
-         - 서버 없이 동작하는 예시 게시판입니다. 글은 작성한 브라우저(localStorage)에만 저장됩니다.
+         - Google Sheets("두란노교회 게시판" · 탭 "게시글") + Apps Script 웹 앱으로 저장합니다.
+         - 목록 조회 GET ?action=list / 글 작성 POST create / 비밀글 열람 GET ?action=unlock / 삭제 POST delete
          =================================================================== -->
     <section id="page-board" class="page-view hidden py-10 md:py-14">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
@@ -4814,7 +4815,7 @@ const EVENT_PHOTO_UPCOMING = [
     /* =====================================================================
        [추가] 상단 드롭다운 내비게이션 · 모바일 아코디언 · 새가족/기도 게시판
        - 하위 메뉴: 페이지 전환(navigateTo) + 서브탭 전환 + 섹션 스크롤
-       - 게시판: 서버 없이 localStorage 저장(예시), 내용 복사·사무실 전화로 실제 전달
+       - 게시판: Apps Script 웹 앱으로 시트에 저장, 목록은 시트에서 조회
        ===================================================================== */
     const NAV_GROUP_KEYS = ['about', 'pastor', 'worship', 'news', 'board', 'mission', 'location'];
     const MODAL_IDS = ['mokjangModal', 'bulletinModal', 'posterDetailModal', 'photoLightboxModal',
