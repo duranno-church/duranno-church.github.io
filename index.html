@@ -559,6 +559,48 @@ const EVENT_PHOTO_UPCOMING = [
     note: '새말 새초를 위한 부흥성회 · 강사 김동기 목사 · 저녁 8시 / 새벽 5시 30분'
   }
 ];
+
+/* =========================================================================
+   ★ [연합행사 데이터 구역] ★
+   - '소식·나눔 → 연합행사' 탭에 보이는 연합 집회·수련회·친교 행사 소식과 사진 앨범입니다.
+   - 올리는 방법은 '행사 사진'과 똑같이 세 단계입니다. HTML은 더 고칠 필요가 없습니다.
+       ① 사진 파일을 `assets/events/연합행사폴더/` 안에 넣습니다.
+          (예: assets/events/union-2027-retreat/01.jpg · 휴대폰 사진은 가로 1600px 정도면 충분합니다)
+       ② 아래 UNION_EVENTS_DATA 배열 **맨 앞**에 앨범 한 덩어리를 추가합니다. (최신 행사가 위로)
+       ③ 저장하고 배포하면 앨범 카드·썸네일·크게 보기가 자동으로 만들어집니다.
+   - host(주최·연합 이름)와 place(장소)는 화면에 그대로 표시됩니다.
+     예: host: '김포시 기독교연합회' · place: '김포운양예배당'
+   - 아직 실제 연합행사 자료가 없으므로 이 배열은 비어 있습니다. 자료가 준비되면 아래
+     주석 처리된 형식을 그대로 복사해 채우면 됩니다.
+   ========================================================================= */
+const UNION_EVENTS_DATA = [
+  /*
+  {
+    id: 'union-retreat-2027-01',                          // 겹치지 않는 영문·숫자 이름
+    title: '2027년 청년 연합 수련회',                      // 행사 이름
+    date: '2027-01-09 ~ 01-11',                           // 행사 날짜 (화면에 그대로 표시)
+    host: '한성연 청년 연합',                              // 주최·연합 이름
+    place: '김포운양예배당',                               // 장소
+    desc: '지역 청년들이 함께 모여 예배하고 교제한 이틀',   // 한 줄 설명
+    photos: [
+      { file: 'assets/events/union-2027-retreat/01.jpg', caption: '개회 예배' },
+      { file: 'assets/events/union-2027-retreat/02.jpg', caption: '조별 나눔' }
+    ]
+  }
+  */
+];
+
+/* 연합행사 소식이 아직 없는 동안 보여 줄 '일정 안내' 카드 (일정이 확정되면 아래 형식으로 추가) */
+const UNION_EVENTS_UPCOMING = [
+  /*
+  {
+    title: '2027년 청년 연합 수련회',
+    date: '2027-01-09 ~ 01-11',
+    host: '한성연 청년 연합',
+    note: '장소와 참가 신청은 확정되는 대로 안내합니다.'
+  }
+  */
+];
 </script>
 <!-- =================== ★ [매주 수정 구역 끝] ★ =================== -->
 
@@ -979,6 +1021,13 @@ const EVENT_PHOTO_UPCOMING = [
                   <span class="block text-sm font-medium text-slate-500 leading-snug">행사별 사진 앨범 · 방화·운양</span>
                 </span>
               </button>
+              <button type="button" role="menuitem" class="nav-drop-link" onclick="navGo('news','hubPanel-union',{hub:'union'})">
+                <span class="nav-drop-mark" aria-hidden="true">🤝</span>
+                <span class="min-w-0">
+                  <span class="block font-extrabold text-duranno-800 leading-snug">연합행사</span>
+                  <span class="block text-sm font-medium text-slate-500 leading-snug">연합 집회·수련회 소식과 사진</span>
+                </span>
+              </button>
             </div>
           </div>
         </div>
@@ -1222,6 +1271,10 @@ const EVENT_PHOTO_UPCOMING = [
             <button type="button" onclick="navGo('news','hubPanel-events',{hub:'events'})" class="w-full text-left px-3.5 py-2.5 rounded-lg bg-white hover:bg-duranno-50 text-slate-700 border border-duranno-100">
               <span class="font-extrabold text-duranno-800">· 행사 사진</span>
               <span class="block text-sm font-medium text-slate-500">행사별 사진 앨범 · 방화·운양</span>
+            </button>
+            <button type="button" onclick="navGo('news','hubPanel-union',{hub:'union'})" class="w-full text-left px-3.5 py-2.5 rounded-lg bg-white hover:bg-duranno-50 text-slate-700 border border-duranno-100">
+              <span class="font-extrabold text-duranno-800">· 연합행사</span>
+              <span class="block text-sm font-medium text-slate-500">연합 집회·수련회 소식과 사진</span>
             </button>
             </div>
           </div>
@@ -2340,6 +2393,7 @@ const EVENT_PHOTO_UPCOMING = [
             <div class="flex flex-wrap gap-1.5">
               <button type="button" id="hubTab-news" onclick="switchHubTab('news')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-600 text-white transition">11/29 교회 소식</button>
               <button type="button" id="hubTab-events" onclick="switchHubTab('events')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-50 text-slate-700 hover:bg-duranno-100 transition">행사 사진</button>
+              <button type="button" id="hubTab-union" onclick="switchHubTab('union')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-50 text-slate-700 hover:bg-duranno-100 transition">연합행사</button>
               <button type="button" id="hubTab-volunteers" onclick="switchHubTab('volunteers')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-50 text-slate-700 hover:bg-duranno-100 transition">다음 주 봉사자·대표기도</button>
               <button type="button" id="hubTab-relay" onclick="switchHubTab('relay')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-50 text-slate-700 hover:bg-duranno-100 transition">월간 릴레이 기도표</button>
               <button type="button" id="hubTab-clubs" onclick="switchHubTab('clubs')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-50 text-slate-700 hover:bg-duranno-100 transition">동아리 안내</button>
@@ -2487,6 +2541,83 @@ const EVENT_PHOTO_UPCOMING = [
 
             <div class="bg-duranno-50 rounded-2xl p-4 border border-duranno-100 text-sm text-slate-700 leading-relaxed">
               <strong class="text-duranno-800">사진을 올리시려면</strong> — 행사 사진 원본을 교회 사무실(<span class="font-bold text-duranno-700">방화 02-2662-5591</span> · <span class="font-bold text-duranno-700">운양 031-987-9106</span>)로 전달해 주세요. 예배당·행사명·날짜와 함께 정리해 앨범으로 올려 드립니다.
+            </div>
+          </div>
+
+          <!-- 탭 7: 두란노교회가 함께하는 연합행사 -->
+          <div id="hubPanel-union" class="hidden space-y-5">
+            <div class="rounded-2xl bg-duranno-50 border border-duranno-100 p-4 sm:p-5">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                <div>
+                  <span class="inline-flex items-center gap-1 text-sm font-extrabold tracking-widest uppercase text-star-orange">
+                    <span aria-hidden="true">✦</span> UNION EVENTS
+                  </span>
+                  <p class="font-display text-lg font-black text-duranno-800 mt-1">두란노교회가 함께하는 연합행사</p>
+                  <p class="text-sm text-slate-600 mt-1 leading-relaxed">지역 교회와 연합 기관이 함께하는 연합 집회 · 수련회 · 친교 행사의 소식과 사진을 모아 둡니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+                </div>
+                <span id="unionCountBadge" class="shrink-0 self-start px-3 py-1.5 rounded-full bg-white text-duranno-700 border border-duranno-200 text-sm font-extrabold">연합행사 0건</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="font-display text-lg font-black text-duranno-800">연합행사 사진 앨범</p>
+              <p class="text-sm text-slate-500 mt-0.5">연합행사 때마다 모인 사진을 행사별로 남깁니다.</p>
+            </div>
+
+            <p id="unionResultSummary" class="text-sm font-extrabold text-duranno-600"></p>
+
+            <div id="unionAlbumsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+            <div id="unionUpcomingWrap" class="space-y-2.5"></div>
+
+            <div>
+              <p class="text-sm font-extrabold text-duranno-700 mb-2">■ 연합행사 탭에 올라가는 소식</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-sm">
+                <div class="p-4 rounded-2xl bg-duranno-50 border border-duranno-100">
+                  <p class="text-xl leading-none" aria-hidden="true">🎤</p>
+                  <p class="font-black text-duranno-800 mt-2">연합 집회 · 부흥회</p>
+                  <p class="text-slate-600 mt-1 leading-relaxed break-keep">지역 교회가 함께 모여 드리는 연합 집회와 부흥회</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-duranno-50 border border-duranno-100">
+                  <p class="text-xl leading-none" aria-hidden="true">⛺</p>
+                  <p class="font-black text-duranno-800 mt-2">연합 수련회 · 캠프</p>
+                  <p class="text-slate-600 mt-1 leading-relaxed break-keep">청년 · 다음세대가 함께하는 연합 수련회와 캠프</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-duranno-50 border border-duranno-100">
+                  <p class="text-xl leading-none" aria-hidden="true">🎶</p>
+                  <p class="font-black text-duranno-800 mt-2">연합 찬양 · 체육 행사</p>
+                  <p class="text-slate-600 mt-1 leading-relaxed break-keep">연합 찬양제, 체육대회처럼 함께 즐기는 행사</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-duranno-50 border border-duranno-100">
+                  <p class="text-xl leading-none" aria-hidden="true">🤝</p>
+                  <p class="font-black text-duranno-800 mt-2">연합 봉사 · 나눔</p>
+                  <p class="text-slate-600 mt-1 leading-relaxed break-keep">지역 사회와 함께하는 연합 봉사와 나눔</p>
+                </div>
+              </div>
+            </div>
+
+            <details id="unionLayoutPreview" class="group rounded-2xl border border-duranno-100 bg-white">
+              <summary class="cursor-pointer list-none px-4 py-3.5 flex items-center justify-between gap-2 text-sm font-extrabold text-duranno-800">
+                <span>🖼️ 사진이 올라오면 이렇게 보입니다 (연합행사 앨범 화면 미리보기)</span>
+                <span class="text-duranno-500 group-open:rotate-180 transition-transform" aria-hidden="true">▾</span>
+              </summary>
+              <div class="px-4 pb-4">
+                <div class="rounded-2xl border border-duranno-100 overflow-hidden max-w-xl">
+                  <div class="p-3.5 sm:p-4 border-b border-duranno-100 flex items-start justify-between gap-2 flex-wrap">
+                    <div>
+                      <p class="font-display font-black text-duranno-800 text-base">예시 앨범 · 연합행사 이름</p>
+                      <p class="text-sm text-slate-500 mt-0.5">2026.00.00 · 주최 · 사진 6장</p>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-duranno-50 text-duranno-600 border border-duranno-100 text-sm font-extrabold">예시 화면</span>
+                  </div>
+                  <div id="unionPreviewGrid" class="grid grid-cols-3 gap-1.5 p-2 bg-duranno-50/50"></div>
+                </div>
+                <p class="text-sm text-slate-500 mt-2.5 leading-relaxed">※ 위 그림은 화면 모양을 보여 드리는 예시입니다. 실제 연합행사 사진이 등록되면 이 자리에 행사명·날짜·주최와 함께 표시됩니다.</p>
+              </div>
+            </details>
+
+            <div class="bg-duranno-50 rounded-2xl p-4 border border-duranno-100 text-sm text-slate-700 leading-relaxed">
+              <strong class="text-duranno-800">연합행사 소식·사진을 올리시려면</strong> — 사진 원본과 행사명·날짜·주최(연합 이름)를 교회 사무실(<span class="font-bold text-duranno-700">방화 02-2662-5591</span> · <span class="font-bold text-duranno-700">운양 031-987-9106</span>)로 전달해 주세요. 정리해서 이 탭에 올려 드립니다.
             </div>
           </div>
         </div>
@@ -4690,6 +4821,155 @@ const EVENT_PHOTO_UPCOMING = [
       renderEventPhotos();
     }
 
+    // ==================== 연합행사 (연합 집회 · 수련회) ====================
+    /* 연합행사 소식은 파일 맨 위 'UNION_EVENTS_DATA' 데이터 구역에 앨범을 추가하면 자동으로 표시됩니다.
+       화면 구조는 '행사 사진' 탭과 같고, 주최(host)와 장소(place)가 함께 표시됩니다. */
+    function unionSafeId(str) {
+      return String(str || '').replace(/[^A-Za-z0-9_-]/g, '');
+    }
+
+    function unionAlbumPhotos(album) {
+      return (album.photos || []).map((photo, idx) => ({
+        src: photo.file || photo.src || '',
+        title: photo.caption || `${album.title} 사진 ${idx + 1}`,
+        caption: [album.date, album.host, photo.caption].filter(Boolean).join(' · ')
+      }));
+    }
+
+    function openUnionAlbum(albumId, index) {
+      const albums = (typeof UNION_EVENTS_DATA === 'undefined') ? [] : UNION_EVENTS_DATA;
+      const album = albums.find(a => a.id === albumId);
+      if (!album) return;
+      const photos = unionAlbumPhotos(album);
+      if (!photos.length) return;
+      openLightbox(photos, index || 0, `🤝 ${album.title} · ${album.host || '연합행사'}`);
+    }
+
+    /* 연합행사 앨범 미리보기용 예시 사진 6장 (실제 사진이 아닌 자리 표시 그림) */
+    const UNION_PREVIEW_PHOTOS = [1, 2, 3, 4, 5, 6].map(n => ({
+      src: eventPlaceholderSrc(`사진 ${n}`, '실제 연합행사 사진이 이 자리에 들어갑니다'),
+      title: `예시 연합행사 사진 ${n}`,
+      caption: '화면 미리보기입니다 · 실제 연합행사 사진이 등록되면 이 자리에 표시됩니다'
+    }));
+
+    function openUnionPreview(index) {
+      openLightbox(UNION_PREVIEW_PHOTOS, index || 0, '🤝 연합행사 앨범 예시');
+    }
+
+    function buildUnionAlbumCard(album) {
+      const photos = album.photos || [];
+      const count = photos.length;
+      const fallback = eventPlaceholderSrc('사진 준비 중', '사진 파일을 찾지 못했습니다');
+      const shown = photos.slice(0, 6);
+      const restCount = Math.max(0, count - shown.length);
+
+      const thumbs = shown.map((photo, idx) => {
+        const src = photo.file || photo.src || fallback;
+        const caption = photo.caption || `${album.title} 사진 ${idx + 1}`;
+        const restBadge = (idx === shown.length - 1 && restCount > 0)
+          ? `<span class="absolute inset-0 bg-duranno-950/60 text-white font-black text-base flex items-center justify-center pointer-events-none">+${restCount}</span>`
+          : '';
+        return `
+          <button type="button" onclick="openUnionAlbum('${unionSafeId(album.id)}', ${idx})" aria-label="${escapeHtml(caption)} 크게 보기"
+                  class="group relative aspect-square overflow-hidden rounded-lg bg-duranno-50 border border-duranno-100">
+            <img src="${escapeHtml(src)}" alt="${escapeHtml(caption)}" loading="lazy"
+                 data-fallback="${escapeHtml(fallback)}" onerror="this.onerror=null;this.src=this.dataset.fallback;"
+                 class="w-full h-full object-cover transition duration-200 group-hover:scale-105">
+            <span class="absolute inset-0 bg-duranno-950/0 group-hover:bg-duranno-950/25 transition" aria-hidden="true"></span>
+            ${restBadge}
+          </button>`;
+      }).join('');
+
+      const meta = [album.date, album.place].filter(Boolean).join(' · ');
+
+      return `
+        <div class="bg-white rounded-3xl border border-duranno-100 shadow-sm overflow-hidden flex flex-col">
+          <div class="p-4 sm:p-5 flex items-start justify-between gap-2 flex-wrap border-b border-duranno-100">
+            <div class="min-w-0">
+              <h3 class="font-display font-black text-duranno-800 text-base leading-snug break-keep">${escapeHtml(album.title)}</h3>
+              <p class="text-sm text-slate-500 mt-1 leading-relaxed">${escapeHtml(meta)}${album.desc ? ' · ' + escapeHtml(album.desc) : ''}</p>
+            </div>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-duranno-50 text-duranno-600 border border-duranno-100 text-sm font-extrabold">${escapeHtml(album.host || '연합행사')}</span>
+          </div>
+          <div class="p-2 sm:p-2.5 grid grid-cols-3 gap-1.5 sm:gap-2">
+            ${thumbs}
+          </div>
+          <div class="px-4 py-3 border-t border-duranno-100 flex items-center justify-between gap-2 text-sm font-extrabold text-duranno-600">
+            <span>사진 ${count}장</span>
+            <span class="text-slate-400 font-bold">사진을 누르면 크게 보기 →</span>
+          </div>
+        </div>`;
+    }
+
+    function renderUnionEvents() {
+      const albums = (typeof UNION_EVENTS_DATA === 'undefined') ? [] : UNION_EVENTS_DATA;
+      const list = albums
+        .slice()
+        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+      const badgeEl = document.getElementById('unionCountBadge');
+      if (badgeEl) badgeEl.textContent = `연합행사 ${list.length}건`;
+
+      const summaryEl = document.getElementById('unionResultSummary');
+      if (summaryEl) {
+        const photoTotal = list.reduce((sum, a) => sum + (a.photos || []).length, 0);
+        summaryEl.textContent = `연합행사 앨범 ${list.length}개 · 사진 ${photoTotal}장`;
+      }
+
+      const gridEl = document.getElementById('unionAlbumsGrid');
+      if (gridEl) {
+        if (list.length) {
+          gridEl.innerHTML = list.map(buildUnionAlbumCard).join('');
+        } else {
+          gridEl.innerHTML = `
+            <div class="col-span-full rounded-2xl border-2 border-dashed border-duranno-200 bg-duranno-50/60 p-6 sm:p-8 text-center">
+              <p class="text-3xl mb-2" aria-hidden="true">🤝</p>
+              <p class="font-extrabold text-duranno-800">연합행사 소식과 사진이 등록되면 이 자리에 표시됩니다</p>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">연합 집회 · 수련회가 있을 때마다 행사명 · 날짜 · 주최와 함께 앨범 카드가 이곳에 올라옵니다.<br class="hidden sm:block">기다리시는 동안 아래 ‘미리보기’에서 앨범 모양을 먼저 확인하실 수 있습니다.</p>
+            </div>`;
+        }
+      }
+
+      const upcomingEl = document.getElementById('unionUpcomingWrap');
+      if (upcomingEl) {
+        const upcoming = (list.length || typeof UNION_EVENTS_UPCOMING === 'undefined') ? [] : UNION_EVENTS_UPCOMING;
+        upcomingEl.innerHTML = upcoming.map(u => `
+          <div class="rounded-2xl border-2 border-dashed border-duranno-200 bg-white p-4 sm:p-5 flex items-start gap-3.5">
+            <span class="text-2xl leading-none mt-0.5" aria-hidden="true">📅</span>
+            <div class="min-w-0">
+              <span class="inline-block px-2 py-0.5 rounded-full bg-star-orange/10 text-star-orange text-sm font-extrabold mb-1">일정 안내</span>
+              <p class="font-display font-black text-duranno-800 text-base leading-snug break-keep">${escapeHtml(u.title)}</p>
+              <p class="text-sm text-slate-600 mt-1">${escapeHtml([u.date, u.host, u.place].filter(Boolean).join(' · '))}</p>
+              ${u.note ? `<p class="text-sm text-slate-500 mt-0.5 leading-relaxed">${escapeHtml(u.note)}</p>` : ''}
+            </div>
+          </div>`).join('');
+      }
+
+      const previewEl = document.getElementById('unionPreviewGrid');
+      if (previewEl && !previewEl.dataset.ready) {
+        previewEl.innerHTML = UNION_PREVIEW_PHOTOS.map((p, idx) => `
+          <button type="button" onclick="openUnionPreview(${idx})" aria-label="예시 연합행사 사진 ${idx + 1} 크게 보기"
+                  class="group relative aspect-square overflow-hidden rounded-lg bg-white border border-duranno-100">
+            <img src="${p.src}" alt="예시 연합행사 사진 ${idx + 1}" loading="lazy" class="w-full h-full object-cover">
+            <span class="absolute inset-0 bg-duranno-950/0 group-hover:bg-duranno-950/20 transition" aria-hidden="true"></span>
+          </button>`).join('');
+        previewEl.dataset.ready = '1';
+      }
+    }
+
+    /* 연합행사 탭은 딥링크(#union-events)로 공유할 수 있게 주소를 맞춰 둡니다. */
+    function syncUnionTabHash(tabKey) {
+      if (typeof currentPage === 'undefined' || currentPage !== 'news') return;
+      try {
+        const hash = window.location.hash;
+        if (tabKey === 'union' && hash !== '#union-events') {
+          history.replaceState({ page: 'news', tab: 'union' }, '', '#union-events');
+        } else if (tabKey !== 'union' && hash === '#union-events') {
+          history.replaceState({ page: 'news' }, '', '#news');
+        }
+      } catch (e) {}
+    }
+
     function openPosterZoom() {
       const poster = POSTERS_DATA.find(p => p.id === currentPosterId);
       if (!poster || !poster.imageSrc) return;
@@ -4828,8 +5108,9 @@ const EVENT_PHOTO_UPCOMING = [
 
     // ==================== 소식 · 봉사자 · 릴레이 기도 · 동아리 허브 ====================
     function switchHubTab(tabKey) {
-      const keys = ['news', 'events', 'volunteers', 'relay', 'clubs', 'business'];
+      const keys = ['news', 'events', 'union', 'volunteers', 'relay', 'clubs', 'business'];
       if (tabKey === 'events' && typeof renderEventPhotos === 'function') renderEventPhotos();
+      if (tabKey === 'union' && typeof renderUnionEvents === 'function') renderUnionEvents();
       keys.forEach(k => {
         const btn = document.getElementById(`hubTab-${k}`);
         const panel = document.getElementById(`hubPanel-${k}`);
@@ -4845,6 +5126,7 @@ const EVENT_PHOTO_UPCOMING = [
           else panel.classList.add('hidden');
         }
       });
+      if (typeof syncUnionTabHash === 'function') syncUnionTabHash(tabKey);
     }
 
     function renderNewsSection() {
@@ -4992,21 +5274,30 @@ const EVENT_PHOTO_UPCOMING = [
         renderPosters();
         renderNewsSection();
         renderEventPhotos();
+        renderUnionEvents();
         renderVolunteersSection();
         renderRelayPrayerSection();
 
         updateHeroPhotoEdges();
 
         const initialHash = (window.location.hash || '').replace('#', '');
-        /* '#event-photos' 까지 포함한 주소로 들어와도 행사 사진 탭이 바로 열립니다. */
-        const isEventPhotoLink = initialHash === 'event-photos';
-        const initialPage = isEventPhotoLink
-          ? 'news'
+        /* '#event-photos' · '#union-events' 처럼 하위 탭 주소로 들어와도 그 탭이 바로 열립니다. */
+        const HUB_HASH_LINKS = {
+          'event-photos': { page: 'news', tab: 'events' },
+          'union-events': { page: 'news', tab: 'union' }
+        };
+        const initialHub = HUB_HASH_LINKS[initialHash] || null;
+        const initialPage = initialHub
+          ? initialHub.page
           : (VALID_PAGES.includes(initialHash) ? initialHash : 'home');
         navigateTo(initialPage, false);
-        if (isEventPhotoLink && typeof switchHubTab === 'function') switchHubTab('events');
-        /* 첫 화면은 기록을 새로 쌓지 않고 replaceState 로 현재 항목만 맞춥니다. */
-        try { history.replaceState({ page: initialPage }, '', `#${initialPage}`); } catch (e) {}
+        if (initialHub && typeof switchHubTab === 'function') switchHubTab(initialHub.tab);
+        /* 첫 화면은 기록을 새로 쌓지 않고 replaceState 로 현재 항목만 맞춥니다.
+           하위 탭 주소(#event-photos · #union-events)는 그대로 두어 공유·새로고침에 씁니다. */
+        try {
+          if (initialHub) history.replaceState({ page: initialPage, tab: initialHub.tab }, '', `#${initialHash}`);
+          else history.replaceState({ page: initialPage }, '', `#${initialPage}`);
+        } catch (e) {}
         navHistoryStarted = true;
 
         /* 첫 진입 시 부흥회 광고 팝업 (2026-12-05 22:00 KST 까지, '오늘 하루 열지 않기' 적용) */
@@ -5018,9 +5309,11 @@ const EVENT_PHOTO_UPCOMING = [
 
     window.addEventListener('hashchange', () => {
       const hashPage = (window.location.hash || '').replace('#', '');
-      if (hashPage === 'event-photos') {
+      /* 하위 탭 딥링크: #event-photos → 행사 사진, #union-events → 연합행사 */
+      const hubTabFromHash = { 'event-photos': 'events', 'union-events': 'union' }[hashPage];
+      if (hubTabFromHash) {
         if (currentPage !== 'news') navigateTo('news', false);
-        if (typeof switchHubTab === 'function') switchHubTab('events');
+        if (typeof switchHubTab === 'function') switchHubTab(hubTabFromHash);
         return;
       }
       if (VALID_PAGES.includes(hashPage) && hashPage !== currentPage) {
@@ -5031,9 +5324,11 @@ const EVENT_PHOTO_UPCOMING = [
     /* 브라우저 뒤로가기/앞으로가기: 사이트를 벗어나지 않고 해당 페이지로 복원 */
     window.addEventListener('popstate', () => {
       const hashPage = (window.location.hash || '').replace('#', '');
-      const targetPage = VALID_PAGES.includes(hashPage) ? hashPage : 'home';
-      if (targetPage === currentPage) return;
-      navigateTo(targetPage, false, false);
+      const hubTabFromHash = { 'event-photos': 'events', 'union-events': 'union' }[hashPage];
+      const targetPage = hubTabFromHash ? 'news' : (VALID_PAGES.includes(hashPage) ? hashPage : 'home');
+      if (targetPage === currentPage && !hubTabFromHash) return;
+      if (targetPage !== currentPage) navigateTo(targetPage, false, false);
+      if (hubTabFromHash && typeof switchHubTab === 'function') switchHubTab(hubTabFromHash);
       window.scrollTo({ top: 0, behavior: 'auto' });
     });
 
