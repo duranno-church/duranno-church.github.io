@@ -529,10 +529,21 @@ const MEDIA_CONFIG = {
        ② 아래 EVENT_PHOTOS_DATA 배열 **맨 앞**에 앨범 한 덩어리를 추가합니다. (최신 행사가 위로)
        ③ 저장하고 배포하면 앨범 카드·썸네일·크게 보기가 자동으로 만들어집니다.
    - campus 값: 'all'(두 예배당 함께) · 'banghwa'(서울방화) · 'unyang'(김포운양)
-   - 아직 실제 행사 사진이 없으므로 이 배열은 비어 있습니다. 사진이 준비되면 아래
-     주석 처리된 형식을 그대로 복사해 채우면 됩니다.
+   - 새 앨범은 아래 주석 처리된 형식을 그대로 복사해 배열 맨 앞에 이어서 추가하면 됩니다.
    ========================================================================= */
 const EVENT_PHOTOS_DATA = [
+  {
+    id: 'banghwa-christmas-tree-2026-12',                // 겹치지 않는 영문·숫자 이름
+    title: '서울방화 예배당 성탄 트리 작업',               // 앨범 제목
+    date: '2026.12',                                      // 행사 날짜 (화면에 그대로 표시)
+    campus: 'banghwa',                                    // 'all' | 'banghwa' | 'unyang'
+    campusLabel: '서울방화예배당',
+    desc: '외벽 성탄 트리 조명을 설치한 낮부터 환하게 불을 밝힌 밤까지',   // 한 줄 설명
+    photos: [
+      { file: 'assets/events/2026-12-banghwa-christmas-tree/01.jpg', caption: '외벽 성탄 트리 조명 설치 작업' },
+      { file: 'assets/events/2026-12-banghwa-christmas-tree/02.jpg', caption: '환하게 불을 밝힌 방화 예배당 성탄 트리' }
+    ]
+  },
   /*
   {
     id: 'revival-2026-12',                               // 겹치지 않는 영문·숫자 이름
@@ -4764,6 +4775,10 @@ const UNION_EVENTS_UPCOMING = [
         .slice()
         .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 
+      /* 실제 앨범이 올라오면 '사진이 올라오면 이렇게 보입니다' 예시 화면은 접어 둡니다. */
+      const layoutPreviewEl = document.getElementById('eventLayoutPreview');
+      if (layoutPreviewEl) layoutPreviewEl.classList.toggle('hidden', list.length > 0);
+
       const summaryEl = document.getElementById('eventResultSummary');
       if (summaryEl) {
         const photoTotal = list.reduce((sum, a) => sum + (a.photos || []).length, 0);
@@ -4789,8 +4804,12 @@ const UNION_EVENTS_UPCOMING = [
 
       const upcomingEl = document.getElementById('eventUpcomingWrap');
       if (upcomingEl) {
-        const upcoming = (typeof EVENT_PHOTO_UPCOMING === 'undefined' || list.length) ? [] : EVENT_PHOTO_UPCOMING
-          .filter(u => eventMatchesCampus(u, activeEventCampus));
+        /* '사진 준비 중' 카드는 그 예배당 앨범이 아직 없을 때만 보여 줍니다.
+           (다른 예배당에 앨범이 생겨도 이 카드가 함께 사라지지 않도록) */
+        const albumTitles = new Set(albums.map(a => a.title));
+        const upcoming = (typeof EVENT_PHOTO_UPCOMING === 'undefined') ? [] : EVENT_PHOTO_UPCOMING
+          .filter(u => eventMatchesCampus(u, activeEventCampus))
+          .filter(u => !albumTitles.has(u.title));
         upcomingEl.innerHTML = upcoming.map(u => `
           <div class="rounded-2xl border-2 border-dashed border-duranno-200 bg-white p-4 sm:p-5 flex items-start gap-3.5">
             <span class="text-2xl leading-none mt-0.5" aria-hidden="true">📅</span>
