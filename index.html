@@ -511,6 +511,9 @@ const MEDIA_CONFIG = {
 <!-- =================== ★ [매주 수정 구역 끝] ★ =================== -->
 
   <!-- Tailwind CSS & 폰트 로드 -->
+  <!-- 홈 히어로 첫 배경 사진은 미리 받아 두어 첫 화면이 깜빡이지 않게 합니다 -->
+  <link rel="preload" as="image" href="assets/unyang-02-aerial-roof.jpg">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -555,6 +558,21 @@ const MEDIA_CONFIG = {
     .hero-pattern {
       background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
       background-size: 22px 22px;
+    }
+    /* 홈 히어로 배경 슬라이드쇼: 1초마다 부드럽게 교차 페이드 */
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 1000ms ease-in-out;
+      will-change: opacity;
+    }
+    .hero-slide.is-active { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-slide { transition: none; }
     }
     @keyframes pageFadeIn {
       from { opacity: 0; transform: translateY(6px); }
@@ -1196,15 +1214,29 @@ const MEDIA_CONFIG = {
          [PAGE 1] 홈 (HOME)
          =================================================================== -->
     <section id="page-home" class="page-view page-view-active">
-      <!-- 히어로 비전 배너 -->
-      <div class="relative bg-gradient-to-br from-duranno-800 via-duranno-600 to-duranno-500 text-white overflow-hidden">
-        <div class="absolute inset-0 hero-pattern opacity-60"></div>
-        <svg class="pointer-events-none absolute -right-14 -top-8 w-[380px] sm:w-[520px] h-auto opacity-[0.15]" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- 히어로 비전 배너 (교회 사진 1초 슬라이드쇼 배경) -->
+      <div class="relative bg-duranno-900 text-white overflow-hidden" style="background-color:#0B1B33;">
+        <!-- 배경 슬라이드: 운양예배당 6장 + 방화예배당 3장 -->
+        <div id="heroSlides" class="absolute inset-0" style="z-index:0;" aria-hidden="true">
+          <div class="hero-slide is-active" style="background-image:url('assets/unyang-02-aerial-roof.jpg');"></div>
+          <div class="hero-slide" style="background-image:url('assets/banghwa-01-exterior.jpg');"></div>
+          <div class="hero-slide" style="background-image:url('assets/unyang-05-sanctuary-a.jpg');"></div>
+          <div class="hero-slide" style="background-image:url('assets/banghwa-02-sanctuary-a.jpg');"></div>
+          <div class="hero-slide" style="background-image:url('assets/unyang-03-aerial-front.jpg');"></div>
+          <div class="hero-slide" style="background-image:url('assets/unyang-01-front.jpg');"></div>
+          <div class="hero-slide" style="background-image:url('assets/banghwa-03-sanctuary-b.jpg');"></div>
+          <div class="hero-slide" style="background-image:url('assets/unyang-06-sanctuary-b.jpg');"></div>
+          <div class="hero-slide" style="background-image:url('assets/unyang-04-park.jpg');"></div>
+        </div>
+        <!-- 글자가 또렷하게 읽히도록 어두운 반투명 오버레이 -->
+        <div class="absolute inset-0" style="z-index:1;background:linear-gradient(180deg, rgba(15,23,42,0.55) 0%, rgba(15,23,42,0.60) 55%, rgba(15,23,42,0.65) 100%);"></div>
+        <div class="absolute inset-0 hero-pattern opacity-30" style="z-index:2;"></div>
+        <svg class="pointer-events-none absolute -right-14 -top-8 w-[380px] sm:w-[520px] h-auto opacity-[0.12]" style="z-index:2;" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M75 20 C165 10, 215 65, 205 130 C195 185, 138 215, 78 210 C65 208, 56 202, 52 192 C82 196, 125 180, 144 144 C162 108, 152 58, 106 42 C88 36, 72 38, 64 42 L75 20 Z" fill="#F4B223"/>
           <path d="M66 44 C68 90, 76 102, 118 108 C76 114, 68 126, 66 178 C64 126, 56 114, 10 108 C56 102, 64 90, 66 44 Z" fill="#F4B223"/>
         </svg>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16" style="z-index:10;">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7 space-y-5">
               <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-sm font-bold tracking-wider">
@@ -3406,6 +3438,42 @@ const MEDIA_CONFIG = {
       }
     }
 
+    // ==================== 홈 히어로 배경 슬라이드쇼 ====================
+    /* 교회 사진 9장(운양 6 + 방화 3)이 1초마다 교차 페이드로 넘어갑니다.
+       타이머는 하나만 유지하고(중복 방지), 홈 화면이 보일 때만 돌립니다. */
+    const HERO_SLIDE_INTERVAL = 1000;
+    let heroSlideTimer = null;
+    let heroSlideIndex = 0;
+
+    function getHeroSlides() {
+      const wrap = document.getElementById('heroSlides');
+      return wrap ? wrap.querySelectorAll('.hero-slide') : [];
+    }
+
+    function startHeroSlideshow() {
+      if (heroSlideTimer !== null) return; // 이미 돌고 있으면 새로 만들지 않음
+      const slides = getHeroSlides();
+      if (slides.length < 2) return;
+      heroSlideTimer = window.setInterval(() => {
+        const nodes = getHeroSlides();
+        if (nodes.length < 2) return;
+        heroSlideIndex = (heroSlideIndex + 1) % nodes.length;
+        nodes.forEach((el, i) => el.classList.toggle('is-active', i === heroSlideIndex));
+      }, HERO_SLIDE_INTERVAL);
+    }
+
+    function stopHeroSlideshow() {
+      if (heroSlideTimer !== null) {
+        window.clearInterval(heroSlideTimer);
+        heroSlideTimer = null;
+      }
+    }
+
+    function syncHeroSlideshow(pageId) {
+      if (pageId === 'home') startHeroSlideshow();
+      else stopHeroSlideshow();
+    }
+
     // ==================== 멀티페이지 전환 내비게이션 ====================
     function navigateTo(pageId, updateHash = true, scroll = true) {
       const targetPage = VALID_PAGES.includes(pageId) ? pageId : 'home';
@@ -3422,6 +3490,9 @@ const MEDIA_CONFIG = {
         void activeSection.offsetWidth;
         activeSection.classList.add('page-view-active');
       }
+
+      /* 홈으로 돌아오면 슬라이드쇼를 이어서, 다른 페이지에서는 타이머를 멈춥니다. */
+      syncHeroSlideshow(targetPage);
 
       document.querySelectorAll('.nav-pill').forEach(btn => {
         const isMatch = btn.getAttribute('data-nav') === targetPage;
