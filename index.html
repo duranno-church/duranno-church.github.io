@@ -1567,30 +1567,6 @@ const EVENT_PHOTO_UPCOMING = [
             </div>
           </div>
         </div>
-
-        <!-- 홈 맨 아래: 두란노교회 카카오톡 채널 바로가기 -->
-        <a
-          href="https://pf.kakao.com/_lxaxoCT"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="두란노교회 카카오톡 채널 바로가기 (새 창)"
-          title="두란노교회 카카오톡 채널로 이동합니다"
-          class="group flex flex-col sm:flex-row items-center gap-4 sm:gap-6 rounded-3xl bg-[#FEE500] hover:bg-[#FFEB00] px-6 py-5 sm:px-8 sm:py-6 shadow-sm hover:shadow-md ring-1 ring-black/5 transition"
-        >
-          <span class="w-14 h-14 shrink-0 rounded-2xl bg-[#3C1E1E] text-[#FEE500] flex items-center justify-center shadow-sm">
-            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 3C6.99 3 3 6.13 3 10c0 2.38 1.55 4.46 3.88 5.69-.13.48-.62 2.13-.68 2.45-.01.06-.05.23.08.31.13.08.3.02.3.02.39-.05 2.2-1.45 2.55-1.7.6.09 1.23.14 1.87.14 5.01 0 9-3.13 9-7S17.01 3 12 3z"/>
-            </svg>
-          </span>
-          <span class="flex-1 text-center sm:text-left">
-            <span class="block text-sm font-extrabold tracking-wider text-[#3C1E1E]/60 uppercase">✦ KAKAO CHANNEL</span>
-            <span class="block font-display text-lg sm:text-xl font-black text-[#3C1E1E] mt-0.5">두란노교회 카카오톡 채널</span>
-            <span class="block text-sm text-[#3C1E1E]/75 mt-1 leading-relaxed">주일 예배 안내와 교회 소식을 카카오톡으로 가장 빠르게 받아보세요</span>
-          </span>
-          <span class="inline-flex items-center gap-1.5 shrink-0 px-5 py-3 rounded-xl bg-[#3C1E1E] text-[#FEE500] text-sm font-extrabold transition-all group-hover:gap-2.5">
-            채널 바로가기 <span aria-hidden="true">→</span>
-          </span>
-        </a>
       </div>
     </section>
 
@@ -2957,17 +2933,49 @@ const EVENT_PHOTO_UPCOMING = [
         </div>
       </div>
 
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-duranno-800 text-sm">
-        <div class="space-y-1.5">
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-5 pb-6 border-b border-duranno-800 text-sm">
+        <div class="space-y-1.5 min-w-0">
           <p class="font-extrabold text-white text-base">예수교대한성결교회 두란노교회 <span class="text-duranno-300 font-normal text-sm">Duranno Sungkyul Church</span></p>
-          <p class="text-duranno-100">서울방화예배당: 서울시 강서구 금낭화로52 (☎ 02-2662-5591) · 김포운양예배당: 김포시 모담공원로62 (☎ 031-987-9106)</p>
+          <p class="text-duranno-100 leading-snug"><span class="block"><span class="block sm:inline font-bold text-duranno-200">서울방화예배당</span> <span class="block sm:inline">서울시 강서구 금낭화로52 <span class="whitespace-nowrap">(☎ 02-2662-5591)</span></span></span><span class="block mt-0.5"><span class="block sm:inline font-bold text-duranno-200">김포운양예배당</span> <span class="block sm:inline">김포시 모담공원로62 <span class="whitespace-nowrap">(☎ 031-987-9106)</span></span></span></p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <a data-bind-href="youtubeChannelUrl" href="https://www.youtube.com/@durannotv/featured" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-duranno-800 hover:bg-duranno-700 text-white text-sm font-bold border border-duranno-700 transition">
-            YouTube 두목TV
+        <!-- 교회 공식 채널 바로가기: 유튜브 두목TV · 인스타그램 · 카카오톡 채널 -->
+        <div class="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end sm:gap-2.5 shrink-0 w-full lg:w-auto">
+          <!-- YouTube 두목TV -->
+          <a data-bind-href="youtubeChannelUrl" href="https://www.youtube.com/@durannotv/featured" target="_blank" rel="noopener noreferrer"
+             aria-label="YouTube 두목TV 채널 바로가기 (새 창)" title="클릭하면 YouTube 두목TV 채널로 이동합니다"
+             class="group inline-flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 min-h-[68px] sm:min-h-[44px] px-2 py-2.5 sm:px-3 sm:py-2 rounded-2xl sm:rounded-xl bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 hover:border-red-400/70 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+            <span class="inline-flex h-6 w-9 shrink-0 items-center justify-center transition-transform group-hover:scale-105">
+              <svg class="h-5 w-7" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#FF0000"/><path d="M11.4 5.6v8.8L19 10z" fill="#ffffff"/></svg>
+            </span>
+            <span class="whitespace-nowrap leading-tight">YouTube<span class="hidden sm:inline"> 두목TV</span></span>
           </a>
-          <a href="https://www.instagram.com/duranno_church" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-duranno-800 hover:bg-duranno-700 text-white text-sm font-bold border border-duranno-700 transition">
-            Instagram @duranno_church
+          <!-- Instagram @duranno_church -->
+          <a href="https://www.instagram.com/duranno_church" target="_blank" rel="noopener noreferrer"
+             aria-label="Instagram @duranno_church 바로가기 (새 창)" title="클릭하면 인스타그램 @duranno_church로 이동합니다"
+             class="group inline-flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 min-h-[68px] sm:min-h-[44px] px-2 py-2.5 sm:px-3 sm:py-2 rounded-2xl sm:rounded-xl bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 hover:border-pink-400/70 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+            <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center transition-transform group-hover:scale-105">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" aria-hidden="true">
+                <defs>
+                  <linearGradient id="footerIgGrad" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#FEDA75"/><stop offset="33%" stop-color="#FA7E1E"/><stop offset="66%" stop-color="#D62976"/><stop offset="100%" stop-color="#962FBF"/>
+                  </linearGradient>
+                </defs>
+                <rect x="0.5" y="0.5" width="23" height="23" rx="7" fill="url(#footerIgGrad)"/>
+                <rect x="4.6" y="4.6" width="14.8" height="14.8" rx="4.6" fill="none" stroke="#ffffff" stroke-width="2"/>
+                <circle cx="12" cy="12" r="3.6" fill="none" stroke="#ffffff" stroke-width="2"/>
+                <circle cx="16.9" cy="7.1" r="1.25" fill="#ffffff"/>
+              </svg>
+            </span>
+            <span class="whitespace-nowrap leading-tight">Instagram<span class="hidden sm:inline"> @duranno_church</span></span>
+          </a>
+          <!-- 카카오톡 채널 -->
+          <a href="https://pf.kakao.com/_lxaxoCT" target="_blank" rel="noopener noreferrer"
+             aria-label="두란노교회 카카오톡 채널 바로가기 (새 창)" title="클릭하면 두란노교회 카카오톡 채널로 이동합니다"
+             class="group inline-flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 min-h-[68px] sm:min-h-[44px] px-2 py-2.5 sm:px-3.5 sm:py-2 rounded-2xl sm:rounded-xl bg-[#FEE500] hover:bg-[#FFEB00] text-[#3C1E1E] text-xs sm:text-sm font-extrabold shadow-sm shadow-black/20 hover:shadow-md transition">
+            <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center transition-transform group-hover:scale-105">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.36 2 10.5c0 2.56 1.55 4.83 3.94 6.22-.15.6-.55 2.2-.63 2.55-.1.44.16.43.34.31.14-.09 2.24-1.5 3.16-2.12.72.1 1.45.16 2.19.16 5.52 0 10-3.36 10-7.62S17.52 3 12 3z"/></svg>
+            </span>
+            <span class="whitespace-nowrap leading-tight">카카오톡 채널</span>
           </a>
         </div>
       </div>
