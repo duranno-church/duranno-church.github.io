@@ -3497,14 +3497,25 @@ const EVENT_PHOTO_UPCOMING = [
         </p>
       </div>
 
-      <div class="shrink-0 px-4 sm:px-6 py-3 border-t border-duranno-100 bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <label class="inline-flex items-center gap-2 text-sm font-bold text-slate-600 cursor-pointer select-none min-h-[44px] sm:min-h-0">
-          <input type="checkbox" id="revivalPopupHideToday" onchange="onRevivalPopupHideTodayChange(this)" class="w-4 h-4 rounded border-slate-300 text-duranno-600 focus:ring-duranno-500">
-          오늘 하루 열지 않기
-        </label>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="openRevivalPopupDetail()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-duranno-600 hover:bg-duranno-700 text-white text-sm font-extrabold transition">자세히 보기</button>
-          <button type="button" onclick="closeRevivalPopup()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-duranno-50 hover:bg-duranno-100 text-duranno-800 border border-duranno-200 text-sm font-extrabold transition">닫기</button>
+      <div class="shrink-0 px-4 sm:px-6 py-3 border-t border-duranno-100 bg-white space-y-2.5">
+        <!-- 두목TV 라이브 바로가기 (부흥회 실시간 중계) -->
+        <a href="https://www.youtube.com/@durannotv/featured" target="_blank" rel="noopener noreferrer"
+           aria-label="두목TV 유튜브 라이브로 바로가기 (새 창)"
+           title="클릭하면 유튜브 두목TV 라이브로 이동합니다"
+           class="group flex w-full min-h-[48px] items-center justify-center gap-2 px-3 sm:px-4 py-3 rounded-xl bg-red-600 hover:bg-red-700 active:bg-red-800 text-white text-sm sm:text-base font-extrabold shadow-md shadow-red-600/20 transition">
+          <span aria-hidden="true" class="inline-flex shrink-0 items-center gap-1 rounded-md bg-white/20 px-1.5 py-0.5 text-[10px] font-black tracking-wider">● LIVE</span>
+          <span class="text-center break-keep leading-tight">두목TV 라이브 바로가기</span>
+          <svg class="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H18v4.5M17.25 6.75 6 18"/></svg>
+        </a>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <label class="inline-flex items-center gap-2 text-sm font-bold text-slate-600 cursor-pointer select-none min-h-[44px] sm:min-h-0">
+            <input type="checkbox" id="revivalPopupHideToday" onchange="onRevivalPopupHideTodayChange(this)" class="w-4 h-4 rounded border-slate-300 text-duranno-600 focus:ring-duranno-500">
+            오늘 하루 열지 않기
+          </label>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openRevivalPopupDetail()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-duranno-600 hover:bg-duranno-700 text-white text-sm font-extrabold transition">자세히 보기</button>
+            <button type="button" onclick="closeRevivalPopup()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-duranno-50 hover:bg-duranno-100 text-duranno-800 border border-duranno-200 text-sm font-extrabold transition">닫기</button>
+          </div>
         </div>
       </div>
     </div>
