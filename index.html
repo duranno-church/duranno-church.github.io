@@ -767,8 +767,14 @@ const EVENT_PHOTO_UPCOMING = [
           </span>
           <span class="hidden sm:inline text-duranno-100 font-medium">두란노교회는 말씀의 역사, 기도의 능력, 찬양의 기쁨이 있습니다</span>
         </div>
-        <div class="text-duranno-100 font-semibold">
-          사도행전을 이어가는 교회
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <span class="text-duranno-100 font-semibold whitespace-nowrap text-[13px] sm:text-sm">사도행전을 이어가는 교회</span>
+          <!-- 방문자 카운터: 오늘(KST 기준) · 전체. 값은 게시판 API(Apps Script)에서 가져옵니다. -->
+          <span id="visitorCounter" class="inline-flex items-center gap-1 rounded-full bg-white/15 ring-1 ring-white/20 px-2 py-1 text-[11px] sm:text-xs font-semibold leading-none whitespace-nowrap shrink-0" title="홈페이지 방문자 수 (오늘 · 전체)" aria-label="홈페이지 방문자 수">
+            <span class="text-duranno-100">오늘</span><b id="visitToday" class="text-star-gold font-extrabold tabular-nums">-</b>
+            <span class="text-white/40">·</span>
+            <span class="text-duranno-100">전체</span><b id="visitTotal" class="text-star-gold font-extrabold tabular-nums">-</b>
+          </span>
         </div>
       </div>
     </div>
@@ -5762,6 +5768,25 @@ const EVENT_PHOTO_UPCOMING = [
       openLightbox(items, idx || 0, BOARD_TYPE_LABEL[post.type] || '게시판');
     }
 
+    /* =========================== 방문자 카운터 (오늘 · 전체) =========================== */
+    /* 처음 방문(이 탭 세션)이면 visit(오늘+전체 1 증가), 새로고침이면 stats(증가 없이 현재 값)를 부릅니다. */
+    function initVisitorCounter() {
+      const todayEl = document.getElementById('visitToday');
+      const totalEl = document.getElementById('visitTotal');
+      if (!todayEl || !totalEl || !boardApiReady()) return;
+      const VISIT_KEY = 'duranno_visit_counted';
+      let counted = false;
+      try { counted = sessionStorage.getItem(VISIT_KEY) === '1'; } catch (err) { counted = false; }
+      boardApiGet({ action: counted ? 'stats' : 'visit', t: String(Date.now()) })
+        .then(data => {
+          if (!data || !data.ok) return;
+          todayEl.textContent = Number(data.today || 0).toLocaleString('ko-KR');
+          totalEl.textContent = Number(data.total || 0).toLocaleString('ko-KR');
+          try { sessionStorage.setItem(VISIT_KEY, '1'); } catch (err) {}
+        })
+        .catch(err => console.error('방문자 수를 불러오지 못했습니다:', err));
+    }
+
     /* =========================== 초기화 =========================== */
     function initBoard() {
       const campSel = document.getElementById('boardPostCampus');
@@ -5841,6 +5866,11 @@ const EVENT_PHOTO_UPCOMING = [
       } catch (err) {
         console.error('게시판/메뉴 초기화 중 오류:', err);
       }
+      try {
+        initVisitorCounter();
+      } catch (err) {
+        console.error('방문자 카운터 초기화 중 오류:', err);
+      }
     });
   </script>
 
@@ -5851,7 +5881,8 @@ const EVENT_PHOTO_UPCOMING = [
          (ID 1jNPqamqqZvzq4wWBIMejGDt7nrbBPPt95LECwnUjEus, 탭 이름 "게시글")
        · 서버 코드: Apps Script 프로젝트 "두란노교회 게시판 API" (웹 앱)
          - GET  ?action=list                         글 목록
-         - GET  ?action=unlock&id=ID&pw=PW           비밀글 열람
+         - GET  ?action=unlock&id=ID&pw=PW           비밀글 열람 (관리자 마스터키로도 열람 가능)
+         - GET  ?action=visit / ?action=stats        방문자 수(오늘·전체, 시트 탭 "방문자"에 함께 기록)
          - POST {action:'create' ...}                글 작성
          - POST {action:'delete', id, pw}            글 삭제
        · 이 파일 상단의 BOARD_API_URL 상수에 웹 앱 주소(.../exec)가 들어 있습니다.
