@@ -535,13 +535,30 @@ const EVENT_PHOTOS_DATA = [
   {
     id: 'banghwa-christmas-tree-2026-12',                // 겹치지 않는 영문·숫자 이름
     title: '서울방화 예배당 성탄 트리 작업',               // 앨범 제목
-    date: '2026.12',                                      // 행사 날짜 (화면에 그대로 표시)
+    date: '2026.11.21',                                   // 행사 날짜 (화면에 그대로 표시)
     campus: 'banghwa',                                    // 'all' | 'banghwa' | 'unyang'
     campusLabel: '서울방화예배당',
     desc: '외벽 성탄 트리 조명을 설치한 낮부터 환하게 불을 밝힌 밤까지',   // 한 줄 설명
     photos: [
       { file: 'assets/events/2026-12-banghwa-christmas-tree/01.jpg', caption: '외벽 성탄 트리 조명 설치 작업' },
       { file: 'assets/events/2026-12-banghwa-christmas-tree/02.jpg', caption: '환하게 불을 밝힌 방화 예배당 성탄 트리' }
+    ]
+  },
+  {
+    id: 'banghwa-kimjang-2026-11',                        // 겹치지 않는 영문·숫자 이름
+    title: '2026 서울방화 예배당 사랑의 김장 나눔',          // 앨범 제목
+    date: '2026.11.27 - 11.28',                           // 행사 날짜 (화면에 그대로 표시)
+    campus: 'banghwa',                                    // 'all' | 'banghwa' | 'unyang'
+    campusLabel: '서울방화예배당',
+    desc: '밭에서 직접 무를 수확하는 날부터 정성껏 버무리고 수육으로 함께 나눈 이틀간의 김장 이야기',
+    photos: [
+      { file: 'assets/events/2026-11-banghwa-kimjang/01.jpg', caption: '밭에서 직접 뽑은 무' },
+      { file: 'assets/events/2026-11-banghwa-kimjang/02.jpg', caption: '뽑은 무를 다듬어 모으는 손길' },
+      { file: 'assets/events/2026-11-banghwa-kimjang/03.jpg', caption: '김장 준비로 분주한 하우스 앞마당' },
+      { file: 'assets/events/2026-11-banghwa-kimjang/04.jpg', caption: '무채와 양념을 버무리는 실내 작업' },
+      { file: 'assets/events/2026-11-banghwa-kimjang/05.jpg', caption: '정성껏 껍질을 벗긴 무' },
+      { file: 'assets/events/2026-11-banghwa-kimjang/06.jpg', caption: '김장 양념을 앞에 두고 함께한 한 컷' },
+      { file: 'assets/events/2026-11-banghwa-kimjang/07.jpg', caption: '수육과 함께 나눈 따뜻한 식사' }
     ]
   },
   {
@@ -568,23 +585,6 @@ const EVENT_PHOTOS_DATA = [
       { file: 'assets/events/2026-11-29-banghwa-bible-recitation/14.jpg', caption: '마음이 성결한 자 족자를 들고 환하게 웃은 성도' },
       { file: 'assets/events/2026-11-29-banghwa-bible-recitation/15.jpg', caption: '믿음 심은 사람 족자를 들어 보인 성도' },
       { file: 'assets/events/2026-11-29-banghwa-bible-recitation/16.jpg', caption: '과자를 나누며 마무리한 나눔의 시간' }
-    ]
-  },
-  {
-    id: 'banghwa-kimjang-2026-11',                        // 겹치지 않는 영문·숫자 이름
-    title: '2026 서울방화 예배당 사랑의 김장 나눔',          // 앨범 제목
-    date: '2026.11.27 - 11.28',                           // 행사 날짜 (화면에 그대로 표시)
-    campus: 'banghwa',                                    // 'all' | 'banghwa' | 'unyang'
-    campusLabel: '서울방화예배당',
-    desc: '밭에서 직접 무를 수확하는 날부터 정성껏 버무리고 수육으로 함께 나눈 이틀간의 김장 이야기',
-    photos: [
-      { file: 'assets/events/2026-11-banghwa-kimjang/01.jpg', caption: '밭에서 직접 뽑은 무' },
-      { file: 'assets/events/2026-11-banghwa-kimjang/02.jpg', caption: '뽑은 무를 다듬어 모으는 손길' },
-      { file: 'assets/events/2026-11-banghwa-kimjang/03.jpg', caption: '김장 준비로 분주한 하우스 앞마당' },
-      { file: 'assets/events/2026-11-banghwa-kimjang/04.jpg', caption: '무채와 양념을 버무리는 실내 작업' },
-      { file: 'assets/events/2026-11-banghwa-kimjang/05.jpg', caption: '정성껏 껍질을 벗긴 무' },
-      { file: 'assets/events/2026-11-banghwa-kimjang/06.jpg', caption: '김장 양념을 앞에 두고 함께한 한 컷' },
-      { file: 'assets/events/2026-11-banghwa-kimjang/07.jpg', caption: '수육과 함께 나눈 따뜻한 식사' }
     ]
   },
   /*
@@ -4830,7 +4830,7 @@ const UNION_EVENTS_UPCOMING = [
       const list = albums
         .filter(a => eventMatchesCampus(a, activeEventCampus))
         .slice()
-        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+        .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
 
       /* 실제 앨범이 올라오면 '사진이 올라오면 이렇게 보입니다' 예시 화면은 접어 둡니다. */
       const layoutPreviewEl = document.getElementById('eventLayoutPreview');
