@@ -2804,17 +2804,17 @@ const EVENT_PHOTO_UPCOMING = [
             </button>
           </div>
 
-          <!-- 정적 HTML 한계 안내 -->
-          <div class="mt-5 rounded-2xl bg-amber-50/80 border border-amber-200 p-4 sm:p-5">
-            <p class="text-sm font-extrabold text-amber-900">※ 이 게시판은 지금 '예시(미리보기) 화면'입니다 — 꼭 확인해 주세요</p>
-            <ul class="mt-2 space-y-1.5 text-sm text-amber-900/90 leading-relaxed list-disc pl-5">
-              <li>서버가 없어서 <strong>작성하신 브라우저(localStorage)에만</strong> 글이 저장됩니다. 다른 사람의 글은 보이지 않고, 다른 기기·다른 브라우저에서는 남기신 글이 보이지 않습니다.</li>
-              <li>그래서 글을 쓰신 뒤 <strong>내용 복사 · 사무실 전화</strong>로 담당자에게 실제로 전달하실 수 있게 만들었습니다.</li>
-              <li>실제 교회 게시판으로 운영하시려면 서버(또는 구글폼·네이버폼) 연동이 필요합니다. 이 파일 맨 아래 <strong>[서버 연동 안내]</strong> 주석을 참고해 주세요.</li>
+          <!-- 게시판 운영 안내 -->
+          <div class="mt-5 rounded-2xl bg-duranno-50 border border-duranno-200 p-4 sm:p-5">
+            <p class="text-sm font-extrabold text-duranno-800">📌 게시판 이용 안내</p>
+            <ul class="mt-2 space-y-1.5 text-sm text-duranno-900/80 leading-relaxed list-disc pl-5">
+              <li>작성하신 글은 <strong>교회 게시판에 저장</strong>되며, 담당 교역자가 확인합니다.</li>
+              <li><strong>비밀글</strong>은 비밀번호를 입력해야 볼 수 있습니다. 목록에는 이름이 가려집니다.</li>
+              <li>사진은 최대 3장까지 자동으로 용량을 줄여 함께 저장됩니다.</li>
             </ul>
           </div>
 
-          <!-- 글 구분 탭 (선택한 예배당 게시판 안에서) -->
+                    <!-- 글 구분 탭 (선택한 예배당 게시판 안에서) -->
           <div class="mt-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="게시판 구분">
               <button type="button" id="boardTab-newcomer" role="tab" aria-selected="true" onclick="switchBoardTab('newcomer')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-600 text-white transition">새가족 등록</button>
@@ -3345,7 +3345,7 @@ const EVENT_PHOTO_UPCOMING = [
           <div id="boardPostPasswordWrap" class="mt-3">
             <label for="boardPostPassword" class="block font-bold text-slate-700 mb-1">비밀번호 (4자 이상) <span class="text-star-orange">*</span></label>
             <input id="boardPostPassword" type="password" inputmode="numeric" autocomplete="new-password" maxlength="20" placeholder="예) 1234" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-duranno-200 focus:outline-none focus:border-duranno-600">
-            <p class="mt-1 text-sm text-slate-500">비밀번호를 잊으시면 담당 교역자에게 문의해 주세요. (이 예시 화면에서는 브라우저에만 저장됩니다)</p>
+            <p class="mt-1 text-sm text-slate-500">비밀번호를 잊으시면 담당 교역자에게 문의해 주세요. (비밀번호는 글과 함께 교회 게시판에 저장됩니다)</p>
           </div>
         </div>
 
@@ -4932,7 +4932,6 @@ const EVENT_PHOTO_UPCOMING = [
     }
 
     /* =========================== 게시판 데이터 =========================== */
-    const BOARD_STORAGE_KEY = 'duranno_board_posts_v1';
     const BOARD_MAX_PHOTOS = 3;
     const BOARD_TYPE_LABEL = { newcomer: '새가족 등록', prayer: '기도·심방 요청' };
     const BOARD_CAMPUS_KEYS = ['banghwa', 'unyang'];
@@ -4955,96 +4954,76 @@ const EVENT_PHOTO_UPCOMING = [
       return BOARD_CONTACT[campus] || BOARD_CONTACT.banghwa;
     }
 
-    /* 예시 게시글의 사진 자리 (실제 등록 시 촬영·선택한 사진이 이 자리에 표시됩니다) */
-    const BOARD_SAMPLE_PHOTO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800">'
-      + '<rect width="800" height="800" fill="#E3EFFB"/>'
-      + '<rect x="40" y="40" width="720" height="720" fill="none" stroke="#0B5FA5" stroke-width="6" stroke-dasharray="18 12"/>'
-      + '<text x="400" y="380" text-anchor="middle" font-family="sans-serif" font-size="56" font-weight="bold" fill="#0B5FA5">예시 사진</text>'
-      + '<text x="400" y="452" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#475569">실제 등록 시 촬영·선택한 사진이 표시됩니다</text>'
-      + '</svg>'
-    );
+    /* =========================== 게시판 서버 (Google Apps Script + Google Sheets) =========================== */
+    /* ★ 두란노교회 게시판 스프레드시트에 연결된 Apps Script 웹 앱 주소 ★ */
+    const BOARD_API_URL = 'https://script.google.com/macros/s/AKfycbyKq7PtMrg7FQWbtYvGoENfIXorK5NrXXbdFyGvTB8ktkBiUytji-6AoFmyDZ6hxXsX/exec';
 
-    /* 예시 게시글 4건 (예배당별 새가족·기도 각 1건 · 비밀번호 1234 · '예시' 배지 표시) */
-    const BOARD_SAMPLE_POSTS = [
-      {
-        id: 'sample-newcomer-1', type: 'newcomer', campus: 'banghwa',
-        name: '김은숙', phone: '연락처 비공개',
-        title: '12월 첫 주일, 가족과 함께 새가족으로 등록합니다',
-        body: '안녕하세요. 남편과 초등 3학년 딸과 함께 방화예배당 2부 예배(오전 8:30)에 처음 나왔습니다.\n주일 오후 12시 30분 새가족반 안내를 받고 싶고, 다음 주부터 아이는 초등부에 보내려고 합니다.\n방문 때 1층 안내데스크에서 도와주셔서 감사했습니다.',
-        photos: [BOARD_SAMPLE_PHOTO], secret: true, password: '1234', createdAt: '2026-12-01T09:20:00+09:00', isSample: true
-      },
-      {
-        id: 'sample-prayer-2', type: 'prayer', campus: 'banghwa',
-        name: '최영미', phone: '연락처 비공개',
-        title: '남편 직장 문제와 가정을 위해 기도 부탁드립니다',
-        body: '남편이 다니던 회사가 정리해고를 하게 되어 다음 달부터 일자리를 찾아야 합니다.\n두 아이 학원비 걱정이 커서 마음이 무겁습니다. 가정이 흔들리지 않도록, 그리고 좋은 일자리를 만나도록 기도 부탁드립니다.\n가능하시면 이번 주중에 심방도 청하고 싶습니다.',
-        photos: [], secret: true, password: '1234', createdAt: '2026-12-01T20:10:00+09:00', isSample: true
-      },
-      {
-        id: 'sample-prayer-1', type: 'prayer', campus: 'unyang',
-        name: '이정호', phone: '연락처 비공개',
-        title: '아버지 수술을 위해 기도 부탁드립니다',
-        body: '아버지가 이번 주 목요일(12/3) 큰 수술을 앞두고 계십니다. 수술이 잘 마무리되고 회복이 빠르도록 기도 부탁드립니다.\n수술 후에는 병원 심방도 가능하시면 좋겠습니다.',
-        photos: [], secret: true, password: '1234', createdAt: '2026-12-01T14:05:00+09:00', isSample: true
-      },
-      {
-        id: 'sample-newcomer-2', type: 'newcomer', campus: 'unyang',
-        name: '박서연', phone: '연락처 비공개',
-        title: '운양예배당 3부 예배로 새가족 등록합니다',
-        body: '김포한강신도시로 이사 온 지 두 달 되었습니다. 운양예배당 3부(오전 11:30) 예배로 등록하고 싶습니다.\n5살, 7살 두 아이가 유치부에 다닐 수 있는지도 함께 알려 주시면 감사하겠습니다.',
-        photos: [], secret: false, password: '', createdAt: '2026-12-02T08:40:00+09:00', isSample: true
-      }
-    ];
+    const BOARD_PHOTO_MAX_SIDE = 800;      /* 사진 최대 변 800px */
+    const BOARD_PHOTO_QUALITY = 0.62;      /* JPEG 품질 0.62 */
+    const BOARD_PHOTO_MAX_CHARS = 45000;   /* 시트 셀 한도(50,000자) 안으로 맞춘 dataURL 최대 길이 */
 
     let boardState = {
       tab: 'newcomer', campus: 'banghwa', posts: [],
-      photos: [], pendingSecretId: null, detailId: null, lastPost: null, pendingDelete: false
+      photos: [], pendingSecretId: null, detailId: null, lastPost: null,
+      pendingDelete: false, pendingPw: '', unlocked: {}, loading: false, error: ''
     };
 
-    function loadBoardPosts() {
-      try {
-        const raw = localStorage.getItem(BOARD_STORAGE_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr : [];
-      } catch (e) {
-        return [];
-      }
+    function boardApiReady() {
+      return !!BOARD_API_URL && BOARD_API_URL.indexOf('http') === 0;
     }
 
-    function saveBoardPosts() {
-      try {
-        const mine = boardState.posts.filter(p => !p.isSample);
-        localStorage.setItem(BOARD_STORAGE_KEY, JSON.stringify(mine));
-        return true;
-      } catch (e) {
-        return false;
-      }
+    function boardApiGet(params) {
+      const qs = new URLSearchParams(params || {}).toString();
+      return fetch(BOARD_API_URL + (qs ? ('?' + qs) : ''), { method: 'GET', cache: 'no-store' })
+        .then(res => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        });
     }
 
-    /* 삭제한 예시 글은 새로고침해도 다시 나타나지 않도록 따로 기록합니다. */
-    const BOARD_DELETED_SAMPLES_KEY = 'duranno_board_deleted_samples_v1';
-
-    function loadDeletedSampleIds() {
-      try {
-        const raw = localStorage.getItem(BOARD_DELETED_SAMPLES_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr : [];
-      } catch (e) {
-        return [];
-      }
+    /* text/plain 으로 보내면 브라우저 사전 요청(preflight) 없이 Apps Script 로 전달됩니다. */
+    function boardApiPost(payload) {
+      return fetch(BOARD_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload || {})
+      }).then(res => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      });
     }
 
-    function saveDeletedSampleIds(ids) {
-      try {
-        localStorage.setItem(BOARD_DELETED_SAMPLES_KEY, JSON.stringify(ids));
-        return true;
-      } catch (e) {
-        return false;
+    /* 시트에서 글 목록을 불러옵니다. (비밀글은 제목·작성자만 오고 본문은 비밀번호 확인 후 받습니다) */
+    async function loadBoardFromServer() {
+      if (!boardApiReady()) {
+        boardState.posts = [];
+        boardState.error = 'no_api';
+        renderBoardPosts();
+        return;
       }
+      boardState.loading = true;
+      boardState.error = '';
+      renderBoardPosts();
+      try {
+        const data = await boardApiGet({ action: 'list' });
+        if (data && data.ok && Array.isArray(data.posts)) {
+          boardState.posts = data.posts;
+        } else {
+          boardState.error = (data && data.error) || 'list_failed';
+        }
+      } catch (err) {
+        boardState.error = 'network';
+        console.error('게시판 목록을 불러오지 못했습니다:', err);
+      }
+      boardState.loading = false;
+      renderBoardPosts();
     }
 
-    function maskName(name) {
+    function boardPostById(id) {
+      return boardState.unlocked[id] || boardState.posts.find(p => p.id === id) || null;
+    }
+
+        function maskName(name) {
       const s = String(name || '').trim();
       if (!s) return '○○○';
       if (s.length === 1) return s;
@@ -5074,6 +5053,28 @@ const EVENT_PHOTO_UPCOMING = [
       const listEl = document.getElementById('boardPostList');
       const sumEl = document.getElementById('boardListSummary');
       if (!listEl) return;
+
+      if (boardState.loading) {
+        listEl.innerHTML = '<div class="md:col-span-2 text-center py-12 rounded-2xl bg-duranno-50 border border-duranno-100">'
+          + '<p class="text-3xl" aria-hidden="true">⏳</p>'
+          + '<p class="mt-2 font-extrabold text-duranno-800">게시판 글을 불러오는 중입니다…</p></div>';
+        if (sumEl) sumEl.textContent = '';
+        return;
+      }
+
+      if (boardState.error) {
+        const msg = boardState.error === 'no_api'
+          ? '게시판 서버 주소가 설정되지 않았습니다.'
+          : '게시판 글을 불러오지 못했습니다.';
+        listEl.innerHTML = '<div class="md:col-span-2 text-center py-12 rounded-2xl bg-amber-50 border border-amber-200">'
+          + '<p class="text-3xl" aria-hidden="true">📡</p>'
+          + '<p class="mt-2 font-extrabold text-amber-900">' + escapeHtml(msg) + '</p>'
+          + '<p class="mt-1 text-sm text-amber-900/80">잠시 후 다시 시도해 주세요. 급한 사정은 교회 사무실로 전화해 주세요.</p>'
+          + '<button type="button" onclick="loadBoardFromServer()" class="mt-4 px-4 py-2.5 rounded-xl bg-duranno-600 hover:bg-duranno-700 text-white text-sm font-extrabold transition">다시 불러오기</button>'
+          + '</div>';
+        if (sumEl) sumEl.textContent = '';
+        return;
+      }
 
       const tabLabel = BOARD_TYPE_LABEL[boardState.tab] || '';
       const c = boardContact(boardState.campus);
@@ -5105,7 +5106,6 @@ const EVENT_PHOTO_UPCOMING = [
         const typeLabel = BOARD_TYPE_LABEL[post.type] || post.type;
         const badges = [
           '<span class="px-2.5 py-1 rounded-full bg-duranno-600 text-white text-sm font-extrabold">' + escapeHtml(typeLabel) + '</span>',
-          post.isSample ? '<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-sm font-extrabold">예시</span>' : '',
           post.secret ? '<span class="px-2.5 py-1 rounded-full bg-slate-800 text-white text-sm font-extrabold">🔒 비밀글</span>' : ''
         ].filter(Boolean).join('');
         const photoBadge = (post.photos && post.photos.length)
@@ -5243,36 +5243,19 @@ const EVENT_PHOTO_UPCOMING = [
       }, 120);
     }
 
-    /* 사진: 캔버스로 리사이즈·압축 (최대 1200px, JPEG 72%) */
-    function compressImageFile(file, maxSide, quality) {
-      return new Promise(resolve => {
-        if (!file || !file.type || file.type.indexOf('image/') !== 0) { resolve(null); return; }
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            try {
-              const scale = Math.min(1, (maxSide || 1200) / Math.max(img.width, img.height));
-              const w = Math.max(1, Math.round(img.width * scale));
-              const h = Math.max(1, Math.round(img.height * scale));
-              const canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext('2d');
-              ctx.fillStyle = '#ffffff';
-              ctx.fillRect(0, 0, w, h);
-              ctx.drawImage(img, 0, 0, w, h);
-              resolve(canvas.toDataURL('image/jpeg', quality || 0.72));
-            } catch (e) {
-              resolve(null);
-            }
-          };
-          img.onerror = () => resolve(null);
-          img.src = reader.result;
-        };
-        reader.onerror = () => resolve(null);
-        reader.readAsDataURL(file);
-      });
+    /* 사진: 시트 셀(50,000자)에 맞게 최대 변 800px · JPEG 0.62 로 압축 (넘치면 조금씩 더 줄임) */
+    async function compressBoardPhoto(file) {
+      let side = BOARD_PHOTO_MAX_SIDE;
+      let quality = BOARD_PHOTO_QUALITY;
+      let dataUrl = await compressImageFile(file, side, quality);
+      let tries = 0;
+      while (dataUrl && dataUrl.length > BOARD_PHOTO_MAX_CHARS && tries < 6) {
+        quality = Math.max(0.35, Math.round((quality - 0.08) * 100) / 100);
+        side = Math.max(360, Math.round(side * 0.85));
+        dataUrl = await compressImageFile(file, side, quality);
+        tries++;
+      }
+      return (dataUrl && dataUrl.length <= BOARD_PHOTO_MAX_CHARS) ? dataUrl : null;
     }
 
     async function handleBoardPhotoPick(ev) {
@@ -5285,9 +5268,9 @@ const EVENT_PHOTO_UPCOMING = [
           showToast('사진은 최대 ' + BOARD_MAX_PHOTOS + '장까지 올리실 수 있습니다.');
           break;
         }
-        const dataUrl = await compressImageFile(files[i], 1200, 0.72);
+        const dataUrl = await compressBoardPhoto(files[i]);
         if (!dataUrl) {
-          showToast('사진을 불러오지 못했습니다. 다른 사진으로 다시 시도해 주세요.');
+          showToast('사진 용량이 커서 첨부하지 못했습니다. 다른 사진으로 다시 시도해 주세요.');
           continue;
         }
         boardState.photos.push(dataUrl);
@@ -5312,7 +5295,7 @@ const EVENT_PHOTO_UPCOMING = [
       renderBoardPhotoPreview();
     }
 
-    function submitBoardPost(ev) {
+    async function submitBoardPost(ev) {
       if (ev) ev.preventDefault();
       const typeEl = document.getElementById('boardPostType');
       const campEl = document.getElementById('boardPostCampus');
@@ -5341,6 +5324,10 @@ const EVENT_PHOTO_UPCOMING = [
         if (pwEl) pwEl.focus();
         return;
       }
+      if (!boardApiReady()) {
+        showToast('게시판 서버 주소가 설정되지 않아 저장할 수 없습니다. 교회 사무실로 전화해 주세요.');
+        return;
+      }
       if (type === 'newcomer' && boardState.photos.length === 0) {
         const ok = window.confirm('새가족 등록은 사진을 함께 올리시면 담당 교역자가 더 정확히 안내해 드립니다.\n\n사진 없이 등록하시겠어요?');
         if (!ok) return;
@@ -5355,17 +5342,46 @@ const EVENT_PHOTO_UPCOMING = [
         secret: secret, password: password,
         createdAt: new Date().toISOString()
       };
-      boardState.posts.unshift(post);
-      const saved = saveBoardPosts();
-      boardState.lastPost = post;
-      resetBoardForm();
-      closeModal('boardWriteModal');
-      boardState.tab = type;
-      boardState.campus = campus;
-      switchBoardTab(type);
-      switchBoardCampus(campus);
-      openBoardSuccess(post, saved);
-      if (!saved) showToast('사진 용량이 커서 브라우저에 저장하지 못했습니다. 글 내용을 복사해 꼭 전달해 주세요.');
+
+      const form = document.getElementById('boardWriteForm');
+      const buttons = form ? form.querySelectorAll('button') : [];
+      const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+      const submitLabel = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '저장 중…'; }
+
+      try {
+        const data = await boardApiPost({
+          action: 'create', id: post.id, type: post.type, campus: post.campus,
+          name: post.name, phone: post.phone, title: post.title, body: post.body,
+          photos: post.photos, secret: post.secret, password: post.password,
+          createdAt: post.createdAt
+        });
+        if (!data || !data.ok) throw new Error((data && data.error) || 'save_failed');
+        post.id = data.id || post.id;
+
+        const visible = { id: post.id, type: post.type, campus: post.campus, name: post.name, phone: '',
+          title: post.title, body: '', photos: [], photoCount: post.photos.length,
+          secret: post.secret, createdAt: post.createdAt };
+        if (post.secret) {
+          boardState.unlocked[post.id] = post;
+          boardState.pendingPw = post.password || '';
+        }
+        boardState.posts.unshift(post.secret ? visible : post);
+        boardState.lastPost = post;
+        resetBoardForm();
+        closeModal('boardWriteModal');
+        boardState.tab = type;
+        boardState.campus = campus;
+        switchBoardTab(type);
+        switchBoardCampus(campus);
+        openBoardSuccess(post, true);
+        loadBoardFromServer();
+      } catch (err) {
+        console.error('게시판 저장 실패:', err);
+        showToast('게시판에 저장하지 못했습니다. 잠시 후 다시 등록하시거나, 글 내용을 복사해 담당 교역자에게 전달해 주세요.');
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitLabel || '글 등록하기'; }
+      }
     }
 
     /* =========================== 실제 전달 =========================== */
@@ -5391,16 +5407,16 @@ const EVENT_PHOTO_UPCOMING = [
       const metaEl = document.getElementById('boardSuccessMeta');
       const noticeEl = document.getElementById('boardSuccessNotice');
       const callLink = document.getElementById('boardCallLink');
-      if (titleEl) titleEl.textContent = (BOARD_TYPE_LABEL[post.type] || '') + ' 글이 작성되었습니다';
+      if (titleEl) titleEl.textContent = (BOARD_TYPE_LABEL[post.type] || '') + ' 글이 등록되었습니다';
       if (metaEl) {
         metaEl.textContent = c.campusName + ' · ' + maskName(post.name)
           + ' · ' + formatBoardDate(post.createdAt) + (post.secret ? ' · 🔒 비밀글' : '');
       }
       if (noticeEl) {
         noticeEl.textContent = (saved
-          ? '이 브라우저에 저장되었습니다. '
-          : '사진 용량이 커서 브라우저에는 저장하지 못했습니다. ')
-          + '글 내용을 복사해 담당 교역자에게 전달하시거나, ' + c.campusName + ' 사무실(' + c.telLabel + ')로 전화해 주세요.';
+          ? '교회 게시판에 저장되었습니다. 담당 교역자가 확인하게 됩니다. '
+          : '게시판에 저장하지 못했습니다. ')
+          + '급한 사정은 ' + c.campusName + ' 사무실(' + c.telLabel + ')로 전화해 주세요.';
       }
       const callTarget = document.getElementById('boardCallTarget');
       if (callTarget) callTarget.textContent = '전화 문의: ' + c.campusName + ' 교회 사무실 (' + c.telLabel + ')';
@@ -5417,14 +5433,14 @@ const EVENT_PHOTO_UPCOMING = [
     }
 
     function boardCopyDetail() {
-      const post = boardState.posts.find(p => p.id === boardState.detailId);
+      const post = boardPostById(boardState.detailId);
       if (!post) return;
       copyText(buildBoardDeliverText(post), '글 내용이 복사되었습니다.');
     }
 
     /* =========================== 글 삭제 =========================== */
     function requestBoardDelete() {
-      const post = boardState.posts.find(p => p.id === boardState.detailId);
+      const post = boardPostById(boardState.detailId);
       if (!post) return;
       if (post.secret) {
         /* 비밀글은 상세 모달을 잠시 닫고 비밀번호 확인을 받습니다(모달 겹침 방지). */
@@ -5437,45 +5453,47 @@ const EVENT_PHOTO_UPCOMING = [
 
     function confirmBoardDelete(post) {
       if (!window.confirm('이 글을 삭제하시겠습니까?\n삭제한 글은 되돌릴 수 없습니다.')) return;
-      deleteBoardPost(post.id);
+      deleteBoardPost(post.id, post.secret ? (boardState.pendingPw || '') : '');
     }
 
-    function deleteBoardPost(id) {
-      const idx = boardState.posts.findIndex(p => p.id === id);
-      if (idx < 0) return;
-      const target = boardState.posts[idx];
-      boardState.posts.splice(idx, 1);
-      if (target.isSample) {
-        const deleted = loadDeletedSampleIds();
-        if (deleted.indexOf(target.id) < 0) { deleted.push(target.id); saveDeletedSampleIds(deleted); }
-      } else {
-        const saved = saveBoardPosts();
-        if (!saved) showToast('브라우저 저장에 실패해 새로고침하면 글이 다시 보일 수 있습니다.');
+    async function deleteBoardPost(id, pw) {
+      if (!boardApiReady()) { showToast('게시판 서버 주소가 설정되지 않았습니다.'); return; }
+      try {
+        const data = await boardApiPost({ action: 'delete', id: id, pw: pw || '' });
+        if (!data || !data.ok) {
+          if (data && data.error === 'wrong_password') { showToast('비밀번호가 맞지 않아 삭제하지 못했습니다.'); return; }
+          if (data && data.error !== 'not_found') { showToast('글을 삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.'); return; }
+          showToast('이미 삭제된 글입니다.');
+        } else {
+          showToast('글이 삭제되었습니다.');
+        }
+        const idx = boardState.posts.findIndex(p => p.id === id);
+        if (idx >= 0) boardState.posts.splice(idx, 1);
+        delete boardState.unlocked[id];
+        if (boardState.detailId === id) boardState.detailId = null;
+        boardState.pendingPw = '';
+        closeModal('boardDetailModal');
+        renderBoardPosts();
+      } catch (err) {
+        console.error('게시판 삭제 실패:', err);
+        showToast('글을 삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.');
       }
-      if (boardState.detailId === id) boardState.detailId = null;
-      closeModal('boardDetailModal');
-      renderBoardPosts();
-      showToast('글이 삭제되었습니다.');
     }
 
     /* =========================== 비밀글 · 상세 =========================== */
     function requestBoardOpen(id) {
-      const post = boardState.posts.find(p => p.id === id);
+      const post = boardPostById(id);
       if (!post) return;
-      if (post.secret) { openBoardPassword(id); return; }
+      if (post.secret && !boardState.unlocked[id]) { openBoardPassword(id); return; }
       openBoardDetail(id);
     }
 
     function openBoardPassword(id, forDelete) {
       boardState.pendingSecretId = id;
       boardState.pendingDelete = !!forDelete;
-      const post = boardState.posts.find(p => p.id === id);
       const hint = document.getElementById('boardPasswordHint');
       if (hint) {
-        const base = (post && post.isSample)
-          ? '예시 게시글입니다. 비밀번호는 1234 입니다.'
-          : '작성하실 때 정하신 비밀번호를 입력해 주세요.';
-        hint.textContent = (forDelete ? '글을 삭제하려면 ' : '') + base;
+        hint.textContent = (forDelete ? '글을 삭제하려면 ' : '') + '작성하실 때 정하신 비밀번호를 입력해 주세요.';
       }
       const inp = document.getElementById('boardPasswordInput');
       if (inp) inp.value = '';
@@ -5485,30 +5503,49 @@ const EVENT_PHOTO_UPCOMING = [
       setTimeout(() => { if (inp) inp.focus(); }, 120);
     }
 
-    function submitBoardPassword(ev) {
+    async function submitBoardPassword(ev) {
       if (ev) ev.preventDefault();
-      const post = boardState.posts.find(p => p.id === boardState.pendingSecretId);
+      const id = boardState.pendingSecretId;
+      const post = boardPostById(id);
       const inp = document.getElementById('boardPasswordInput');
       const err = document.getElementById('boardPasswordError');
+      const form = inp ? inp.closest('form') : null;
+      const btn = form ? form.querySelector('button[type="submit"]') : null;
       const val = ((inp && inp.value) || '').trim();
       if (!post) return;
-      if (val && val === String(post.password || '')) {
-        if (err) err.classList.add('hidden');
-        closeModal('boardPasswordModal');
-        if (boardState.pendingDelete) {
-          boardState.pendingDelete = false;
-          confirmBoardDelete(post);
-        } else {
-          openBoardDetail(post.id);
-        }
-      } else {
+      if (!val) {
         if (err) err.classList.remove('hidden');
-        if (inp) { inp.focus(); inp.select(); }
+        if (inp) inp.focus();
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
+      try {
+        const data = await boardApiGet({ action: 'unlock', id: post.id, pw: val });
+        if (data && data.ok && data.post) {
+          boardState.unlocked[post.id] = data.post;
+          boardState.pendingPw = val;
+          if (err) err.classList.add('hidden');
+          closeModal('boardPasswordModal');
+          if (boardState.pendingDelete) {
+            boardState.pendingDelete = false;
+            confirmBoardDelete(data.post);
+          } else {
+            openBoardDetail(post.id);
+          }
+        } else {
+          if (err) err.classList.remove('hidden');
+          if (inp) { inp.focus(); inp.select(); }
+        }
+      } catch (e) {
+        console.error('비밀번호 확인 실패:', e);
+        showToast('비밀번호를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '확인'; }
       }
     }
 
     function openBoardDetail(id) {
-      const post = boardState.posts.find(p => p.id === id);
+      const post = boardPostById(id);
       if (!post) return;
       boardState.detailId = id;
       const c = boardContact(post.campus);
@@ -5526,7 +5563,6 @@ const EVENT_PHOTO_UPCOMING = [
         '<div class="flex flex-wrap items-center gap-2">'
         + '<span class="px-2.5 py-1 rounded-full bg-duranno-50 text-duranno-700 border border-duranno-200 text-sm font-extrabold">' + escapeHtml(c.campusName) + '</span>'
         + '<span class="px-2.5 py-1 rounded-full bg-white text-slate-700 border border-duranno-200 text-sm font-bold">담당 ' + escapeHtml(c.pastor) + ' · 사무실 ' + escapeHtml(c.telLabel) + '</span>'
-        + (post.isSample ? '<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-sm font-extrabold">예시 게시글</span>' : '')
         + (post.secret ? '<span class="px-2.5 py-1 rounded-full bg-slate-800 text-white text-sm font-extrabold">🔒 비밀글</span>' : '')
         + '</div>'
         + '<h2 class="font-display text-xl sm:text-2xl font-black text-duranno-800 leading-snug">' + escapeHtml(post.title) + '</h2>'
@@ -5555,7 +5591,7 @@ const EVENT_PHOTO_UPCOMING = [
     }
 
     function openBoardPhoto(id, idx) {
-      const post = boardState.posts.find(p => p.id === id);
+      const post = boardPostById(id);
       if (!post || !post.photos || !post.photos.length) return;
       const items = post.photos.map((src, i) => ({
         src: src,
@@ -5567,8 +5603,6 @@ const EVENT_PHOTO_UPCOMING = [
 
     /* =========================== 초기화 =========================== */
     function initBoard() {
-      const deletedSamples = loadDeletedSampleIds();
-      boardState.posts = loadBoardPosts().concat(BOARD_SAMPLE_POSTS.filter(p => deletedSamples.indexOf(p.id) < 0));
       const campSel = document.getElementById('boardPostCampus');
       if (campSel) campSel.value = boardState.campus;
       syncBoardWriteTypeUI();
@@ -5576,6 +5610,7 @@ const EVENT_PHOTO_UPCOMING = [
       renderBoardPhotoPreview();
       switchBoardTab(boardState.tab);
       switchBoardCampus(boardState.campus);
+      loadBoardFromServer();
     }
 
     function initNavInteractions() {
@@ -5649,33 +5684,20 @@ const EVENT_PHOTO_UPCOMING = [
   </script>
 
   <!-- ===================================================================
-       [서버 연동 안내] 새가족·기도 게시판을 실제로 운영하시려면
+       [게시판 운영 안내] 새가족·기도 게시판은 Google Sheets + Apps Script 로 저장됩니다.
        -------------------------------------------------------------------
-       지금은 서버가 없어 글과 사진이 '작성한 브라우저(localStorage)'에만 저장됩니다.
-       실제 교회 게시판으로 쓰시려면 아래 중 한 가지를 권합니다.
-
-       1) 가장 쉬운 방법 — 구글폼 / 네이버폼 (무료, 서버·개발 불필요)
-          · 폼에 '예배당 / 이름 / 연락처 / 제목 / 내용 / 사진 첨부 / 비밀글' 항목을 만들고
-            이 페이지의 '새 글 작성하기' 버튼을 그 폼 주소로 연결하면 됩니다.
-          · 응답은 구글 스프레드시트·네이버폼 응답함에 쌓이고 담당자 메일로 알림을 받을 수 있습니다.
-          · 사진 첨부와 비밀번호 잠금은 폼 서비스 기능을 그대로 이용하세요.
-          · 연결 위치: goBoardWrite() 안의 openBoardWrite(t) 대신
-            window.open('폼 주소', '_blank') 로 바꾸면 됩니다.
-
-       2) 교회 홈페이지에 게시판을 직접 두는 방법 — Firebase / Supabase / Netlify Forms
-          · posts 테이블: id, type(newcomer|prayer), campus, name, phone, title, body,
-            photos(스토리지 URL 배열), secret(bool), password_hash, created_at
-          · 사진은 Storage 에 올리고 URL만 저장하세요. (base64를 DB에 넣지 마세요)
-          · 비밀번호는 반드시 해시(bcrypt 등)로 저장하고 서버에서 확인하세요.
-          · 개인정보(이름·연락처·사진)는 이용 목적·보관 기간을 안내하고,
-            목록에서는 지금처럼 이름을 마스킹(김○○)하는 것을 권합니다.
-          · 이 파일의 boardState / renderBoardPosts / submitBoardPost 가
-            지금 localStorage 를 쓰는 부분이므로, 그 부분만 서버 API 호출로 바꾸면 됩니다.
-
-       3) 내용 복사·교회 사무실 전화 전달은 그대로 유지하세요.
-          서버를 붙이기 전까지는 작성 후 [글 내용 복사 / 교회 사무실 전화]로
-          담당자에게 실제 전달하는 흐름이 가장 확실합니다.
-          (사무실 번호: BOARD_CONTACT 상수에서 수정)
+       · 데이터: Google 스프레드시트 "두란노교회 게시판"
+         (ID 1jNPqamqqZvzq4wWBIMejGDt7nrbBPPt95LECwnUjEus, 탭 이름 "게시글")
+       · 서버 코드: Apps Script 프로젝트 "두란노교회 게시판 API" (웹 앱)
+         - GET  ?action=list                         글 목록
+         - GET  ?action=unlock&id=ID&pw=PW           비밀글 열람
+         - POST {action:'create' ...}                글 작성
+         - POST {action:'delete', id, pw}            글 삭제
+       · 이 파일 상단의 BOARD_API_URL 상수에 웹 앱 주소(.../exec)가 들어 있습니다.
+         웹 앱을 새 버전으로 다시 배포하면 주소는 그대로이고 동작만 바뀝니다.
+       · 사진은 최대 3장, 최대 변 800px · JPEG 0.62 로 압축해 시트 셀에 저장합니다.
+       · 개인정보(이름·연락처·사진)는 새가족 안내와 심방 목적으로만 사용하고,
+         목록에서는 이름을 마스킹(김○○)해 보여 줍니다.
        =================================================================== -->
 </body>
 </html>
