@@ -559,16 +559,37 @@ const MEDIA_CONFIG = {
       background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
       background-size: 22px 22px;
     }
-    /* 홈 히어로 배경 슬라이드쇼: 4초마다 부드럽게 교차 페이드 */
+    /* 홈 히어로 배경 슬라이드쇼: 4초마다 부드럽게 교차 페이드
+       사진이 과하게 확대·잘리지 않도록 뒤에 같은 사진을 흐리게 깔고,
+       앞에는 사진 전체가 보이도록 축소해 담습니다. */
     .hero-slide {
       position: absolute;
       inset: 0;
+      opacity: 0;
+      transition: opacity 1200ms ease-in-out;
+      will-change: opacity;
+    }
+    /* 뒤 배경: 같은 사진을 화면 가득 채우고 흐리게 */
+    .hero-slide-blur {
+      position: absolute;
+      inset: -40px;
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      opacity: 0;
-      transition: opacity 1000ms ease-in-out;
-      will-change: opacity;
+      transform: scale(1.08);
+      filter: blur(38px) brightness(1) saturate(1.12);
+    }
+    /* 앞 사진: 잘리지 않게 전체가 보이게 (좌우 끝은 JS가 사진 폭에 맞춰 부드럽게 지움) */
+    .hero-slide-photo {
+      position: absolute;
+      inset: 0;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    @media (max-width: 767px) {
+      /* 모바일은 화면이 좁아 잘라서 채우는 편이 자연스럽습니다. */
+      .hero-slide-photo { background-size: cover; }
     }
     .hero-slide.is-active { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
@@ -1214,29 +1235,54 @@ const MEDIA_CONFIG = {
          [PAGE 1] 홈 (HOME)
          =================================================================== -->
     <section id="page-home" class="page-view page-view-active">
-      <!-- 히어로 비전 배너 (교회 사진 1초 슬라이드쇼 배경) -->
-      <div class="relative bg-duranno-900 text-white overflow-hidden" style="background-color:#0B1B33;">
-        <!-- 배경 슬라이드: 운양예배당 6장 + 방화예배당 3장 -->
+      <!-- 히어로 비전 배너 (교회 사진 4초 슬라이드쇼 배경 · 사진 전체가 보이도록 조정) -->
+      <div class="relative bg-duranno-900 text-white overflow-hidden flex items-center min-h-[540px] md:min-h-[620px] lg:min-h-[680px]" style="background-color:#0B1B33;">
+        <!-- 배경 슬라이드: 운양예배당 6장 + 방화예배당 2장 (사진 전체가 보이도록 담음) -->
         <div id="heroSlides" class="absolute inset-0" style="z-index:0;" aria-hidden="true">
-          <div class="hero-slide is-active" style="background-image:url('assets/unyang-02-aerial-roof.jpg');"></div>
-          <div class="hero-slide" style="background-image:url('assets/banghwa-01-exterior.jpg');"></div>
-          <div class="hero-slide" style="background-image:url('assets/unyang-05-sanctuary-a.jpg');"></div>
-          <div class="hero-slide" style="background-image:url('assets/banghwa-02-sanctuary-a.jpg');"></div>
-          <div class="hero-slide" style="background-image:url('assets/unyang-03-aerial-front.jpg');"></div>
-          <div class="hero-slide" style="background-image:url('assets/unyang-01-front.jpg');"></div>
-          <div class="hero-slide" style="background-image:url('assets/banghwa-03-sanctuary-b.jpg');"></div>
-          <div class="hero-slide" style="background-image:url('assets/unyang-06-sanctuary-b.jpg');"></div>
-          <div class="hero-slide" style="background-image:url('assets/unyang-04-park.jpg');"></div>
+          <div class="hero-slide is-active" data-ar="1.777">
+            <div class="hero-slide-blur" style="background-image:url('assets/unyang-02-aerial-roof.jpg');"></div>
+            <div class="hero-slide-photo" style="background-image:url('assets/unyang-02-aerial-roof.jpg');"></div>
+          </div>
+          <div class="hero-slide" data-ar="1.333">
+            <div class="hero-slide-blur" style="background-image:url('assets/unyang-05-sanctuary-a.jpg');"></div>
+            <div class="hero-slide-photo" style="background-image:url('assets/unyang-05-sanctuary-a.jpg');"></div>
+          </div>
+          <div class="hero-slide" data-ar="1.333">
+            <div class="hero-slide-blur" style="background-image:url('assets/banghwa-02-sanctuary-a.jpg');"></div>
+            <div class="hero-slide-photo" style="background-image:url('assets/banghwa-02-sanctuary-a.jpg');"></div>
+          </div>
+          <div class="hero-slide" data-ar="1.777">
+            <div class="hero-slide-blur" style="background-image:url('assets/unyang-03-aerial-front.jpg');"></div>
+            <div class="hero-slide-photo" style="background-image:url('assets/unyang-03-aerial-front.jpg');"></div>
+          </div>
+          <div class="hero-slide" data-ar="1.333">
+            <div class="hero-slide-blur" style="background-image:url('assets/unyang-01-front.jpg');"></div>
+            <div class="hero-slide-photo" style="background-image:url('assets/unyang-01-front.jpg');"></div>
+          </div>
+          <div class="hero-slide" data-ar="1.333">
+            <div class="hero-slide-blur" style="background-image:url('assets/banghwa-03-sanctuary-b.jpg');"></div>
+            <div class="hero-slide-photo" style="background-image:url('assets/banghwa-03-sanctuary-b.jpg');"></div>
+          </div>
+          <div class="hero-slide" data-ar="1.333">
+            <div class="hero-slide-blur" style="background-image:url('assets/unyang-06-sanctuary-b.jpg');"></div>
+            <div class="hero-slide-photo" style="background-image:url('assets/unyang-06-sanctuary-b.jpg');"></div>
+          </div>
+          <div class="hero-slide" data-ar="1.777">
+            <div class="hero-slide-blur" style="background-image:url('assets/unyang-04-park.jpg');"></div>
+            <div class="hero-slide-photo" style="background-image:url('assets/unyang-04-park.jpg');"></div>
+          </div>
         </div>
         <!-- 글자가 또렷하게 읽히도록 어두운 반투명 오버레이 -->
-        <div class="absolute inset-0" style="z-index:1;background:linear-gradient(180deg, rgba(15,23,42,0.55) 0%, rgba(15,23,42,0.60) 55%, rgba(15,23,42,0.65) 100%);"></div>
+        <div class="absolute inset-0" style="z-index:1;background:linear-gradient(100deg, rgba(10,21,40,0.74) 0%, rgba(10,21,40,0.66) 30%, rgba(10,21,40,0.48) 55%, rgba(10,21,40,0.34) 78%, rgba(10,21,40,0.24) 100%);"></div>
+        <!-- 위·아래를 살짝 눌러 사진과 배경이 한 덩어리로 보이게 -->
+        <div class="absolute inset-0" style="z-index:2;background:linear-gradient(180deg, rgba(8,17,33,0.45) 0%, rgba(8,17,33,0.05) 22%, rgba(8,17,33,0.05) 72%, rgba(8,17,33,0.50) 100%);pointer-events:none;"></div>
         <div class="absolute inset-0 hero-pattern opacity-30" style="z-index:2;"></div>
         <svg class="pointer-events-none absolute -right-14 -top-8 w-[380px] sm:w-[520px] h-auto opacity-[0.12]" style="z-index:2;" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M75 20 C165 10, 215 65, 205 130 C195 185, 138 215, 78 210 C65 208, 56 202, 52 192 C82 196, 125 180, 144 144 C162 108, 152 58, 106 42 C88 36, 72 38, 64 42 L75 20 Z" fill="#F4B223"/>
           <path d="M66 44 C68 90, 76 102, 118 108 C76 114, 68 126, 66 178 C64 126, 56 114, 10 108 C56 102, 64 90, 66 44 Z" fill="#F4B223"/>
         </svg>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16" style="z-index:10;">
+        <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16" style="z-index:10;">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7 space-y-5">
               <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-sm font-bold tracking-wider">
@@ -3439,7 +3485,7 @@ const MEDIA_CONFIG = {
     }
 
     // ==================== 홈 히어로 배경 슬라이드쇼 ====================
-    /* 교회 사진 9장(운양 6 + 방화 3)이 4초마다 교차 페이드로 넘어갑니다.
+    /* 교회 사진 8장(운양 6 + 방화 2)이 4초마다 교차 페이드로 넘어갑니다.
        타이머는 하나만 유지하고(중복 방지), 홈 화면이 보일 때만 돌립니다. */
     const HERO_SLIDE_INTERVAL = 4000;
     let heroSlideTimer = null;
@@ -3449,6 +3495,36 @@ const MEDIA_CONFIG = {
       const wrap = document.getElementById('heroSlides');
       return wrap ? wrap.querySelectorAll('.hero-slide') : [];
     }
+
+    /* 사진 전체가 보이도록 담았을 때, 사진 좌우 끝이 흐린 배경에 자연스럽게
+       이어지도록 사진의 실제 표시 폭에 맞춰 좌우를 부드럽게 지웁니다. */
+    function updateHeroPhotoEdges() {
+      const wrap = document.getElementById('heroSlides');
+      if (!wrap) return;
+      const W = wrap.clientWidth;
+      const H = wrap.clientHeight;
+      if (!W || !H) return;
+      wrap.querySelectorAll('.hero-slide').forEach(slide => {
+        const photo = slide.querySelector('.hero-slide-photo');
+        if (!photo) return;
+        const ar = parseFloat(slide.dataset.ar || '1.777');
+        const shownW = Math.min(W, H * ar);
+        const side = (W - shownW) / 2;
+        if (side < 8) {                       /* 사진이 화면을 꽉 채우는 경우(모바일 등) */
+          photo.style.webkitMaskImage = 'none';
+          photo.style.maskImage = 'none';
+          return;
+        }
+        const fade = Math.min(200, Math.max(60, shownW * 0.12));
+        const left = Math.max(0, side - fade * 0.35);
+        const right = W - left;
+        const grad = `linear-gradient(to right, transparent ${left}px, #000 ${side + fade}px, #000 ${W - side - fade}px, transparent ${right}px)`;
+        photo.style.webkitMaskImage = grad;
+        photo.style.maskImage = grad;
+      });
+    }
+
+    window.addEventListener('resize', updateHeroPhotoEdges);
 
     function startHeroSlideshow() {
       if (heroSlideTimer !== null) return; // 이미 돌고 있으면 새로 만들지 않음
@@ -4385,6 +4461,8 @@ const MEDIA_CONFIG = {
         renderNewsSection();
         renderVolunteersSection();
         renderRelayPrayerSection();
+
+        updateHeroPhotoEdges();
 
         const initialHash = (window.location.hash || '').replace('#', '');
         const initialPage = VALID_PAGES.includes(initialHash) ? initialHash : 'home';
