@@ -567,6 +567,9 @@ const EVENT_PHOTO_UPCOMING = [
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script>
+    /* Tailwind CDN 스크립트를 불러오지 못한 경우(오프라인·차단 등)에도
+       콘솔에 'tailwind is not defined' 오류가 나지 않도록 보호합니다. */
+    if (window.tailwind) {
     tailwind.config = {
       theme: {
         extend: {
@@ -596,6 +599,7 @@ const EVENT_PHOTO_UPCOMING = [
           }
         }
       }
+    };
     }
   </script>
   <style>
@@ -3735,11 +3739,20 @@ const EVENT_PHOTO_UPCOMING = [
       document.body.classList.toggle('modal-open', anyOpen);
     }
 
+    /* 모달이 열린 순서를 기억해, ESC 키가 화면 맨 위에 뜬 모달부터 닫도록 합니다.
+       (예: 게시글 상세 위에 사진 크게 보기가 열린 경우 상세가 먼저 닫히던 문제 수정) */
+    const openModalStack = [];
+
     function openModal(modalId) {
       const modal = document.getElementById(modalId);
       if (!modal) return;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      if (openModalStack[openModalStack.length - 1] !== modalId) {
+        const openIdx = openModalStack.indexOf(modalId);
+        if (openIdx >= 0) openModalStack.splice(openIdx, 1);
+        openModalStack.push(modalId);
+      }
       syncBodyScrollLock();
     }
 
@@ -3760,6 +3773,8 @@ const EVENT_PHOTO_UPCOMING = [
       if (!modal) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      const openIdx = openModalStack.indexOf(modalId);
+      if (openIdx >= 0) openModalStack.splice(openIdx, 1);
       syncBodyScrollLock();
     }
 
@@ -4854,6 +4869,17 @@ const EVENT_PHOTO_UPCOMING = [
     }
 
     function closeTopModal() {
+      /* 마지막으로 연 모달(화면 맨 위)부터 닫습니다. */
+      while (openModalStack.length) {
+        const id = openModalStack[openModalStack.length - 1];
+        const m = document.getElementById(id);
+        if (m && !m.classList.contains('hidden')) {
+          closeModal(id);
+          return true;
+        }
+        openModalStack.pop();
+      }
+      /* 기록이 남지 않은 예외 상황을 위한 예비 처리 */
       for (let i = MODAL_IDS.length - 1; i >= 0; i--) {
         const m = document.getElementById(MODAL_IDS[i]);
         if (m && !m.classList.contains('hidden')) {
