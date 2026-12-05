@@ -1581,9 +1581,12 @@ const EVENT_PHOTO_UPCOMING = [
                   <span class="inline-flex min-w-0 items-center gap-1 px-3 py-1 rounded-full bg-duranno-50 text-duranno-600 text-[13px] sm:text-sm font-extrabold border border-duranno-100">
                     <span class="text-star-orange">✦</span> <span data-bind="sermon.badge" class="truncate">12월 6일 주일예배 말씀</span>
                   </span>
-                  <a data-bind-href="sermon.youtubeUrl" href="https://www.youtube.com/@durannotv/streams" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 이번 주 설교 바로보기" title="클릭하면 이번 주 설교 영상(두목TV)으로 이동합니다" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-red-50 px-2.5 py-1 text-[13px] sm:text-sm font-extrabold text-red-600 hover:bg-red-100 hover:text-red-700 transition">
-                    ▶ 설교 바로보기
-                  </a>
+                  <div class="shrink-0 text-right leading-tight">
+                    <a data-bind-href="sermon.youtubeUrl" href="https://www.youtube.com/@durannotv/streams" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 이번 주 설교 바로보기" title="클릭하면 이번 주 설교 영상(두목TV)으로 이동합니다" class="inline-flex items-center gap-1 whitespace-nowrap rounded-xl bg-red-50 px-2.5 py-1 text-[13px] sm:text-sm font-extrabold text-red-600 hover:bg-red-100 hover:text-red-700 transition">
+                      ▶ 설교 바로보기
+                    </a>
+                    <span class="mt-1 block text-[11px] font-medium text-slate-500">※ 설교 영상은 주일 오후에 업로드됩니다.</span>
+                  </div>
                 </div>
                 <p class="text-sm font-bold text-star-orange mb-1">
                   <span data-bind="sermon.scripture">여호수아 1:5~9</span> · <span data-bind="sermon.preacher">이상문 담임목사</span>
@@ -2116,9 +2119,12 @@ const EVENT_PHOTO_UPCOMING = [
                 />
                 <span class="hidden text-sm font-extrabold text-red-600">▶ YouTube 두목TV</span>
               </a>
-              <a data-bind-href="sermon.youtubeUrl" href="https://www.youtube.com/@durannotv/streams" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 설교 바로보기" title="유튜브에서 설교 바로보기" class="text-sm font-extrabold text-red-600 hover:text-red-700 transition">
-                ▶ 설교 바로보기
-              </a>
+              <div class="flex flex-col items-start leading-tight">
+                <a data-bind-href="sermon.youtubeUrl" href="https://www.youtube.com/@durannotv/streams" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 설교 바로보기" title="유튜브에서 설교 바로보기" class="text-sm font-extrabold text-red-600 hover:text-red-700 transition">
+                  ▶ 설교 바로보기
+                </a>
+                <span class="mt-0.5 text-[11px] font-medium text-slate-500 whitespace-nowrap">※ 설교 영상은 주일 오후에 업로드됩니다.</span>
+              </div>
               <button
                 type="button"
                 onclick="openSermonQrModal()"
@@ -3741,7 +3747,7 @@ const EVENT_PHOTO_UPCOMING = [
       banghwa: {
         badge: "방화예배당",
         sermonTitle: "서울방화예배당 12/6 예배별 말씀",
-        sermonSubtitle: "방화예배당 주일 1~4부 · 주일저녁 · 수요 1·2부 본문 및 제목",
+        sermonSubtitle: "방화예배당 주일 1~4부 · 수요 1·2부 본문 및 제목",
         switchTarget: "unyang",
         switchLabel: "김포운양예배당 보기 →",
         scheduleTitle: "서울방화예배당 전체 예배 시간표",
