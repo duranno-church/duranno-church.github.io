@@ -2106,6 +2106,7 @@ const EVENT_PHOTO_UPCOMING = [
               </span>
               <h1 class="font-display text-2xl sm:text-3xl font-black text-duranno-800 mt-1 break-keep">은혜의 샘 · 12월 6일 <span class="whitespace-nowrap">설교 및 예배 안내</span></h1>
             </div>
+            <div class="flex flex-col gap-1 md:items-end">
             <div class="flex flex-wrap items-center gap-2.5">
               <button type="button" onclick="openModal('mokjangModal')" class="px-4 py-2.5 rounded-xl bg-duranno-600 hover:bg-duranno-700 text-white text-sm font-extrabold transition">
                 목장예배 나눔지 열기
@@ -2119,12 +2120,9 @@ const EVENT_PHOTO_UPCOMING = [
                 />
                 <span class="hidden text-sm font-extrabold text-red-600">▶ YouTube 두목TV</span>
               </a>
-              <div class="flex flex-col items-start leading-tight">
-                <a data-bind-href="sermon.youtubeUrl" href="https://www.youtube.com/@durannotv/streams" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 설교 바로보기" title="유튜브에서 설교 바로보기" class="text-sm font-extrabold text-red-600 hover:text-red-700 transition">
-                  ▶ 설교 바로보기
-                </a>
-                <span class="mt-0.5 text-[11px] font-medium text-slate-500 whitespace-nowrap">※ 설교 영상은 주일 오후에 업로드됩니다.</span>
-              </div>
+              <a data-bind-href="sermon.youtubeUrl" href="https://www.youtube.com/@durannotv/streams" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 설교 바로보기" title="유튜브에서 설교 바로보기" class="text-sm font-extrabold text-red-600 hover:text-red-700 transition">
+                ▶ 설교 바로보기
+              </a>
               <button
                 type="button"
                 onclick="openSermonQrModal()"
@@ -2146,6 +2144,8 @@ const EVENT_PHOTO_UPCOMING = [
                   <span class="block text-sm text-slate-500">클릭해서 크게 보기</span>
                 </span>
               </button>
+            </div>
+            <span class="text-[11px] font-medium text-slate-500">※ 설교 영상은 주일 오후에 업로드됩니다.</span>
             </div>
           </div>
 
