@@ -564,6 +564,25 @@ const MEDIA_CONFIG = {
    ========================================================================= */
 const EVENT_PHOTOS_DATA = [
   {
+    id: 'revival-2026-12',                                // 겹치지 않는 영문·숫자 이름
+    title: '2026년 12월 동계 부흥성회',                    // 앨범 제목
+    date: '2026.12.03 - 12.05',                           // 행사 날짜 (화면에 그대로 표시)
+    campus: 'union',                                      // 'all' | 'banghwa' | 'unyang' | 'union'
+    campusLabel: '연합행사',
+    host: '서울방화 · 김포운양 예배당 연합',                // 연합행사 주최(연합 이름)
+    place: '김포운양예배당',                                // 연합행사 장소
+    desc: '강사 김동기 목사와 함께한 2026 동계 부흥성회 은혜의 현장',
+    photos: [
+      { file: 'assets/events/2026-12-03-revival/01.jpg', caption: '찬양으로 은혜의 자리를 연 찬양팀' },
+      { file: 'assets/events/2026-12-03-revival/02.jpg', caption: '말씀에 귀 기울인 성도들' },
+      { file: 'assets/events/2026-12-03-revival/03.jpg', caption: '본당을 가득 채운 성도들의 예배' },
+      { file: 'assets/events/2026-12-03-revival/04.jpg', caption: '강사 김동기 목사님의 설교' },
+      { file: 'assets/events/2026-12-03-revival/05.jpg', caption: '강단에서 힘 있게 전한 말씀' },
+      { file: 'assets/events/2026-12-03-revival/06.jpg', caption: '강단에서 기도와 진행을 맡은 모습' },
+      { file: 'assets/events/2026-12-03-revival/07.jpg', caption: '하트 퍼포먼스로 전한 사랑의 메시지' }
+    ]
+  },
+  {
     id: 'gimpo-tree-lighting-2026-11',                    // 겹치지 않는 영문·숫자 이름
     title: '2026 김포시 성탄트리 점등 감사예배 및 문화축제',  // 앨범 제목
     date: '2026.11.24',                                   // 행사 날짜 (화면에 그대로 표시)
@@ -634,32 +653,10 @@ const EVENT_PHOTOS_DATA = [
       { file: 'assets/events/2026-11-29-banghwa-bible-recitation/16.jpg', caption: '과자를 나누며 마무리한 나눔의 시간' }
     ]
   },
-  /*
-  {
-    id: 'revival-2026-12',                               // 겹치지 않는 영문·숫자 이름
-    title: '2026년 12월 동계 부흥성회',                   // 앨범 제목
-    date: '2026-12-03 ~ 12-05',                          // 행사 날짜 (화면에 그대로 표시)
-    campus: 'unyang',                                    // 'all' | 'banghwa' | 'unyang'
-    campusLabel: '김포운양예배당',
-    desc: '새말 새초를 위한 부흥성회 · 강사 김동기 목사',   // 한 줄 설명
-    photos: [
-      { file: 'assets/events/2026-12-revival/01.jpg', caption: '첫째 날 저녁집회' },
-      { file: 'assets/events/2026-12-revival/02.jpg', caption: '기도하는 성도들' }
-    ]
-  }
-  */
 ];
 
 /* 행사 사진이 아직 없는 동안 보여 줄 '사진 준비 중' 예정 카드 (실제 일정 기준) */
-const EVENT_PHOTO_UPCOMING = [
-  {
-    title: '2026년 12월 동계 부흥성회',
-    date: '12/3(목) ~ 12/5(토)',
-    campus: 'unyang',
-    campusLabel: '김포운양예배당',
-    note: '새말 새초를 위한 부흥성회 · 강사 김동기 목사 · 저녁 8시 / 새벽 5시 30분'
-  }
-];
+const EVENT_PHOTO_UPCOMING = [];
 </script>
 <!-- =================== ★ [매주 수정 구역 끝] ★ =================== -->
 
