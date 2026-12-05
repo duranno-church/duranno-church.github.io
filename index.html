@@ -2579,17 +2579,11 @@ const EVENT_PHOTO_UPCOMING = [];
           <!-- 탭 5: 두란노 가족 사업장 소개 (주보 5장 · 39곳) -->
           <div id="hubPanel-business" class="hidden space-y-4">
             <div class="bg-duranno-50 rounded-2xl p-3.5 border border-duranno-100">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-                <p class="text-sm text-slate-700 leading-relaxed">※ 사업장을 운영하시는 성도들을 위해 기도해 주세요. <span class="text-slate-500">(사업장기록 신청은 교회 사무실로 문의)</span></p>
-                <div class="relative sm:w-64 shrink-0">
-                  <input id="bizSearch" type="search" autocomplete="off" oninput="filterBusinessTable(this.value)" placeholder="상호명·성도명·업종 검색" aria-label="가족 사업장 검색"
-                    class="w-full pl-3 pr-3 py-2 rounded-xl border border-duranno-200 bg-white text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-duranno-300">
-                </div>
-              </div>
+              <p class="text-sm text-slate-700 leading-relaxed">※ 사업장을 운영하시는 성도들을 위해 기도해 주세요. <span class="text-slate-500">(사업장기록 신청은 교회 사무실로 문의)</span></p>
             </div>
 
             <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-              <p class="font-display text-lg font-black text-duranno-800">성도들이 운영하는 사업장 <span class="text-duranno-600">총 <span id="bizCount">39</span>곳</span></p>
+              <p class="font-display text-lg font-black text-duranno-800">성도들이 운영하는 사업장 <span class="text-duranno-600">총 39곳</span></p>
               <p class="text-[12px] text-slate-500">휴대전화 번호는 개인정보 보호를 위해 싣지 않았습니다.</p>
             </div>
 
@@ -2874,8 +2868,6 @@ const EVENT_PHOTO_UPCOMING = [];
                 </div>
               </div>
             </div>
-
-            <p id="bizEmpty" class="hidden text-sm font-bold text-slate-500 py-8 text-center">검색 결과가 없습니다. 다른 낱말로 찾아보세요.</p>
           </div>
 
           <!-- 탭 6: 행사 사진 앨범 -->
@@ -5212,26 +5204,6 @@ const EVENT_PHOTO_UPCOMING = [];
     }
 
     // ==================== 소식 · 봉사자 · 릴레이 기도 · 동아리 허브 ====================
-    /* 가족 사업장 표 실시간 검색 */
-    function filterBusinessTable(query) {
-      const table = document.getElementById('bizTable');
-      if (!table) return;
-      const tokens = (query || '').toLowerCase().replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
-      const cells = table.querySelectorAll('.biz-cell');
-      let shown = 0;
-      cells.forEach(cell => {
-        const hay = (cell.dataset.biz || '').toLowerCase();
-        const match = tokens.every(t => hay.includes(t));
-        cell.classList.toggle('hidden', !match);
-        if (match) shown++;
-      });
-      const count = document.getElementById('bizCount');
-      if (count) count.textContent = shown;
-      const empty = document.getElementById('bizEmpty');
-      if (empty) empty.classList.toggle('hidden', shown !== 0);
-      table.classList.toggle('hidden', shown === 0);
-    }
-
     function switchHubTab(tabKey) {
       const keys = ['news', 'events', 'volunteers', 'relay', 'clubs', 'business'];
       if (tabKey === 'events' && typeof renderEventPhotos === 'function') renderEventPhotos();
