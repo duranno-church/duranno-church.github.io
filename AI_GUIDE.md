@@ -1,0 +1,610 @@
+# AI_GUIDE.md — 두란노교회 공식 홈페이지 인수인계 문서
+
+> **이 문서를 먼저 끝까지 읽으세요.** 이 저장소는 사람이 손으로 고치는 홈페이지가 아니라, **AI가 주보·사진·소식을 매주 반영하고 바로 배포하는 것을 전제로 만든 단일 파일 사이트**입니다.
+> 읽고 나면 바로 수정 → 커밋 → 배포 → 확인까지 할 수 있도록 필요한 위치와 규칙을 모두 적어 두었습니다.
+
+| 항목 | 내용 |
+| --- | --- |
+| 사이트 | **https://durannochurch.com** (한글 주소 `https://두란노교회.com` → 같은 곳으로 리다이렉트) |
+| 저장소 | `duranno-church/duranno-church.github.io` (**Public**) |
+| 배포 브랜치 | `gh-pages` (GitHub Pages 소스) / `main` (기본 브랜치, 같은 내용 유지) |
+| 기술 | HTML + Tailwind CSS(CDN) + Vanilla JavaScript **단일 파일** (`index.html`) |
+| 빌드 | **없음.** 파일을 그대로 올리면 그대로 서비스됩니다. |
+| 서버 비용 | **0원** (GitHub Pages 무료 + Google Sheets/Apps Script 무료) |
+| 최종 확인 | 2026-12-06 기준 `index.html` 약 935KB · 6,361줄 · Pages `built` · HTTPS 적용 |
+
+---
+
+## 0. 30초 요약
+
+1. 모든 화면은 **`index.html` 한 파일**에 있고, 주보·소식처럼 매주 바뀌는 내용은 파일 위쪽 **`WEEKLY_DATA`** 객체 하나에 모여 있습니다.
+2. 사진은 **`assets/`** 폴더에 넣고, 행사 사진은 **`EVENT_PHOTOS_DATA`** 배열 맨 앞에 앨범 한 덩어리만 추가하면 카드·썸네일·크게 보기가 자동 생성됩니다.
+3. 커밋한 뒤 **`gh-pages`와 `main` 두 브랜치에 같은 커밋을 푸시**하면 1~2분 뒤 사이트에 반영됩니다.
+4. **개인 휴대전화 번호(`010-`), 개인 이메일, 게시판 마스터키는 절대 넣지 않습니다.** (공개 저장소입니다)
+5. **게시판 연동(Google Sheets / Apps Script / `BOARD_API_URL`)은 읽기만 하고 건드리지 않습니다.**
+
+---
+
+## 1. 프로젝트 개요
+
+- **무엇**: 예수교대한성결교회 **두란노교회**의 공식 홈페이지. 서울방화예배당(서울 강서구 금낭화로 52)과 김포운양예배당(김포시 모담공원로 62) 두 곳을 함께 안내합니다.
+- **누가 쓰는가**: 교회 성도와 처음 방문하는 사람. 주일 설교·주보·예배 시간·교회 소식·행사 사진·새가족 등록·기도 요청을 한 화면에서 확인합니다.
+- **왜 이 구조인가**: 교회가 서버·호스팅 비용을 **한 푼도 내지 않으면서**, 매주 바뀌는 주보를 사람이 HTML을 몰라도(또는 AI가 대신) 반영할 수 있게 하려고 만들었습니다. 그래서 프레임워크·빌드 도구·데이터베이스를 쓰지 않고, 정적 HTML + 무료 Google 인프라만 사용합니다.
+- **변경 금지선**: "비용 0원"과 "서버 없음"은 이 프로젝트의 전제입니다. 유료 호스팅, 유료 폼 서비스, 외부 DB, 결제·구독이 필요한 서비스를 추가하지 마세요.
+
+### 1-1. 주소 구조
+
+| 주소 | 역할 | 관리 위치 |
+| --- | --- | --- |
+| `https://durannochurch.com` | **대표 주소.** 이 저장소의 `gh-pages`를 GitHub Pages가 서빙 | 이 저장소 (`CNAME` 파일) |
+| `https://www.durannochurch.com` | 같은 사이트 (`www` 포함 인증서 발급됨) | GitHub Pages 설정 |
+| `https://두란노교회.com` | 한글 주소. 별도 저장소 **`duranno-church/duranno-redirect`** 가 리다이렉트 + 공유 썸네일 담당 | 다른 저장소 — **이 저장소에서 건드리지 않음** |
+| `https://duranno-church.github.io` | GitHub 기본 주소 (같은 내용) | 자동 |
+
+- `CNAME` 파일 내용은 `durannochurch.com` 한 줄입니다. **지우면 커스텀 도메인이 풀립니다.**
+- HTTPS는 GitHub Pages의 Let's Encrypt 인증서로 자동 갱신됩니다. 인증서 파일을 저장소에 넣지 마세요.
+
+---
+
+## 2. 기술 스택과 설계 원칙
+
+| 구분 | 사용 | 비고 |
+| --- | --- | --- |
+| 마크업 | 단일 `index.html` | 페이지 전환은 JS로 `section` 표시/숨김 (SPA 흉내, 실제 이동 없음) |
+| 스타일 | Tailwind CSS **CDN** (`https://cdn.tailwindcss.com`) + 파일 내 `<style>` | 빌드 단계 없음. 새 유틸리티 클래스를 바로 써도 됩니다 |
+| 폰트 | Pretendard(jsDelivr CDN), Noto Sans KR(Google Fonts) | |
+| 스크립트 | Vanilla JS (외부 프레임워크 없음) | 모든 함수가 한 `<script>` 안에 있음 |
+| 아이콘 | 인라인 SVG | 아이콘 폰트 없음 |
+| 데이터 | 파일 안의 JS 객체(`WEEKLY_DATA`, `POSTERS_DATA`, `EVENT_PHOTOS_DATA`, `ACRONYMS_DATA`, `MEDIA_CONFIG`, `CAMPUS_INFO`) | 별도 JSON/API 없음 |
+| 게시판 저장 | Google Sheets + Apps Script 웹 앱 | 서버 코드는 저장소에 없음(Google 쪽에 있음) |
+| 방문자 수 | 같은 Apps Script의 `visit`/`stats` 액션 | 세션 단위로 1 증가 |
+
+### 2-1. 브랜드 규칙 (디자인 일관성)
+
+`index.html`의 `tailwind.config`에 정의된 색만 사용합니다.
+
+- `duranno-600` `#0B5FA5` — 로고 메인 블루(주 버튼·강조)
+- `duranno-800` `#074275` — 딥 블루(제목)
+- `star-orange` `#D96B27`, `star-amber` `#E88F24`, `star-gold` `#F4B223` — 로고의 오렌지·별 색
+- 로고 그라데이션은 `.bg-logo-gradient` 클래스
+- 제목 폰트는 `font-display`, 본문은 기본 `font-sans`
+- 모서리는 `rounded-xl ~ rounded-3xl`, 카드 테두리는 `border-duranno-100`, 그림자는 `shadow-sm ~ shadow-2xl`을 그대로 따릅니다.
+
+---
+
+## 3. 저장소·브랜치·배포 구조
+
+```
+main        ── 기본 브랜치. GitHub에서 파일을 열어 볼 때 보이는 곳 (내용은 gh-pages와 동일하게 유지)
+gh-pages    ── ★ GitHub Pages가 실제로 서비스하는 브랜치 (Settings → Pages → Source)
+```
+
+- **중요**: Pages 소스가 `gh-pages`이므로 **`main`에만 푸시하면 사이트는 바뀌지 않습니다.** 반대로 `gh-pages`에만 푸시하면 GitHub 화면의 `main`이 옛 내용으로 남습니다. **항상 두 브랜치를 같은 커밋으로 맞춥니다.**
+- 빌드 파이프라인(GitHub Actions 워크플로)은 없습니다. `gh-pages`에 파일이 올라가면 GitHub가 자동으로 "legacy build"를 돌립니다.
+- 배포 소요: 보통 **1~2분**. Pages 상태는 저장소 `Settings → Pages` 또는 아래 API로 확인합니다.
+
+```bash
+# Pages 설정·상태 확인 (gh CLI)
+gh api repos/duranno-church/duranno-church.github.io/pages \
+  --jq '{status,build_type,source,cname,https_enforced}'
+# 최근 빌드 상태
+gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
+  --jq '{status,created_at,commit}'
+```
+
+정상 예시: `status: "built"`, `build_type: "legacy"`, `source.branch: "gh-pages"`, `https_enforced: true`.
+
+---
+
+## 4. 파일 구조
+
+```
+/  (저장소 루트 = 그대로 웹 루트)
+├── index.html            ★ 사이트 전체 (HTML + CSS + JS + 기본 데이터)
+├── CNAME                 커스텀 도메인 (durannochurch.com) — 삭제 금지
+├── robots.txt            크롤링 허용 + sitemap 위치
+├── sitemap.xml           사이트맵 (lastmod 갱신 권장)
+├── favicon.ico           루트 파비콘(일부 브라우저·검색엔진용)
+└── assets/
+    ├── og-logo.png                공유 썸네일 1200×630 (og:image)
+    ├── favicon-32.png / favicon-192.png / favicon-512.png / apple-touch-icon.png
+    ├── emblem-ksd.jpg             교단(예수교대한성결교회) 마크
+    ├── banghwa-01-exterior.jpg    방화예배당 성전 사진 (01 외관, 02·03 본당)
+    ├── unyang-01-front.jpg ...    운양예배당 성전 사진 (01 정면 ~ 06 본당)
+    ├── pastor-01-main.jpg ...     담임목사님 사진 4종
+    ├── ot-2026-12-banghwa-banner.jpg / ot-2026-12-unyang-banner.jpg  홈 오.특.새 배너
+    ├── youtube-dumok-banner.jpg   유튜브 두목TV 배너
+    ├── qr-youtube.jpg / qr-bulletin.jpg / qr-offering.jpg   QR 이미지 3종
+    └── events/                    ★ 행사 사진 앨범
+        ├── 2026-12-03-revival/01.jpg ~ 07.jpg
+        ├── 2026-11-29-banghwa-bible-recitation/01.jpg ~ 16.jpg
+        ├── 2026-11-banghwa-kimjang/01.jpg ~ 07.jpg
+        ├── 2026-11-24-gimpo-tree-lighting/01.jpg ~ 04.jpg
+        └── 2026-12-banghwa-christmas-tree/01.jpg ~ 02.jpg
+```
+
+### 4-1. `assets/` 이름 규칙
+
+| 종류 | 규칙 | 예 |
+| --- | --- | --- |
+| 성전 사진 | `{예배당}-{번호}-{내용}.jpg` | `unyang-05-sanctuary-a.jpg` |
+| 담임목사님 사진 | `pastor-{번호}-{내용}.jpg` | `pastor-01-main.jpg` |
+| 행사 앨범 폴더 | `{YYYY-MM-DD}-{행사-영문}.jpg` 폴더 안에 `01.jpg`부터 연번 | `2026-12-03-revival/01.jpg` |
+| 배너·QR | 소문자-하이픈, 날짜가 있으면 앞에 | `ot-2026-12-banghwa-banner.jpg` |
+
+- 파일명에 **한글·공백·대소문자 혼용을 피하세요.** URL에 그대로 들어가고, 서버(GitHub Pages)는 대소문자를 구분합니다.
+- 기존 파일을 **덮어쓰기**로 교체하면 HTML 수정 없이 사진만 바뀝니다(같은 이름 유지). 새 사진은 새 이름을 쓰고 HTML에서 경로를 지정하세요.
+
+### 4-2. 이미지 규격 권장값
+
+| 용도 | 규격 | 용량 |
+| --- | --- | --- |
+| 행사 사진 | 긴 변 **1600px** (세로 사진은 1200×1600) | 장당 300~400KB, 500KB 이하 |
+| 성전·목사님 사진 | 긴 변 1100~1600px | 200KB 이하 |
+| 홈 배너 | 1600×900 | 250KB 이하 |
+| 공유 썸네일 `og-logo.png` | 1200×630 PNG | 150KB 이하 |
+
+- 휴대폰 원본(수 MB)을 그대로 올리지 마세요. 업로드 전에 리사이즈·JPEG 품질 80 정도로 줄입니다.
+- **새 이미지는 `assets/`에 파일로 넣는 것을 원칙**으로 합니다. (포스터처럼 파일이 없을 때만 Base64 Data URI 사용 — 아래 6.4 참고)
+
+---
+
+## 5. `index.html` 내부 지도
+
+줄 번호는 수정할 때마다 밀리므로, **아래 "찾기 문자열"로 검색**해 위치를 잡으세요.
+
+| 순서 | 구역 | 찾기 문자열 | 내용 |
+| --- | --- | --- | --- |
+| 1 | 문서 머리 | `<head>` | 문자셋, 뷰포트, robots, 네이버 소유확인, canonical, JSON-LD, description, 파비콘, og/twitter, `<title>` |
+| 2 | ★ 매주 수정 구역 시작 | `★ [매주 수정 구역]` | `WEEKLY_DATA` (주보 데이터 전체) |
+| 3 | 약어 데이터 | `ACRONYMS_DATA` | 두란노 약어 해설 12가지 |
+| 4 | 포스터 데이터 | `POSTERS_DATA` | 오.특.새·오.작.밤 포스터 |
+| 5 | 사진 경로 설정 | `MEDIA_CONFIG` | 담임목사님 사진 4종, 예배당별 성전 사진 |
+| 6 | 행사 사진 데이터 | `EVENT_PHOTOS_DATA` | 행사 앨범 배열 |
+| 7 | ★ 매주 수정 구역 끝 | `★ [매주 수정 구역 끝]` | 여기까지가 "데이터 구역" |
+| 8 | 스타일 | `<script src="https://cdn.tailwindcss.com">`, `tailwind.config` | 테마 색·폰트, 히어로 애니메이션, 모달 애니메이션 |
+| 9 | 헤더 | `id="main-header"` | 로고, 데스크톱 드롭다운 9개, 모바일 메뉴, 방문자 수 |
+| 10 | 페이지 섹션 | `id="page-home"` … `id="page-location"` | 10개 페이지 본문 |
+| 11 | 푸터 | `교회 공식 채널 바로가기` | 유튜브·인스타·카카오톡 버튼, 주소 |
+| 12 | 모달 | `id="...Modal"` 11종 | 목장 나눔지, 온라인 주보, 포스터 상세, 목사님 사진, 주보 QR, 헌금 QR, 라이트박스, 게시판 4종 |
+| 13 | 메인 스크립트 | `const VALID_PAGES` | 라우팅(`navigateTo`), 데이터 바인딩, 렌더러, 배너 슬라이드, 게시판 API |
+| 14 | 게시판 운영 안내 | `[게시판 운영 안내]` | 시트·Apps Script 구조 주석 (파일 끝) |
+
+### 5-1. 페이지(탭) 목록
+
+`VALID_PAGES` 순서대로이며, 각 페이지는 `<section id="page-{이름}" class="page-view">`입니다. `navigateTo('이름')`으로 전환합니다.
+
+| 키 | 화면 제목 | 메뉴 이름 |
+| --- | --- | --- |
+| `home` | 홈 | 홈 |
+| `about` | 교회 소개 | 교회 소개 (유래·약어 해설·5대 생활지침·성전 갤러리) |
+| `pastor` | 담임목사·섬기는 분들 | 담임목사·섬기는분들 (담임 소개·TV 설교 방송·교역자) |
+| `worship` | 예배·설교 | 예배·설교 (주일 설교·예배별 말씀·시간표·다음세대) |
+| `bulletin` | 주보 QR | (메뉴에서는 "두란노 주일 주보 QR") |
+| `posters` | 부흥회·포스터 | 부흥회·포스터 |
+| `news` | 소식·나눔 | 소식·나눔 (6개 탭) |
+| `board` | 새가족·기도게시판 | 새가족·기도게시판 |
+| `mission` | 선교·양육 | 선교·양육 |
+| `location` | 오시는 길 | 오시는 길 |
+
+- `news` 페이지 안의 6개 탭: 교회 소식 / 다음 주 봉사자·대표기도 / 월간 릴레이 기도 / 동아리 안내 / **가족 사업장** / **행사 사진**
+  (`switchHubTab('news'|'volunteers'|'relay'|'clubs'|'business'|'events')`, 패널 id `hubPanel-*`)
+
+### 5-2. 데이터가 화면에 붙는 방식 (중요)
+
+두 가지가 섞여 있습니다. **이 차이를 모르면 "데이터는 고쳤는데 화면이 그대로"가 됩니다.**
+
+1. **JS 자동 바인딩** — HTML 요소에 `data-bind="sermon.title"` 처럼 경로가 적혀 있으면 `bindWeeklyData()`가 `WEEKLY_DATA` 값으로 **글자를 덮어씁니다.** `data-bind-href="sermon.youtubeUrl"`은 `href`를 바꿉니다.
+2. **JS 렌더링** — 목록·카드는 빈 컨테이너만 있고 스크립트가 `innerHTML`로 채웁니다.
+   `renderNewsSection()` → `#weeklyNewsList`, `renderVolunteersSection()` → `#volunteersGrid`, `renderRelayPrayerSection()` → `#relayPrayerBody`, `renderServiceSermonsByCampus()` → `#serviceSermonsList`, `renderEventPhotos()` → `#eventAlbumsGrid`, `renderPosters()` → `#postersGalleryGrid`, `renderAcronymsSection()` → `#acronymsGrid`.
+3. **HTML에 그대로 박혀 있는 정적 문구** — JS가 채우지 않습니다. **주보를 반영할 때 여기도 같이 고쳐야 합니다.** (6.1-3 목록 참고)
+
+---
+
+## 6. 작업별 매뉴얼
+
+### 6.1 ★ 매주 주보 반영 (가장 자주 하는 작업)
+
+**원칙: 주보 원본(한글 `.hwp`)이 내용의 기준입니다.** 원본에 없는 이름·일정·숫자를 추측해서 넣지 마세요. 확인이 안 되는 표기는 그대로 두고 사람에게 확인을 요청합니다.
+
+#### 6.1-1. 데이터 구역에서 고칠 곳
+
+`WEEKLY_DATA` (찾기: `const WEEKLY_DATA = {`)
+
+| 키 | 설명 | 주의 |
+| --- | --- | --- |
+| `logoImageUrl` | 로고 경로. **비워 두세요** | 비우면 HTML에 내장된 공식 로고 사용 |
+| `youtubeChannelUrl` | 두목TV 채널 | 보통 그대로 |
+| `sermon.badge` | "12월 13일 주일예배 말씀" | 날짜 포함 → 매주 수정 |
+| `sermon.date` | "2026.12.13" | 매주 수정 |
+| `sermon.title` / `scripture` / `preacher` | 설교 제목·본문·설교자 | |
+| `sermon.scriptureText` | 본문 전문 | 줄바꿈 없이 한 줄 문자열 |
+| `sermon.summary` | 설교 요약 | |
+| `sermon.points` | **3개 권장** 3대 대지 배열 | 개수는 자유(화면에 번호 붙어 출력) |
+| `sermon.conclusion` | 결론 | |
+| `sermon.youtubeUrl` | 설교 영상 링크 | 6.2 참고 |
+| `sermon.banghwaSermons[]` | 방화 예배별 말씀 `{service,title,scripture,preacher}` | 주일 1~4부 + 수요 1·2부 |
+| `sermon.unyangSermons[]` | 운양 예배별 말씀 | 주일 1~4부 + 저녁찬양 + 수요 1·2부 |
+| `mokjang.hymns` | 목장 나눔지 찬양 | |
+| `mokjang.scriptureText` | 나눔지 본문 | |
+| `mokjang.questions[]` | 말씀 살피기 질문 | 보통 4개(ㄱㄴㄷㄹ) |
+| `mokjang.prayers[]` | 합심기도 제목 | 보통 3개 |
+| `news[]` | 교회 소식 `{category,title,detail}` | **`category` 값이 그대로 필터 칩이 됩니다** (예배/양육/전도/방송/교우/목회/환영 등) |
+| `nextWeekVolunteers.banghwa` / `.unyang` | 다음 주 봉사자 | 각각 `prayers[{part,name}]`, `serving[{area,team}]`, `ushers[{area,team}]`, `offering[{area,team}]` |
+| `relayPrayer.monthTitle` / `guide` / `weeks[]` | 월간 릴레이 기도 | `weeks[{leader,mon,tue,fri,sat}]` |
+
+`CAMPUS_INFO` (찾기: `const CAMPUS_INFO = {`) — **날짜가 들어 있는 부분**
+
+| 키 | 예 | 주의 |
+| --- | --- | --- |
+| `banghwa.sermonTitle` | "서울방화예배당 12/6 예배별 말씀" | 매주 수정 |
+| `banghwa.sermonSubtitle` | "방화예배당 주일 1~4부 · 수요 1·2부 본문 및 제목" | 필요 시 |
+| `unyang.sermonTitle` / `sermonSubtitle` | "김포운양예배당 12/6 예배별 말씀" | 매주 수정 |
+| `schedules[]` | 예배 시간표 | **시간 변경이 있을 때만** |
+
+#### 6.1-2. 저장 형식 주의
+
+- 문자열은 **큰따옴표 `"`**, 항목 구분은 **쉼표 `,`**. 마지막 항목 뒤 쉼표는 있어도 되지만 없어도 됩니다.
+- 문자열 안에 `"`를 넣을 때는 `\"` 또는 `‘ ’`를 씁니다. 줄바꿈이 필요하면 `\n` (일반 텍스트에는 `<br>` 사용 금지 — `textContent`로 들어가 태그가 글자로 보입니다).
+- `news[].detail`처럼 **한 줄에 길게 쓰는 필드**는 그대로 한 줄로 유지합니다(줄바꿈을 넣으면 스크립트가 깨질 수 있음).
+- 항목을 추가·삭제할 때 **배열 닫는 `]`와 객체 닫는 `}`의 짝**을 확인하세요. 문법 오류가 나면 페이지 전체가 빈 화면이 됩니다.
+
+#### 6.1-3. HTML에 박혀 있어 함께 고쳐야 하는 곳 (JS가 덮어쓰지 않음)
+
+| 위치 | 찾기 문자열 | 고칠 내용 |
+| --- | --- | --- |
+| 데스크톱 드롭다운 | `· 12/6 주일 설교` | 주일 날짜 |
+| 데스크톱 드롭다운 | `· 12/6 교회 소식` | 주일 날짜 |
+| 모바일 메뉴 | `· 12/6 주일 설교` (모바일 쪽 두 번째 묶음) | 주일 날짜 |
+| 모바일 메뉴 | `· 12/6 교회 소식` | 주일 날짜 |
+| 예배·설교 페이지 제목 | `은혜의 샘 · 12월 6일` | "은혜의 샘 · 12월 13일" |
+| 예배·설교 안내문 | `12/6 예배별 본문·말씀 제목` | 주일 날짜 |
+| 설교 본문 카드 라벨 | `✦ 12/6 주일 성경 본문` | 주일 날짜 |
+| 소식 탭 주석 | `탭 1: 12/6 교회 소식` | 주석이지만 맞춰 두면 좋음 |
+| **온라인 주보 모달** | `id="bulletinModal"`, `12/6 주보 핵심 알림` | **모달 본문 전체(예배 순서 요약 + 핵심 알림)를 주보에 맞춰 직접 수정** |
+| 목장 나눔지 모달 제목 | `id="mokjangModal"` | 제목·본문은 `data-bind`로 자동, 고정 문구만 확인 |
+
+> `data-bind`가 붙은 요소에도 **미리보기용 글자가 적혀 있습니다.** JS가 값을 덮어쓰므로 필수는 아니지만, 자바스크립트가 잠시 늦게 실행될 때 옛 글자가 보이지 않도록 같이 맞춰 두는 것이 좋습니다. (예: `<span data-bind="sermon.badge">12월 6일 주일예배 말씀</span>`)
+
+#### 6.1-4. 주보 반영 체크리스트
+
+- [ ] `sermon.*` (badge·date·title·scripture·preacher·scriptureText·summary·points·conclusion)
+- [ ] `sermon.banghwaSermons[]` / `sermon.unyangSermons[]` (부수·시간·본문·제목·설교자)
+- [ ] `mokjang.*` (찬양·본문·질문·기도제목)
+- [ ] `news[]` (카테고리·제목·상세, 빠진 소식/지난 소식 삭제)
+- [ ] `nextWeekVolunteers.*` (대표기도·성전섬김·안내·헌금)
+- [ ] `relayPrayer.*` (월이 바뀌면 `monthTitle`·`weeks` 전체 교체)
+- [ ] `CAMPUS_INFO.*.sermonTitle` 날짜 2곳
+- [ ] HTML 정적 날짜 4곳(메뉴 2 + 페이지 제목 + 본문 라벨) + 안내문 1곳
+- [ ] `bulletinModal` 온라인 주보 요약·핵심 알림
+- [ ] `sitemap.xml`의 `<lastmod>` (선택)
+- [ ] 모바일 390px에서 메뉴·탭이 넘치지 않는지
+
+### 6.2 주일 예배 설교 영상 반영
+
+- 위치: **`WEEKLY_DATA.sermon.youtubeUrl`** (찾기: `youtubeUrl:`)
+- 이 값은 `data-bind-href="sermon.youtubeUrl"`이 붙은 **2곳**(홈 설교 카드의 "▶ 설교 바로보기", 예배·설교 페이지)에 동시에 적용됩니다.
+- 영상이 올라오기 전 기본값은 채널 라이브 목록 `https://www.youtube.com/@durannotv/streams`입니다. **개별 영상이 확인되면** `https://www.youtube.com/watch?v={영상ID}`로 바꿉니다.
+- 주일 오후에 영상이 올라오는 것이 보통이므로, 안내 문구 `※ 설교 영상은 주일 오후에 업로드됩니다.`가 홈 카드와 예배 페이지에 있습니다. 업로드 시점이 바뀌면 이 문구도 함께 수정합니다.
+- `sermon.badge`·`sermon.date`도 해당 주일로 맞춰야 카드에 날짜가 어긋나지 않습니다.
+- 영상 ID를 바꿀 때 `iframe`을 새로 넣지 마세요. 이 사이트는 **임베드 없이 유튜브로 이동하는 링크 방식**입니다(모바일 데이터·재생 정책·저작권 문제 회피).
+
+### 6.3 행사 사진 앨범 추가
+
+1. 사진을 `assets/events/{YYYY-MM-DD}-{행사영문}/` 폴더에 `01.jpg`, `02.jpg` … 로 넣습니다.
+2. `EVENT_PHOTOS_DATA` (찾기: `const EVENT_PHOTOS_DATA = [`) **배열 맨 앞**에 앨범 객체 하나를 추가합니다.
+
+```javascript
+  {
+    id: 'banghwa-christmas-2026-12',        // 영문·숫자·- 만. 다른 앨범과 겹치지 않게
+    title: '서울방화 성탄 축하 예배',          // 앨범 제목 (화면에 그대로)
+    date: '2026.12.25',                      // '2026.12.25' 또는 '2026.12.24 - 12.25'
+    campus: 'banghwa',                       // 'banghwa' | 'unyang' | 'union' | 'all'
+    campusLabel: '서울방화예배당',             // 카드 우측 배지 문구
+    desc: '성탄을 맞아 함께 예배한 현장',        // 한 줄 설명 (선택)
+    photos: [
+      { file: 'assets/events/2026-12-25-banghwa-christmas/01.jpg', caption: '성탄 축하 찬양' },
+      { file: 'assets/events/2026-12-25-banghwa-christmas/02.jpg', caption: '함께 나눈 성탄 인사' }
+    ]
+  },
+```
+
+- **연합행사**는 `campus: 'union'`, `campusLabel: '연합행사'`에 더해 `host`(주최·연합 이름)와 `place`(장소)를 적으면 카드에 표시됩니다.
+- 정렬은 **`date` 기준 최신순으로 자동**입니다. 배열 순서를 크게 신경 쓰지 않아도 되지만, 새 앨범은 맨 앞에 넣는 것이 관례입니다.
+- 카드에는 **최대 6장 썸네일**이 보이고 나머지는 `+N` 배지로 표시됩니다. 사진이 많으면 6~12장 정도로 추려 주세요.
+- 파일이 없거나 경로가 틀리면 회색 "사진 준비 중" 자리 그림이 나옵니다(깨진 이미지 아이콘 아님).
+- `file` 대신 `src`도 동작하지만, 새로 추가할 때는 `file`로 통일하세요.
+- 사진 설명(`caption`)은 스크린리더·라이트박스에 그대로 나옵니다. 인물 이름은 성도 개인정보이므로 꼭 필요한 경우가 아니면 "성도들", "찬양팀"처럼 씁니다.
+
+### 6.4 부흥회·테마예배 포스터
+
+`POSTERS_DATA` (찾기: `const POSTERS_DATA = [`)
+
+| 필드 | 설명 |
+| --- | --- |
+| `category` | `"오.특.새"` / `"오.작.밤"` — **데이터에 있는 값만 탭으로 자동 생성** (`"부흥성회"`를 추가하면 탭도 생김) |
+| `campus` | `"banghwa"` / `"unyang"` / `"all"` |
+| `imageSrc` | 파일 경로(`assets/...`) 또는 Base64 Data URI |
+| `posterPending` | `true`면 "준비 중" 안내, 이미지를 넣으면 이 줄을 삭제 |
+| `schedule[]` | 상세 모달의 "5일간 말씀 순서" 표 `{day,dow,dept,text,theme}` |
+| `themeStyle` | 카드 배경 테마 클래스 접미사 (`sky-blue`, `deep-navy` 등 `.poster-theme-*`) |
+
+- **Base64를 넣지 않는 것을 권장합니다.** 포스터 원본이 없어 임시로 넣어 둔 것이며, 파일 하나가 수백 KB씩 `index.html`을 불립니다. 새 포스터는 `assets/`에 파일로 넣고 경로만 적으세요.
+- 포스터를 내릴 때는 배열에서 해당 객체를 **삭제**하면 카드·탭·모달이 함께 사라집니다. (홈 배너를 함께 내려야 하는 경우가 많습니다 — 아래 참고)
+
+### 6.5 두란노 가족 사업장 표
+
+- 위치: `<div id="hubPanel-business">` → `<div id="bizTable">` (찾기: `id="bizTable"`)
+- 3열(데스크톱) / 2열(태블릿) / 1열(모바일) 그리드. 셀 하나가 아래 형태입니다.
+
+```html
+<div class="biz-cell flex flex-col bg-white border-b border-r border-duranno-100"
+     data-biz="상호 성도명 업종 주소 유선전화">
+  <p class="px-2.5 py-1.5 bg-duranno-50 font-black text-duranno-800 leading-snug border-b border-duranno-100">상호</p>
+  <div class="px-2.5 py-2 flex-1 leading-snug">
+    <p class="font-bold text-slate-700">성도명 (직분)</p>
+    <p class="text-[12px] text-slate-500 mt-0.5">업종 또는 주소</p>
+    <!-- 유선전화가 있을 때만 -->
+    <p class="text-[12px] font-bold text-duranno-600 mt-0.5 tabular-nums">02-0000-0000</p>
+  </div>
+</div>
+```
+
+- `data-biz`는 검색용 보조 속성입니다(현재 검색 UI는 제거됨). 셀을 추가할 때 같은 형식으로 채워 두세요.
+- 표 위 문구 **"성도들이 운영하는 사업장 총 N곳"** 의 숫자를 실제 셀 개수와 맞춰야 합니다. (2026-12-06 기준 39곳)
+- **휴대전화 번호(`010-`)는 절대 넣지 않습니다.** 유선 전화만, 그것도 사업장 공개 번호일 때만.
+- 목록은 주보 5장 기준입니다. 추가·삭제는 교회 사무실 확인을 받은 뒤 반영하세요.
+
+### 6.6 두란노 약어 해설
+
+`ACRONYMS_DATA` (찾기: `const ACRONYMS_DATA = [`)
+
+```javascript
+{
+  abbr: "오.특.새",
+  highlightHtml: '<strong class="text-star-orange font-black">5</strong>(오)일 간의 ...',  // 강조 색 포함 HTML
+  subNote: "짝수달 첫째 주간(월~금) 새벽 2부 예배 시간 (방화 6:30 / 운양 5:30)",
+  plainText: "5일 간의 특별 새벽기도회"   // 검색 매칭용 평문
+}
+```
+
+- `plainText`는 검색 정규화에 쓰이므로 **태그 없이** 씁니다.
+- 약어를 새로 추가하면 '교회 소개 → 약어 해설' 그리드와 검색이 자동 반영됩니다.
+
+### 6.7 성전 사진·담임목사님 사진·홈 슬라이드쇼
+
+- **담임목사님 사진**: `MEDIA_CONFIG.pastorPhotos[]` `{src,title,caption}` (현재 4장, 썸네일 클릭 시 큰 사진 모달)
+- **예배당 성전 사진**: `MEDIA_CONFIG.campuses.unyang.photos[]` / `.banghwa.photos[]` `{src,category,title,caption}`
+- **홈 히어로 슬라이드쇼**: HTML에 직접 있습니다 (찾기: `class="hero-slide is-active"`). 슬라이드 하나당 **같은 사진을 두 번** 씁니다.
+
+```html
+<div class="hero-slide" data-ar="1.333">
+  <div class="hero-slide-blur"  style="background-image:url('assets/unyang-05-sanctuary-a.jpg');"></div>
+  <div class="hero-slide-photo" style="background-image:url('assets/unyang-05-sanctuary-a.jpg');"></div>
+</div>
+```
+
+- `data-ar`은 사진 가로/세로 비율(가로 사진 1.777, 세로 사진 1.333). 틀리면 사진이 잘려 보입니다.
+- 슬라이드는 **4초마다 자동 교차 페이드**이며, 첫 장은 `<link rel="preload" as="image">`로 미리 받습니다. 첫 장을 바꾸면 preload 경로도 함께 바꾸세요.
+- 사진이 5장을 넘으면 로딩이 느려집니다. 5~7장 유지 권장.
+
+---
+
+## 7. 절대 지켜야 할 규칙 (보안·개인정보·연동)
+
+### 7-1. 이 저장소는 **공개(Public)** 입니다
+
+커밋하는 순간 전 세계에 공개되고, 검색엔진·아카이브에 남습니다. 아래는 **어떤 이유로도 넣지 않습니다.**
+
+| 금지 항목 | 이유 |
+| --- | --- |
+| 개인 **휴대전화 번호**(`010-…`) | 성도·교역자 개인정보. 과거에 전수 삭제한 이력이 있음 |
+| **개인 이메일 주소**, 개인 SNS 계정 아이디 | 스팸·사칭 표적 |
+| **게시판 마스터키**, 관리자 비밀번호·숫자 | 게시판 전체 열람·삭제 권한 |
+| 게시판 **Google 스프레드시트 ID**, Apps Script **웹 앱 URL** 확장·재배포 | 연동 파손·악용 위험. 문서에 옮겨 적지도 마세요 |
+| 주민번호·헌금 내역·심방 내용 등 민감 정보 | |
+| 로컬 개발 경로, 개인 PC 경로 | 외부 AI·기여자에게 의미 없음 |
+
+- 허용되는 연락처는 **교회 대표 유선번호**뿐입니다: 서울방화 `02-2662-5591`, 김포운양 `031-987-9106`.
+- 커밋 전 자기 점검:
+
+```bash
+grep -nE "010-|@gmail|@naver|비밀번호|master|마스터키" index.html
+git diff --cached | grep -nE "010-|@(gmail|naver|daum)\." 
+```
+
+### 7-2. 게시판 연동은 건드리지 않습니다
+
+- `index.html` 안의 **`BOARD_API_URL` 상수**(Apps Script 웹 앱 주소)와, 그 주소로 보내는 `action` 규약(`list`, `unlock`, `visit`, `stats`, `create`, `delete`)은 **임의로 수정 금지**입니다.
+- 서버 코드(Apps Script)는 이 저장소에 없습니다. Google 쪽 프로젝트를 수정해야 하는 일이면 **사람에게 확인**을 받으세요. AI가 임의로 재배포하면 게시판이 멈출 수 있습니다.
+- `POST`는 `Content-Type: text/plain`으로 보내 브라우저 preflight를 피하는 구조입니다. `application/json`으로 "고치면" CORS로 막힙니다.
+- 사진 첨부는 **최대 3장, 긴 변 800px, JPEG 품질 0.62, dataURL 45,000자 이내**로 압축해 시트 셀에 저장합니다. 이 한도를 늘리면 시트 셀 한도(50,000자)에 걸립니다.
+- 새가족 이름은 목록에서 **마스킹(김○○)** 되어 표시됩니다. 마스킹을 없애지 마세요.
+- 방문자 수는 같은 웹 앱의 `visit`/`stats`를 사용합니다. 세션당 1회 증가가 의도된 동작입니다.
+
+### 7-3. SEO·메타태그는 유지합니다
+
+아래는 검색 노출·공유 미리보기에 직결됩니다. **삭제·변경 시 사람에게 확인**하세요.
+
+- `<title>` — `두란노교회 | 사도행전을 이어가는 교회 · Duranno Sungkyul Church`
+- `<meta name="description">`
+- `<link rel="canonical" href="https://durannochurch.com/">`
+- `og:title` / `og:description` / `og:image`(절대 URL, 1200×630) / `og:url` / `twitter:card` 계열
+- `<script type="application/ld+json">` 의 `schema.org/Church` (교회명·대표전화·두 예배당 주소·`sameAs` SNS)
+- `<meta name="naver-site-verification">` (네이버 소유확인 — 지우면 검색 등록이 풀릴 수 있음)
+- `<meta name="robots" content="index, follow">` — **검색 노출을 원하지 않을 때만** 바꿉니다
+- `robots.txt`, `sitemap.xml` (도메인·경로 변경 시 함께 갱신)
+- 페이지 제목(`h1`)은 페이지마다 1개. 새 섹션을 넣을 때 `h1`을 중복 생성하지 마세요.
+
+### 7-4. 모바일 확인은 필수입니다
+
+성도 대부분이 휴대폰으로 봅니다. **수정 후 반드시 아래 폭에서 확인**하세요.
+
+| 폭 | 대상 |
+| --- | --- |
+| 390px | 일반 휴대폰 (가장 중요) |
+| 768px | 태블릿 |
+| 1024px | 노트북 (히어로 장식 요소로 가로 스크롤이 생기는 기존 이슈가 있음) |
+| 1440px | 데스크톱 |
+
+확인 항목: 가로 스크롤 없음, 메뉴 열기/닫기, 탭 전환, 모달 열기/닫기 및 스크롤, 글자 잘림, 버튼 터치 영역(최소 44px), 표(사업장 39곳) 1열 전환.
+
+---
+
+## 8. 배포 절차
+
+### 8-1. 처음 받기
+
+```bash
+git clone https://github.com/duranno-church/duranno-church.github.io.git
+cd duranno-church.github.io
+git checkout gh-pages          # 배포되는 브랜치에서 작업
+```
+
+### 8-2. 로컬 미리보기 (빌드 없음)
+
+```bash
+python3 -m http.server 8000
+# 브라우저에서 http://localhost:8000 열기
+```
+
+`index.html`을 파일로 직접 열어도 대부분 동작하지만, 게시판 API 호출은 `file://`에서 막힐 수 있으므로 로컬 서버 사용을 권장합니다.
+
+### 8-3. 수정 → 커밋 → 배포
+
+```bash
+# 1) 수정 (index.html, assets/ 추가 등)
+# 2) 문법·링크 자체 점검 (선택)
+python3 - <<'EOF'
+import re, os
+html = open('index.html', encoding='utf-8').read()
+refs = set(re.findall(r"assets/[A-Za-z0-9_\-./]+", html))
+missing = [r for r in sorted(refs) if not os.path.exists(r)]
+print('참조', len(refs), '누락', len(missing))
+[print(' MISSING', m) for m in missing]
+EOF
+
+# 3) 커밋 (바뀐 파일만 명시적으로 add)
+git add index.html assets/
+git commit -m "12월 13일 주보 반영: 주일 설교·교회 소식·봉사자·릴레이 기도"
+
+# 4) 두 브랜치에 같은 커밋을 푸시
+git push origin HEAD:gh-pages
+git push origin HEAD:main
+```
+
+- `main` 푸시가 거부되면(다른 곳에서 `main`이 앞서 나간 경우) **force로 덮지 말고** 병합합니다.
+
+```bash
+git fetch origin
+git merge origin/main        # 충돌 해결 후
+git push origin HEAD:gh-pages
+git push origin HEAD:main
+```
+
+- `git add .`은 피하세요. 테스트 스크립트·백업 파일이 함께 배포됩니다.
+- **백업**은 저장소 밖에 둡니다(예: `index.backup-2026-12-13.html`을 로컬에 보관). 저장소에 넣으면 공개·배포됩니다.
+
+### 8-4. 배포 확인
+
+```bash
+# 1) Pages 빌드 상태
+gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest --jq '{status,created_at}'
+
+# 2) 실제 사이트 응답 (1~2분 뒤)
+curl -sI https://durannochurch.com/ | head -5
+curl -s https://durannochurch.com/ | grep -c "이번 주에 바꾼 문구"
+
+# 3) 이 문서가 사이트에서 열리는지
+curl -sI https://durannochurch.com/AI_GUIDE.md | head -3
+```
+
+- 브라우저에서 확인할 때는 **캐시 때문에 옛 화면이 보일 수 있습니다.** 강력 새로고침(Ctrl+Shift+R) 또는 `https://durannochurch.com/?v=2`처럼 쿼리를 붙여 확인하세요.
+- 빌드가 `errored`면 `Settings → Pages`와 `gh-pages`의 파일 상태를 확인합니다. 대개 `CNAME` 삭제나 잘못된 파일명(대소문자) 문제입니다.
+
+---
+
+## 9. 배포 후 확인 체크리스트
+
+- [ ] 홈 첫 화면이 3초 안에 뜨고 히어로 사진이 넘어간다
+- [ ] 9개 메뉴(데스크톱 드롭다운 / 모바일 아코디언) 모두 열리고 해당 페이지로 이동한다
+- [ ] 예배·설교: 설교 제목·본문·3대 대지·예배별 말씀 카드가 새 주보와 일치한다
+- [ ] 소식·나눔 6개 탭: 교회 소식 / 봉사자 / 릴레이 기도 / 동아리 / 가족 사업장 / 행사 사진이 모두 보인다
+- [ ] 행사 사진: 새 앨범이 **맨 앞**에 오고, 썸네일 클릭 → 라이트박스 → 좌우 넘기기/닫기가 된다
+- [ ] 주보 QR 페이지와 온라인 주보 모달이 열린다
+- [ ] 모바일 390px에서 가로 스크롤이 없다
+- [ ] 콘솔(F12)에 빨간 오류가 없다 (`SyntaxError`, `Unexpected token`이 있으면 JS 문법 오류)
+- [ ] 이미지 404가 없다
+- [ ] 푸터 유튜브·인스타·카카오톡 링크가 열린다
+- [ ] `https://durannochurch.com` 과 `https://두란노교회.com` 둘 다 열린다 (한글 도메인은 리다이렉트)
+- [ ] `010-`·개인 이메일이 새로 들어가지 않았다
+
+---
+
+## 10. 알려진 함정과 문제 해결
+
+| 증상 | 원인 | 해결 |
+| --- | --- | --- |
+| **화면이 하얗게 비어 있음** | ① JS 문법 오류 ② Tailwind CDN 차단/지연 | 콘솔 확인 → `WEEKLY_DATA` 따옴표·쉼표 점검. CDN이 막히는 회선에서는 CSS를 파일에 인라인하는 것이 근본 해결(미적용 과제) |
+| 데이터는 고쳤는데 화면이 그대로 | `data-bind` 요소가 아니라 **정적 HTML**을 봐야 하는 곳 | 6.1-3 목록 확인 |
+| 메뉴에 옛 날짜(12/6)가 남음 | HTML 정적 문구 미수정 | `· 12/6`, `은혜의 샘 · 12월 6일` 검색해 수정 |
+| 행사 사진이 회색 자리로 나옴 | 파일 경로 오타·대소문자·폴더 미생성 | `assets/events/...` 실제 파일명과 정확히 일치시키기 |
+| 사진이 세로로 눕거나 잘림 | EXIF 회전 또는 `data-ar` 불일치 | 업로드 전 회전 저장, `data-ar` 수정 |
+| 모달이 닫히지 않음 | `closeModal('id')`의 id 오타, `hidden`/`flex` 클래스 | 모달은 `hidden` ↔ `flex` 토글. `openModal`/`closeModal`만 사용 |
+| 1024px에서 가로 스크롤 | 히어로 장식 요소 (수정 전부터 있던 문제) | 해당 폭에서 장식 요소 `overflow`/`max-width` 조정 |
+| `main` 푸시 거부 | 두 브랜치 히스토리 갈라짐 | `git fetch && git merge origin/main` 후 다시 푸시 |
+| 사이트가 안 바뀜 | `main`에만 푸시함 / 캐시 | `gh-pages` 푸시 확인, 강력 새로고침 |
+| 게시판 목록이 비어 있음 | Apps Script 권한·배포 문제 또는 네트워크 | **주소를 고치지 말고** 사람에게 보고. 브라우저 차단(광고 차단기)일 수도 있음 |
+| 파일이 갑자기 커짐 | Base64 이미지 추가 | `assets/` 파일로 교체 |
+
+### 10-1. 손대지 말아야 할 것
+
+- `CNAME`, `robots.txt`, `sitemap.xml`의 도메인 문자열 (`durannochurch.com`)
+- `BOARD_API_URL`, 게시판 `action` 규약, 사진 압축 상수
+- `schema.org/Church` JSON-LD의 구조
+- `MEDIA_CONFIG`의 기존 사진 경로(교체는 가능, 삭제는 금지)
+- `VALID_PAGES` 배열과 `page-*` 섹션 id (라우팅·히스토리·딥링크가 걸려 있음)
+
+---
+
+## 11. 코드 스타일·수정 규칙
+
+1. **한국어 주석을 유지**하세요. 교회 실무자가 읽습니다.
+2. 새 렌더러를 만들면 `function renderXxx()` 형태로 두고, 초기화 시점(`DOMContentLoaded` 핸들러)에서 호출합니다.
+3. **사용자 입력을 HTML로 넣을 때는 `escapeHtml()`을 거칩니다.** (게시판 본문·이름·사진 설명)
+4. `onclick="fn('값')"` 안에 들어가는 id는 **영문·숫자·`-`·`_`만** 씁니다. (따옴표·한글이 들어가면 스크립트가 깨짐 — `eventSafeId()`가 방어)
+5. 새 페이지/탭을 추가할 때:
+   - `<section id="page-새이름" class="page-view hidden py-10 md:py-14">` 추가
+   - `VALID_PAGES` 배열에 키 추가
+   - 데스크톱(`data-nav`)·모바일(`navGo`)·퀵 내비게이션(`quickNav`)에 버튼 추가
+   - 접근성: `aria-label`, `aria-expanded`, 키보드(Enter/Space) 동작
+6. 모달은 기존 패턴을 복사합니다: `<div id="xModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">` + 내부 `max-h-[88vh] overflow-y-auto`.
+7. 버튼·링크 색은 `duranno-600`(주), `duranno-800`(진한), 보조는 `bg-duranno-50 text-duranno-700`.
+8. 외부 라이브러리를 새로 추가하지 마세요. 필요하면 먼저 사람에게 물어봅니다(무료·경량 원칙).
+9. 한 번에 여러 곳을 고칠 때는 **데이터 → HTML 정적 문구 → 확인** 순서로, 커밋 메시지에 무엇을 바꿨는지 한국어로 남깁니다. (예: `12월 13일 주보 반영: 주일 설교·교회 소식·봉사자·릴레이 기도`)
+10. 애매하면 **바꾸지 않고 질문**합니다. 이름·전화번호·일정은 오타 하나가 교회 전체에 퍼집니다.
+
+---
+
+## 12. 참고: 교회 기본 정보 (공개 가능한 범위)
+
+| 항목 | 내용 |
+| --- | --- |
+| 교회명 | 두란노교회 (예수교대한성결교회) |
+| 표어 | 사도행전을 이어가는 교회 |
+| 담임 | 이상문 목사 |
+| 서울방화예배당 | 서울특별시 강서구 금낭화로 52 · ☎ 02-2662-5591 (담임 임동훈 목사) |
+| 김포운양예배당 | 경기도 김포시 모담공원로 62 · ☎ 031-987-9106 (담임 남기호 목사) |
+| 유튜브 | `https://www.youtube.com/@durannotv/featured` (두목TV) |
+| 인스타그램 | `https://www.instagram.com/duranno_church` |
+| 카카오톡 채널 | `https://pf.kakao.com/_lxaxoCT` |
+
+> 여기에 적힌 것 외의 개인 연락처·이메일·계정은 **문서에도 코드에도 추가하지 않습니다.**
+
+---
+
+## 13. 이 문서의 갱신
+
+- 구조(파일·데이터 키·배포 방식)가 바뀌면 **이 문서를 같은 커밋에서 함께 갱신**하세요.
+- 문서도 `gh-pages`에 올라가므로 `https://durannochurch.com/AI_GUIDE.md`로 열립니다.
+- 문서에 비밀값을 적지 않습니다. 비밀값이 필요한 작업은 저장소 밖(교회 내부 공유)에서 처리합니다.
