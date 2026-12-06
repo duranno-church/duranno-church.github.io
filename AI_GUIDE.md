@@ -11,7 +11,7 @@
 | 기술 | HTML + Tailwind CSS(CDN) + Vanilla JavaScript **단일 파일** (`index.html`) |
 | 빌드 | **없음.** 파일을 그대로 올리면 그대로 서비스됩니다. |
 | 서버 비용 | **0원** (GitHub Pages 무료 + Google Sheets/Apps Script 무료) |
-| 최종 확인 | 2026-12-06 기준 `index.html` 약 935KB · 6,361줄 · Pages `built` · HTTPS 적용 |
+| 최종 확인 | **2026-12-07** 기준 `index.html` 935,577 bytes(약 936KB) · 6,377줄 · 행사 앨범 6개·사진 41장 · Pages `built` · HTTPS 적용 |
 
 ---
 
@@ -43,6 +43,33 @@
 
 - `CNAME` 파일 내용은 `durannochurch.com` 한 줄입니다. **지우면 커스텀 도메인이 풀립니다.**
 - HTTPS는 GitHub Pages의 Let's Encrypt 인증서로 자동 갱신됩니다. 인증서 파일을 저장소에 넣지 마세요.
+
+### 1-2. 2026-12-07 현재 상태 (인수인계 시점)
+
+| 항목 | 현재 값 |
+| --- | --- |
+| `index.html` | 935,577 bytes · **6,377줄** (단일 파일, 빌드 없음) |
+| 최신 주보 | **2026-12-06 주보** 반영 — 주일 설교 「두근염은 하말하말하면 됩니다」(수 1:5~9, 이상문 담임목사), 목장 나눔지, 방화·운양 예배별 말씀, 교회 소식 9건, 다음 주 봉사자, 온라인 주보 모달 |
+| 설교 영상 | `WEEKLY_DATA.sermon.youtubeUrl` = `https://www.youtube.com/watch?v=uNRm58owEMk` (12/6 주일 3부, `c43cd3b`) |
+| 행사 사진 | 앨범 **6개 · 사진 41장** (`assets/events/` 폴더 6개) |
+| 가족 사업장 | 39곳 표 (검색 UI는 2026-12-06 제거, `693174a`) |
+| 모달 | 11종 |
+| 배포 상태 | `gh-pages`·`main` 같은 커밋 · Pages `built` · `https_enforced: true` |
+
+#### 2026-12-05 ~ 12-07 최근 반영 이력 (최신순)
+
+| 커밋 | 내용 |
+| --- | --- |
+| `5a9170d` | 행사 사진에 **청년부 개화산역 성탄트리 설치**(2026.12.06, 서울방화·5장) 앨범 추가 |
+| `c43cd3b` | 주일 3부 예배 설교 영상 반영 (12/6 → `watch?v=uNRm58owEMk`) |
+| `c08bfc6` | 이 문서 `AI_GUIDE.md` 최초 작성 |
+| `693174a` | 가족 사업장 탭 검색 기능 제거, 39곳 표는 유지 |
+| `db8257c` | 가족 사업장 소개를 주보 5장 기준 39곳 표로 정리 |
+| `19d23b8` | 행사 사진에 2026년 12월 동계 부흥성회 앨범(연합행사·7장) 추가 |
+| `2e94c15` | 부흥성회 종료 정리(광고 팝업·홈 배너·포스터 카드 내림) |
+| `c999dc7` · `ab05da9` · `55f5664` · `9980c4d` | 12월 6일 주보 반영(설교·소식·봉사자·주보 모달·영어주일학교·백영관대학·안내 문구) |
+
+> 이 문서(2026-12-06 최초 작성) 이후 바뀐 것은 **12/6 설교 영상 반영**과 **개화산역 성탄트리 앨범** 두 건이며, 이 문서에 함께 반영했습니다.
 
 ---
 
@@ -115,12 +142,13 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
     ├── ot-2026-12-banghwa-banner.jpg / ot-2026-12-unyang-banner.jpg  홈 오.특.새 배너
     ├── youtube-dumok-banner.jpg   유튜브 두목TV 배너
     ├── qr-youtube.jpg / qr-bulletin.jpg / qr-offering.jpg   QR 이미지 3종
-    └── events/                    ★ 행사 사진 앨범
-        ├── 2026-12-03-revival/01.jpg ~ 07.jpg
-        ├── 2026-11-29-banghwa-bible-recitation/01.jpg ~ 16.jpg
-        ├── 2026-11-banghwa-kimjang/01.jpg ~ 07.jpg
-        ├── 2026-11-24-gimpo-tree-lighting/01.jpg ~ 04.jpg
-        └── 2026-12-banghwa-christmas-tree/01.jpg ~ 02.jpg
+    └── events/                    ★ 행사 사진 앨범 (2026-12-07 기준 6개 폴더 · 41장)
+        ├── 2026-12-06-banghwa-gaehwasan-tree/01.jpg ~ 05.jpg   청년부 개화산역 성탄트리 설치 (서울방화)
+        ├── 2026-12-03-revival/01.jpg ~ 07.jpg                   2026년 12월 동계 부흥성회 (연합행사)
+        ├── 2026-11-29-banghwa-bible-recitation/01.jpg ~ 16.jpg   제1회 성경암송대회 (서울방화)
+        ├── 2026-11-banghwa-kimjang/01.jpg ~ 07.jpg               사랑의 김장 나눔 (서울방화)
+        ├── 2026-11-24-gimpo-tree-lighting/01.jpg ~ 04.jpg        김포시 성탄트리 점등 (연합행사)
+        └── 2026-12-banghwa-christmas-tree/01.jpg ~ 02.jpg        성탄 트리 작업 (서울방화)
 ```
 
 ### 4-1. `assets/` 이름 규칙
@@ -285,6 +313,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 - 위치: **`WEEKLY_DATA.sermon.youtubeUrl`** (찾기: `youtubeUrl:`)
 - 이 값은 `data-bind-href="sermon.youtubeUrl"`이 붙은 **2곳**(홈 설교 카드의 "▶ 설교 바로보기", 예배·설교 페이지)에 동시에 적용됩니다.
 - 영상이 올라오기 전 기본값은 채널 라이브 목록 `https://www.youtube.com/@durannotv/streams`입니다. **개별 영상이 확인되면** `https://www.youtube.com/watch?v={영상ID}`로 바꿉니다.
+- 2026-12-07 현재 값은 12/6 주일 3부 영상 `https://www.youtube.com/watch?v=uNRm58owEMk`입니다(`c43cd3b`). 다음 주에는 이 값을 새 영상으로 교체합니다.
 - 주일 오후에 영상이 올라오는 것이 보통이므로, 안내 문구 `※ 설교 영상은 주일 오후에 업로드됩니다.`가 홈 카드와 예배 페이지에 있습니다. 업로드 시점이 바뀌면 이 문구도 함께 수정합니다.
 - `sermon.badge`·`sermon.date`도 해당 주일로 맞춰야 카드에 날짜가 어긋나지 않습니다.
 - 영상 ID를 바꿀 때 `iframe`을 새로 넣지 마세요. 이 사이트는 **임베드 없이 유튜브로 이동하는 링크 방식**입니다(모바일 데이터·재생 정책·저작권 문제 회피).
@@ -493,7 +522,8 @@ git push origin HEAD:gh-pages
 git push origin HEAD:main
 ```
 
-- `main` 푸시가 거부되면(다른 곳에서 `main`이 앞서 나간 경우) **force로 덮지 말고** 병합합니다.
+- 로컬 `main`이 **뒤처져 있어** 푸시가 거부되면 fast-forward로 맞춥니다: `git fetch origin && git branch -f main origin/main` 후 다시 `git push origin main`.
+- 두 브랜치 내용이 **갈라졌으면** **force로 덮지 말고** 병합합니다.
 
 ```bash
 git fetch origin
