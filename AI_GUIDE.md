@@ -330,14 +330,15 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
     date: '2026.12.25',                      // '2026.12.25' 또는 '2026.12.24 - 12.25'
     campus: 'banghwa',                       // 'banghwa' | 'unyang' | 'union' | 'all'
     campusLabel: '서울방화예배당',             // 카드 우측 배지 문구
-    desc: '성탄을 맞아 함께 예배한 현장',        // 한 줄 설명 (선택)
+    desc: '성탄을 맞아 온 성도가 함께 예배했습니다.',   // 한 줄 설명 (선택)
     photos: [
-      { file: 'assets/events/2026-12-25-banghwa-christmas/01.jpg', caption: '성탄 축하 찬양' },
-      { file: 'assets/events/2026-12-25-banghwa-christmas/02.jpg', caption: '함께 나눈 성탄 인사' }
+      { file: 'assets/events/2026-12-25-banghwa-christmas/01.jpg', caption: '성탄을 축하하며 찬양을 드렸습니다.' },
+      { file: 'assets/events/2026-12-25-banghwa-christmas/02.jpg', caption: '함께 성탄 인사를 나누었습니다.' }
     ]
   },
 ```
 
+- **문체**: `desc`와 `caption`은 모두 **정중한 `~습니다.` 체**(`~했습니다.` · `~입니다.` · `~나누었습니다.` 등)로 씁니다. 명사형(`~하는 모습`, `~현장`)이나 `~함`으로 끝내지 않습니다. 날짜·장소·인물 같은 사실은 바꾸지 않고 문체만 다듬습니다.
 - **연합행사**는 `campus: 'union'`, `campusLabel: '연합행사'`에 더해 `host`(주최·연합 이름)와 `place`(장소)를 적으면 카드에 표시됩니다.
 - 정렬은 **`date` 기준 최신순으로 자동**입니다. 배열 순서를 크게 신경 쓰지 않아도 되지만, 새 앨범은 맨 앞에 넣는 것이 관례입니다.
 - 카드에는 **최대 6장 썸네일**이 보이고 나머지는 `+N` 배지로 표시됩니다. 사진이 많으면 6~12장 정도로 추려 주세요.
