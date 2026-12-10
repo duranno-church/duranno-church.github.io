@@ -11,7 +11,7 @@
 | 기술 | HTML + Tailwind CSS(CDN) + Vanilla JavaScript **단일 파일** (`index.html`) |
 | 빌드 | **없음.** 파일을 그대로 올리면 그대로 서비스됩니다. |
 | 서버 비용 | **0원** (GitHub Pages 무료 + Google Sheets/Apps Script 무료) |
-| 최종 확인 | **2026-12-07** 기준 `index.html` 935,577 bytes(약 936KB) · 6,377줄 · 행사 앨범 6개·사진 41장 · Pages `built` · HTTPS 적용 |
+| 최종 확인 | **2026-12-11** 기준 `index.html` 949,337 bytes(약 950KB) · 예배 시간 5분 전 라이브 팝업·상단 LIVE 배지 추가 · 행사 앨범 6개·사진 41장 · Pages `built` · HTTPS 적용 |
 
 ---
 
@@ -419,6 +419,33 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 - 슬라이드는 **4초마다 자동 교차 페이드**이며, 첫 장은 `<link rel="preload" as="image">`로 미리 받습니다. 첫 장을 바꾸면 preload 경로도 함께 바꾸세요.
 - 사진이 5장을 넘으면 로딩이 느려집니다. 5~7장 유지 권장.
 
+### 6.8 예배 실시간 라이브 팝업 (2026-12-11 추가)
+
+예배 시작 **5분 전**부터 예배 시간대까지, 두 유튜브 채널이 **지금 방송 중인지** 확인해 라이브 영상으로 바로 연결하는 팝업입니다.
+
+- **화면**: `#worshipLiveModal` (다른 모달과 같은 `openModal`/`closeModal` 구조, `MODAL_IDS`에 등록됨)
+- **예배 시간표**: `WORSHIP_LIVE_SERVICES` (index.html 내부)
+
+| 예배 | 요일 | 방화 | 운양 | 확인 시간 |
+| --- | --- | --- | --- | --- |
+| 새벽예배 | 월~토 | 05:00 · 06:30 | 05:00 · 06:00 | 시작 5분 전부터 70분 |
+| 주일낮예배 | 일 | 06:30 · 08:30 · 10:30 · 13:30 | 07:30 · 09:30 · 11:30 · 13:30 | 시작 5분 전부터 90분 |
+| 주일저녁찬양예배 | 일 | 20:00 | 20:00 | 시작 5분 전부터 90분 |
+| 수요기도회 | 수 | 11:00 · 20:00 | 11:00 · 20:00 | 시작 5분 전부터 90분 |
+| 목요초교파성회 | 목 | 20:00 | 20:00 | 시작 5분 전부터 100분 |
+
+- **판별 방법**: `BOARD_API_URL + '?action=live'` 한 번으로 두 채널을 확인합니다 (서버 30초 캐시). 응답:
+  `{ok, checkedAt, unyang:{live,url,title,channelUrl}, banghwa:{...}}` — 방송 중일 때만 `live:true` 이고 `url`이 `https://www.youtube.com/watch?v=...` 입니다.
+- **화면 동작**
+  - 예배 시간대에 접속하면 확인 후 **방송 중인 예배당만** 카드로 표시합니다(둘 다면 2장, 한 곳이면 1장).
+  - 아직 방송이 안 켜졌으면 **30초 간격으로 15회(약 7~8분)** 다시 확인하고, 켜지는 순간 팝업을 띄웁니다 (`LIVE_POLL_INTERVAL_MS`, `LIVE_POLL_MAX_TRIES`).
+  - **"오늘 이 예배 다시 보지 않기"** → `localStorage['durannoWorshipLiveSkip']` 에 `날짜:예배키` 저장 → 같은 날 그 예배는 다시 띄우지 않습니다.
+  - 예배 시간대가 아니어도 **상단 `김포운양 라이브` · `서울방화 라이브` 버튼**은 페이지 로드 때 한 번 확인해, 방송 중이면 `watch?v=...` 로 연결하고 `LIVE` 배지를 붙입니다(아니면 채널 주소 유지).
+- **서버 쪽(Apps Script)**: `?action=live` 분기와 `LIVE_CHANNELS`·`parseLivePage_`·`checkChannelLive_`. 서버 코드는 이 저장소에 없습니다.
+  유튜브가 서버 요청에는 축약 페이지를 주기 때문에, **`currentVideoEndpoint`(현재 재생 영상) + `videoDetails` 가 함께 있고 `LIVE_STREAM_OFFLINE`이 아닐 때만** 방송 중으로 판단합니다. 이 조건은 방송 중/아님이 실제로 확인된 뒤 정한 것이므로 **임의로 바꾸지 마세요.**
+- **서버 코드에 `script.external_request` 권한이 추가되어 있습니다.** Apps Script 승인을 지우면 이 기능이 멈춥니다(게시판은 계속 동작).
+- **교회에 확인할 것**: 방화예배당은 새벽예배를 자체 채널(`두란노 방화예배당`)로, 운양은 `두목TV`로 송출한다고 들었습니다. 다른 예배도 채널이 다르면 `LIVE_CHANNELS`의 채널 ID만 바꾸면 됩니다.
+
 ---
 
 ## 7. 절대 지켜야 할 규칙 (보안·개인정보·연동)
@@ -446,7 +473,7 @@ git diff --cached | grep -nE "010-|@(gmail|naver|daum)\."
 
 ### 7-2. 게시판 연동은 건드리지 않습니다
 
-- `index.html` 안의 **`BOARD_API_URL` 상수**(Apps Script 웹 앱 주소)와, 그 주소로 보내는 `action` 규약(`list`, `unlock`, `visit`, `stats`, `create`, `delete`)은 **임의로 수정 금지**입니다.
+- `index.html` 안의 **`BOARD_API_URL` 상수**(Apps Script 웹 앱 주소)와, 그 주소로 보내는 `action` 규약(`list`, `unlock`, `visit`, `stats`, `live`, `create`, `delete`)은 **임의로 수정 금지**입니다.
 - 서버 코드(Apps Script)는 이 저장소에 없습니다. Google 쪽 프로젝트를 수정해야 하는 일이면 **사람에게 확인**을 받으세요. AI가 임의로 재배포하면 게시판이 멈출 수 있습니다.
 - `POST`는 `Content-Type: text/plain`으로 보내 브라우저 preflight를 피하는 구조입니다. `application/json`으로 "고치면" CORS로 막힙니다.
 - 사진 첨부는 **최대 3장, 긴 변 800px, JPEG 품질 0.62, dataURL 45,000자 이내**로 압축해 시트 셀에 저장합니다. 이 한도를 늘리면 시트 셀 한도(50,000자)에 걸립니다.
@@ -587,6 +614,7 @@ curl -sI https://durannochurch.com/AI_GUIDE.md | head -3
 | `main` 푸시 거부 | 두 브랜치 히스토리 갈라짐 | `git fetch && git merge origin/main` 후 다시 푸시 |
 | 사이트가 안 바뀜 | `main`에만 푸시함 / 캐시 | `gh-pages` 푸시 확인, 강력 새로고침 |
 | 게시판 목록이 비어 있음 | Apps Script 권한·배포 문제 또는 네트워크 | **주소를 고치지 말고** 사람에게 보고. 브라우저 차단(광고 차단기)일 수도 있음 |
+| 라이브 팝업이 안 뜸 | ① 예배 시간대가 아님 ② 그 채널이 실제로 방송 중이 아님 ③ `localStorage`의 “다시 보지 않기” ④ `?action=live` 응답 확인 | 주소창에서 `BOARD_API_URL?action=live`를 열어 `live`·`error` 값을 확인. 예배 시간표는 `WORSHIP_LIVE_SERVICES` |
 | 파일이 갑자기 커짐 | Base64 이미지 추가 | `assets/` 파일로 교체 |
 
 ### 10-1. 손대지 말아야 할 것
