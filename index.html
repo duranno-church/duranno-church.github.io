@@ -1549,13 +1549,19 @@ const EVENT_PHOTO_UPCOMING = [];
               </div>
               <div class="flex flex-wrap items-center gap-2.5 pt-1">
                 <span class="text-sm font-extrabold text-white/90">✦ 예배 실황 라이브 참여</span>
-                <a href="https://www.youtube.com/@durannotv/featured" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold shadow-md transition">
+                <a id="liveBtnUnyang" href="https://www.youtube.com/@durannotv/featured" data-channel="unyang" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold shadow-md transition">
                   <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
                   김포운양 라이브
+                  <span class="live-now-badge hidden items-center gap-1 px-1.5 py-0.5 rounded-md bg-white/25 text-[10px] font-black tracking-wider" aria-hidden="true">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>LIVE
+                  </span>
                 </a>
-                <a href="https://www.youtube.com/@%EB%91%90%EB%9E%80%EB%85%B8%EB%B0%A9%ED%99%94%EC%98%88%EB%B0%B0%EB%8B%B9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold shadow-md transition">
+                <a id="liveBtnBanghwa" href="https://www.youtube.com/@%EB%91%90%EB%9E%80%EB%85%B8%EB%B0%A9%ED%99%94%EC%98%88%EB%B0%B0%EB%8B%B9" data-channel="banghwa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold shadow-md transition">
                   <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
                   서울방화 라이브
+                  <span class="live-now-badge hidden items-center gap-1 px-1.5 py-0.5 rounded-md bg-white/25 text-[10px] font-black tracking-wider" aria-hidden="true">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>LIVE
+                  </span>
                 </a>
               </div>
             </div>
@@ -3931,6 +3937,41 @@ const EVENT_PHOTO_UPCOMING = [];
     </div>
   </div>
 
+  <!-- ==================== 예배 실시간 라이브 팝업 (예배 시작 5분 전부터) ==================== -->
+  <div id="worshipLiveModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-duranno-100">
+      <div class="h-1.5 bg-gradient-to-r from-red-500 via-star-orange to-duranno-600"></div>
+      <div class="p-6">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 text-red-600 text-xs font-extrabold border border-red-200">
+              <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+              LIVE · 예배 실황 방송 중
+            </span>
+            <h3 id="worshipLiveTitle" class="font-display text-xl sm:text-2xl font-black text-duranno-800 mt-2.5 leading-snug">예배 실시간 방송</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              유튜브 채널이 아닌 <strong class="text-duranno-700">지금 방송 중인 라이브 영상</strong>으로 바로 연결됩니다.
+            </p>
+          </div>
+          <button type="button" onclick="closeModal('worshipLiveModal')" aria-label="닫기" class="p-2 -mr-1 -mt-1 rounded-full text-slate-400 hover:bg-duranno-50 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div id="worshipLiveCards" class="space-y-3"></div>
+
+        <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+          <button type="button" id="worshipLiveSkipBtn" onclick="skipWorshipLiveToday()" class="text-xs font-bold text-slate-400 hover:text-slate-600 transition">
+            오늘 이 예배 다시 보지 않기
+          </button>
+          <button type="button" onclick="closeModal('worshipLiveModal')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">
+            닫기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 토스트 알림창 -->
 
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-duranno-800 text-white text-sm font-bold shadow-2xl border border-star-gold/50">
@@ -5461,7 +5502,7 @@ const EVENT_PHOTO_UPCOMING = [];
     const NAV_GROUP_KEYS = ['about', 'pastor', 'worship', 'news', 'board', 'mission', 'location'];
     const MODAL_IDS = ['mokjangModal', 'bulletinModal', 'posterDetailModal', 'photoLightboxModal',
       'sermonQrModal', 'offeringQrModal', 'bulletinQrModal', 'boardWriteModal', 'boardPasswordModal',
-      'boardDetailModal', 'boardSuccessModal'];
+      'boardDetailModal', 'boardSuccessModal', 'worshipLiveModal'];
 
     function closeAllNavDropdowns() {
       let closed = false;
@@ -6342,6 +6383,207 @@ const EVENT_PHOTO_UPCOMING = [];
       });
     }
 
+    /* =====================================================================
+       [2026-12-11 추가] 예배 실시간 라이브 팝업 + 상단 라이브 버튼 실시간 연결
+       - 예배 시작 5분 전부터 예배 시간대까지, Apps Script 의 ?action=live 로
+         두 유튜브 채널(운양·두목TV / 방화·방화예배당)이 지금 방송 중인지 확인합니다.
+       - 방송 중인 예배당만 카드로 띄우고, 버튼은 채널이 아니라 실제 라이브 영상
+         (watch?v=...) 으로 바로 연결합니다.
+       - 아직 방송이 시작되지 않았으면 30초 간격으로 15번(약 7~8분)까지 다시 확인합니다.
+       - "오늘 이 예배 다시 보지 않기" 를 누르면 날짜+예배 단위로 기억해 다시 띄우지 않습니다.
+       ===================================================================== */
+    const WORSHIP_LIVE_SERVICES = [
+      { key: 'dawn', label: '새벽예배', days: [1, 2, 3, 4, 5, 6], minutes: 70,
+        times: { banghwa: ['05:00', '06:30'], unyang: ['05:00', '06:00'] } },
+      { key: 'sunday', label: '주일낮예배', days: [0], minutes: 90,
+        times: { banghwa: ['06:30', '08:30', '10:30', '13:30'], unyang: ['07:30', '09:30', '11:30', '13:30'] } },
+      { key: 'sunday-evening', label: '주일저녁찬양예배', days: [0], minutes: 90,
+        times: { banghwa: ['20:00'], unyang: ['20:00'] } },
+      { key: 'wednesday', label: '수요기도회', days: [3], minutes: 90,
+        times: { banghwa: ['11:00', '20:00'], unyang: ['11:00', '20:00'] } },
+      { key: 'thursday', label: '목요초교파성회', days: [4], minutes: 100,
+        times: { banghwa: ['20:00'], unyang: ['20:00'] } }
+    ];
+    const LIVE_CAMPUS_META = {
+      unyang: { name: '김포운양예배당', channel: '두목TV' },
+      banghwa: { name: '서울방화예배당', channel: '방화예배당 채널' }
+    };
+    const LIVE_POLL_INTERVAL_MS = 30000;   /* 30초 간격 */
+    const LIVE_POLL_MAX_TRIES = 15;        /* 최대 15번 (약 7~8분) */
+    const LIVE_SKIP_STORAGE_KEY = 'durannoWorshipLiveSkip';
+
+    let worshipLiveSlot = null;            /* 지금 확인 중인 예배 시간대 */
+    let worshipLiveTimer = null;
+    let worshipLiveTries = 0;
+
+    /* OS/브라우저 시간대와 상관없이 한국 시간(Asia/Seoul) 기준으로 계산합니다. */
+    function kstCalendarParts(date) {
+      const fmt = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      });
+      const parts = {};
+      fmt.formatToParts(date).forEach(p => { parts[p.type] = p.value; });
+      const dateStr = parts.year + '-' + parts.month + '-' + parts.day;
+      /* 해당 한국 날짜의 요일 (0=일요일) */
+      const dow = new Date(dateStr + 'T00:00:00+09:00').getDay();
+      return { dateStr: dateStr, dow: dow, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
+    }
+
+    function liveTimeToMinutes(hhmm) {
+      const p = String(hhmm).split(':');
+      return Number(p[0]) * 60 + Number(p[1]);
+    }
+
+    /* 지금이 어느 정규 예배의 "시작 5분 전 ~ 예배 시간" 안인지 찾습니다. */
+    function currentWorshipLiveSlot(now) {
+      const cal = kstCalendarParts(now || new Date());
+      for (let i = 0; i < WORSHIP_LIVE_SERVICES.length; i++) {
+        const svc = WORSHIP_LIVE_SERVICES[i];
+        if (svc.days.indexOf(cal.dow) < 0) continue;
+        const campuses = ['banghwa', 'unyang'];
+        for (let c = 0; c < campuses.length; c++) {
+          const times = (svc.times[campuses[c]] || []);
+          for (let t = 0; t < times.length; t++) {
+            const start = liveTimeToMinutes(times[t]);
+            if (cal.minutes >= start - 5 && cal.minutes < start + svc.minutes) {
+              return {
+                serviceKey: svc.key,
+                label: svc.label,
+                dateStr: cal.dateStr,
+                startText: times[t],
+                endsAt: start + svc.minutes
+              };
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+    function liveSkipKey(slot) {
+      return (slot ? slot.dateStr + ':' + slot.serviceKey : '');
+    }
+
+    function isWorshipLiveSkipped(slot) {
+      if (!slot) return false;
+      try { return localStorage.getItem(LIVE_SKIP_STORAGE_KEY) === liveSkipKey(slot); } catch (e) { return false; }
+    }
+
+    function skipWorshipLiveToday() {
+      try { if (worshipLiveSlot) localStorage.setItem(LIVE_SKIP_STORAGE_KEY, liveSkipKey(worshipLiveSlot)); } catch (e) { /* 저장 불가 시 그냥 닫기만 */ }
+      closeModal('worshipLiveModal');
+      stopWorshipLivePolling();
+    }
+
+    function stopWorshipLivePolling() {
+      if (worshipLiveTimer) { clearTimeout(worshipLiveTimer); worshipLiveTimer = null; }
+    }
+
+    function liveStatusFromServer() {
+      if (!boardApiReady()) return Promise.resolve(null);
+      return boardApiGet({ action: 'live' }).catch(err => {
+        console.warn('라이브 상태를 확인하지 못했습니다:', err);
+        return null;
+      });
+    }
+
+    /* 상단 '김포운양 라이브' · '서울방화 라이브' 버튼을 실제 라이브 영상으로 연결합니다. */
+    function applyLiveStatusToHeader(data) {
+      if (!data) return;
+      const map = [['liveBtnUnyang', 'unyang'], ['liveBtnBanghwa', 'banghwa']];
+      map.forEach(pair => {
+        const btn = document.getElementById(pair[0]);
+        const info = data[pair[1]];
+        if (!btn || !info) return;
+        const badge = btn.querySelector('.live-now-badge');
+        if (info.live && info.url) {
+          btn.href = info.url;
+          btn.setAttribute('title', '지금 방송 중인 라이브 영상으로 이동합니다');
+          btn.setAttribute('data-live', '1');
+          if (badge) { badge.classList.remove('hidden'); badge.classList.add('inline-flex'); }
+        } else {
+          if (btn.getAttribute('data-live') === '1') {
+            btn.href = (info.channelUrl || btn.href);
+            btn.removeAttribute('title');
+            btn.removeAttribute('data-live');
+          }
+          if (badge) { badge.classList.add('hidden'); badge.classList.remove('inline-flex'); }
+        }
+      });
+    }
+
+    function worshipLiveCardHtml(campusKey, info) {
+      const meta = LIVE_CAMPUS_META[campusKey] || { name: campusKey, channel: '유튜브' };
+      const titleText = (info && info.title ? info.title : '예배 실시간 방송 중');
+      const url = (info && info.url ? info.url : '');
+      return '' +
+        '<div class="rounded-2xl border border-duranno-100 bg-duranno-50/70 p-4">' +
+          '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+            '<span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-duranno-700">' +
+              '<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>' +
+              escapeHtml(meta.name) + ' · ' + escapeHtml(meta.channel) +
+            '</span>' +
+            '<span class="text-[11px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full border border-red-100">방송 중</span>' +
+          '</div>' +
+          '<p class="text-sm font-bold text-slate-800 line-clamp-1 mb-3">' + escapeHtml(titleText) + '</p>' +
+          '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold shadow-sm transition">' +
+            '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' +
+            '라이브 영상 바로보기' +
+          '</a>' +
+        '</div>';
+    }
+
+    /* 방송 중인 예배당만 카드로 그립니다. (둘 다 방송 중이면 2장) */
+    function showWorshipLive(slot, data) {
+      if (!data) return false;
+      const cards = [];
+      if (data.unyang && data.unyang.live && data.unyang.url) cards.push(worshipLiveCardHtml('unyang', data.unyang));
+      if (data.banghwa && data.banghwa.live && data.banghwa.url) cards.push(worshipLiveCardHtml('banghwa', data.banghwa));
+      if (!cards.length) return false;
+
+      const box = document.getElementById('worshipLiveCards');
+      const title = document.getElementById('worshipLiveTitle');
+      if (!box) return false;
+      box.innerHTML = cards.join('');
+      if (title) title.textContent = (slot ? slot.label : '예배') + ' 실시간 방송';
+      worshipLiveSlot = slot || worshipLiveSlot;
+      stopWorshipLivePolling();
+      openModal('worshipLiveModal');
+      return true;
+    }
+
+    /* 방송이 아직 안 켜졌으면 30초마다 다시 확인합니다. */
+    function pollWorshipLive() {
+      stopWorshipLivePolling();
+      worshipLiveTimer = setTimeout(async () => {
+        worshipLiveTries += 1;
+        const slotNow = currentWorshipLiveSlot(new Date());
+        if (!slotNow || isWorshipLiveSkipped(slotNow)) { stopWorshipLivePolling(); return; }
+        const data = await liveStatusFromServer();
+        if (data) applyLiveStatusToHeader(data);
+        if (data && showWorshipLive(slotNow, data)) return;
+        if (worshipLiveTries >= LIVE_POLL_MAX_TRIES) { stopWorshipLivePolling(); return; }
+        pollWorshipLive();
+      }, LIVE_POLL_INTERVAL_MS);
+    }
+
+    async function initWorshipLive() {
+      try {
+        const slot = currentWorshipLiveSlot(new Date());
+        const data = await liveStatusFromServer();
+        applyLiveStatusToHeader(data);
+        if (!slot) return;                       /* 예배 시간대가 아니면 팝업은 띄우지 않음 */
+        if (isWorshipLiveSkipped(slot)) return;
+        worshipLiveSlot = slot;
+        if (data && showWorshipLive(slot, data)) return;
+        worshipLiveTries = 0;
+        pollWorshipLive();
+      } catch (err) {
+        console.warn('예배 라이브 팝업 초기화 중 오류:', err);
+      }
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       try {
         initBoard();
@@ -6353,6 +6595,11 @@ const EVENT_PHOTO_UPCOMING = [];
         initVisitorCounter();
       } catch (err) {
         console.error('방문자 카운터 초기화 중 오류:', err);
+      }
+      try {
+        initWorshipLive();
+      } catch (err) {
+        console.warn('라이브 팝업 초기화를 건넜습니다:', err);
       }
     });
   </script>
