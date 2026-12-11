@@ -11,7 +11,7 @@
 | 기술 | HTML + Tailwind CSS(CDN) + Vanilla JavaScript **단일 파일** (`index.html`) |
 | 빌드 | **없음.** 파일을 그대로 올리면 그대로 서비스됩니다. |
 | 서버 비용 | **0원** (GitHub Pages 무료 + Google Sheets/Apps Script 무료) |
-| 최종 확인 | **2026-12-11** 기준 `index.html` 949,337 bytes(약 950KB) · 예배 시간 5분 전 라이브 팝업·상단 LIVE 배지 추가 · 행사 앨범 6개·사진 41장 · Pages `built` · HTTPS 적용 |
+| 최종 확인 | **2026-12-12** 기준 `index.html` 692,498 bytes(약 676KB) · 코드·보안 정비 후 제6차 오.특.새(12/7~12/11) 종료 정리(홈 배너·포스터 내림) · 행사 앨범 6개·사진 41장 · Pages `built` · HTTPS 적용 |
 
 ---
 
@@ -48,7 +48,7 @@
 
 | 항목 | 현재 값 |
 | --- | --- |
-| `index.html` | 955,233 bytes · **6,719줄** (단일 파일, 빌드 없음) |
+| `index.html` | 692,498 bytes · **6,639줄** (단일 파일, 빌드 없음, 2026-12-12 오.특.새 포스터 Base64 제거로 약 260KB 감소) |
 | 최신 주보 | **2026-12-06 주보** 반영 — 주일 설교 「두근염은 하말하말하면 됩니다」(수 1:5~9, 이상문 담임목사), 목장 나눔지, 방화·운양 예배별 말씀, 교회 소식 9건, 다음 주 봉사자, 온라인 주보 모달 |
 | 설교 영상 | `WEEKLY_DATA.sermon.youtubeUrl` = `https://www.youtube.com/watch?v=uNRm58owEMk` (12/6 주일 3부, `c43cd3b`) |
 | 행사 사진 | 앨범 **6개 · 사진 41장** (`assets/events/` 폴더 6개) |
@@ -60,7 +60,8 @@
 
 | 커밋 | 내용 |
 | --- | --- |
-| (2026-12-12) | **코드·보안 전체 정비**: 게시판 사진 첨부 복구, 목록 연락처 마스킹·사진 분리, 비밀번호 확인 POST 전환, 공개 글 삭제 보호·시도 제한, `LockService`·오류 JSON, 예배 라이브 60초 감시·스킵 키 세분화, Pretendard 가변 서브셋(전송량 약 4.5MB 절감), Netlify 문구 제거 |
+| (2026-12-12) | **제6차 오.특.새 종료 정리**: 홈 오.특.새 배너·미리보기 제목을 `다음 집회 · 오.작.밤`으로 바꾸고, `POSTERS_DATA`의 오.특.새 포스터 2장(Base64)과 `HOME_OT_BANNERS`를 삭제. 포스터 탭 제목·퀵메뉴·푸터 문구를 `부흥회 · 집회 포스터`로 정리(오.작.밤 2장은 `준비 중` 유지). 정규 새벽예배·주보 데이터는 그대로 |
+| `ab85e3e` | **코드·보안 전체 정비**: 게시판 사진 첨부 복구, 목록 연락처 마스킹·사진 분리, 비밀번호 확인 POST 전환, 공개 글 삭제 보호·시도 제한, `LockService`·오류 JSON, 예배 라이브 60초 감시·스킵 키 세분화, Pretendard 가변 서브셋(전송량 약 4.5MB 절감), Netlify 문구 제거 |
 | `8a7407c` | 행사 사진 기존 앨범 5개의 `desc`·`caption` 36장을 **`~습니다.` 체**로 통일 (문체만, 사실관계 유지) |
 | `5a9170d` | 행사 사진에 **청년부 개화산역 성탄트리 설치**(2026.12.06, 서울방화·5장) 앨범 추가 |
 | `c43cd3b` | 주일 3부 예배 설교 영상 반영 (12/6 → `watch?v=uNRm58owEMk`) |
@@ -141,7 +142,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
     ├── banghwa-01-exterior.jpg    방화예배당 성전 사진 (01 외관, 02·03 본당)
     ├── unyang-01-front.jpg ...    운양예배당 성전 사진 (01 정면 ~ 06 본당)
     ├── pastor-01-main.jpg ...     담임목사님 사진 4종
-    ├── ot-2026-12-banghwa-banner.jpg / ot-2026-12-unyang-banner.jpg  홈 오.특.새 배너
+    ├── ot-2026-12-banghwa-banner.jpg / ot-2026-12-unyang-banner.jpg  제6차 오.특.새(종료) 홈 배너 — 2026-12-12부터 참조 안 함
     ├── youtube-dumok-banner.jpg   유튜브 두목TV 배너
     ├── qr-youtube.jpg / qr-bulletin.jpg / qr-offering.jpg   QR 이미지 3종
     └── events/                    ★ 행사 사진 앨범 (2026-12-07 기준 6개 폴더 · 41장)
@@ -188,7 +189,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 | 1 | 문서 머리 | `<head>` | 문자셋, 뷰포트, robots, 네이버 소유확인, canonical, JSON-LD, description, 파비콘, og/twitter, `<title>` |
 | 2 | ★ 매주 수정 구역 시작 | `★ [매주 수정 구역]` | `WEEKLY_DATA` (주보 데이터 전체) |
 | 3 | 약어 데이터 | `ACRONYMS_DATA` | 두란노 약어 해설 12가지 |
-| 4 | 포스터 데이터 | `POSTERS_DATA` | 오.특.새·오.작.밤 포스터 |
+| 4 | 포스터 데이터 | `POSTERS_DATA` | 집회 포스터 (2026-12-12 현재 오.작.밤 2장) |
 | 5 | 사진 경로 설정 | `MEDIA_CONFIG` | 담임목사님 사진 4종, 예배당별 성전 사진 |
 | 6 | 행사 사진 데이터 | `EVENT_PHOTOS_DATA` | 행사 앨범 배열 |
 | 7 | ★ 매주 수정 구역 끝 | `★ [매주 수정 구역 끝]` | 여기까지가 "데이터 구역" |
@@ -361,6 +362,8 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 | `schedule[]` | 상세 모달의 "5일간 말씀 순서" 표 `{day,dow,dept,text,theme}` |
 | `themeStyle` | 카드 배경 테마 클래스 접미사 (`sky-blue`, `deep-navy` 등 `.poster-theme-*`) |
 
+- **2026-12-12 현재**: 제6차 오.특.새(12/7~12/11)가 끝나 오.특.새 포스터 2장과 홈 오.특.새 배너(`HOME_OT_BANNERS`)를 내렸습니다. 남은 것은 **2027년 1월 오.작.밤**(방화·운양, `posterPending: true`) 2장이며, 홈 하단 미리보기는 제목이 `다음 집회 · 오.작.밤 포스터`로 바뀌었습니다. 오.특.새·정규 새벽예배 안내는 `CAMPUS_INFO.schedules`·`ACRONYMS_DATA`에 그대로 남아 있습니다.
+
 - **Base64를 넣지 않는 것을 권장합니다.** 포스터 원본이 없어 임시로 넣어 둔 것이며, 파일 하나가 수백 KB씩 `index.html`을 불립니다. 새 포스터는 `assets/`에 파일로 넣고 경로만 적으세요.
 - 포스터를 내릴 때는 배열에서 해당 객체를 **삭제**하면 카드·탭·모달이 함께 사라집니다. (홈 배너를 함께 내려야 하는 경우가 많습니다 — 아래 참고)
 
@@ -465,6 +468,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 | 로컬 개발 경로, 개인 PC 경로 | 외부 AI·기여자에게 의미 없음 |
 
 - 허용되는 연락처는 **교회 대표 유선번호**뿐입니다: 서울방화 `02-2662-5591`, 김포운양 `031-987-9106`.
+- **과거 커밋 히스토리**: 2026-12-12에 `git filter-repo`로 2026-12-03 초기 커밋까지의 모든 커밋·모든 브랜치에서 `010-` 휴대전화 번호를 `010-****-****`로 마스킹하고 `main`·`gh-pages`를 force-push했습니다(커밋 해시 전부 변경). 이력 정리 백업은 저장소 밖 `downloads/`에 두었습니다.
 - 커밋 전 자기 점검:
 
 ```bash
