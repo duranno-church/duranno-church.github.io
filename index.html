@@ -2422,7 +2422,8 @@ const EVENT_PHOTO_UPCOMING = [];
             </div>
           </div>
           <p id="posterResultSummary" class="text-sm font-extrabold text-duranno-600 mb-3"></p>
-          <div id="postersGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+          <!-- 포스터가 1~2장일 때 한쪽이 크게 비지 않도록 2열(최대 1024px)로 가운데 정렬. 장수가 늘면 2열로 계속 내려갑니다. -->
+          <div id="postersGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-5xl mx-auto"></div>
         </div>
       </div>
     </section>
