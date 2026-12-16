@@ -48,7 +48,7 @@
 
 | 항목 | 현재 값 |
 | --- | --- |
-| `index.html` | 708,297 bytes · **6,743줄** (단일 파일, 빌드 없음) |
+| `index.html` | 709,328 bytes · **6,760줄** (단일 파일, 빌드 없음) |
 | 최신 주보 | **2026-12-13 주보** 반영 — 주일 설교 「쉬.먹.마.즐을 위한 탐심」(눅 12:13~21, 이상문 담임목사), 목장 나눔지, 방화·운양 예배별 말씀, 교회 소식 11건, 다음 주 봉사자, 온라인 주보 모달 |
 | 설교 영상 | `WEEKLY_DATA.sermon.youtubeUrl` = `https://www.youtube.com/watch?v=NSP4Krj5L_E` (12/13 주일 3부 `[두란노교회-두목TV] 26-12-13-주일-주일 3부`, 2026-12-13 반영) — 매주 주일 15:00 예약 작업이 새 영상으로 교체 |
 | 행사 사진 | 앨범 **6개 · 사진 41장** (`assets/events/` 폴더 6개) |
@@ -60,6 +60,7 @@
 
 | 커밋 | 내용 |
 | --- | --- |
+| (2026-12-16) | **주일 성경 본문 카드도 절마다 줄바꿈**: 왼쪽 파란 「주일 성경 본문」 큰 카드(`WEEKLY_DATA.sermon.scriptureText`)를 예배별 말씀 카드와 **같은 규칙·같은 함수**(`renderScriptureVersesHtml`)로 절마다 한 줄씩 표시. 절 번호는 파란 배경 위에서 `text-amber-300` 굵게 (6.9 참고) |
 | (2026-12-16) | **예배별 말씀 카드에 `본문말씀보기` 토글 추가**: 방화 5개(주일 1·2·3·4부·수요 1·2부)·운양 5개(주일 1·2·3부·4부·저녁찬양·수요 1·2부) 예배 항목에 `scriptureText`(개역개정)를 넣고, 카드마다 `본문말씀보기 ▾` 버튼으로 본문을 펼치고 `접기 ▴`로 닫습니다. 절 번호는 굵게 강조(6.9 참고) |
 | (2026-12-13) | **주일 3부 설교 영상 반영**: `WEEKLY_DATA.sermon.youtubeUrl`과 `data-bind-href="sermon.youtubeUrl"` 기본 href 2곳을 12/13 주일 3부 영상 `https://www.youtube.com/watch?v=NSP4Krj5L_E`로 교체 |
 | (2026-12-12) | **2026-12-13 주보 반영**: 설교 「쉬.먹.마.즐을 위한 탐심」(눅 12:13~21)과 3대 대지·요약, 목장 나눔지(질문 5개·기도제목), 방화 1·2·3·4부/수요 1·2부와 운양 1~4부·주일저녁(선교헌신예배)·수요 1·2부 예배별 말씀, 교회 소식 11건(선교헌신예배·수요 연합·성탄 일정·송구영신예배·양육·자녀교육 세미나·동정·새가족), 다음 주 봉사자·대표기도(방화·운양), 온라인 주보 모달 문구를 12/13 기준으로 교체 |
@@ -251,7 +252,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 | `sermon.badge` | "12월 13일 주일예배 말씀" | 날짜 포함 → 매주 수정 |
 | `sermon.date` | "2026.12.13" | 매주 수정 |
 | `sermon.title` / `scripture` / `preacher` | 설교 제목·본문·설교자 | |
-| `sermon.scriptureText` | 본문 전문 | 줄바꿈 없이 한 줄 문자열 |
+| `sermon.scriptureText` | 본문 전문 | 줄바꿈 없이 한 줄 문자열 — 화면에서는 절마다 한 줄로 자동 분리(6.9) |
 | `sermon.summary` | 설교 요약 | |
 | `sermon.points` | **3개 권장** 3대 대지 배열 | 개수는 자유(화면에 번호 붙어 출력) |
 | `sermon.conclusion` | 결론 | |
@@ -463,6 +464,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
   - 주보 본문 표기(`scripture`)와 **같은 범위**로 넣습니다. 예: `scripture: "눅 12:13~21"` → `scriptureText`는 13~21절 전체.
   - 비워 두면 그 카드에는 버튼이 생기지 않습니다(본문을 모를 때는 억지로 채우지 말고 비워 둡니다).
 - **화면**: `renderServiceSermonsByCampus()`가 카드마다 `#serviceScripture-{campus}-{idx}` 패널을 만들고, `toggleServiceScripture(panelId, btn)`가 `hidden` 클래스를 토글하며 버튼 글자를 `본문말씀보기 ▾` ↔ `접기 ▴`, `aria-expanded`를 바꿉니다.
+- **주일 성경 본문 큰 카드도 같은 규칙**(2026-12-16 추가): 예배 탭 왼쪽 파란 카드의 본문은 `#sundayScriptureBody`에 `bindWeeklyData()`가 같은 함수 `renderScriptureVersesHtml(text, numberClass, rowClass)`로 그립니다. 절 분리 정규식은 이 함수 한 곳에만 있으니 **고칠 때는 함수만 고치면 두 곳이 함께 바뀝니다.** 절 번호 색만 배경에 맞춰 넘깁니다 — 예배별 카드(흰 배경)는 `font-extrabold text-duranno-600`, 주일 카드(파란 배경)는 `font-extrabold text-amber-300`.
 - **주의**: `scriptureText`는 `escapeHtml()`을 거친 뒤 절 번호만 `<span>`으로 감싸므로, 본문에 `<`·`>`·`&`가 있어도 그대로 글자로 보입니다. 카드 순서(`idx`)가 패널 id에 쓰이므로 **예배 항목 순서를 바꾸면 패널 id도 함께 바뀝니다**(문제 없음).
 
 ---

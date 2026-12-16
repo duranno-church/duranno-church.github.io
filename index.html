@@ -2170,7 +2170,7 @@ const EVENT_PHOTO_UPCOMING = [];
                   <span class="text-sm font-extrabold text-star-gold tracking-wider">✦ 12/13 주일 성경 본문</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-sm font-extrabold text-white" data-bind="sermon.scripture">누가복음 12:13~21</span>
                 </div>
-                <p class="text-sm sm:text-base leading-relaxed text-duranno-50 font-medium" data-bind="sermon.scriptureText"></p>
+                <div id="sundayScriptureBody" class="text-sm sm:text-base leading-relaxed text-duranno-50 font-medium"></div>
               </div>
 
               <!-- 설교 요약 (은혜의 샘) -->
@@ -4095,6 +4095,19 @@ const EVENT_PHOTO_UPCOMING = [];
       return path.split('.').reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : ''), obj);
     }
 
+    // 성경 본문 한 줄 문자열을 절 번호(예: "13 ") 앞에서 끊어 절마다 한 줄씩 만든다.
+    // 예배별 말씀 카드(renderServiceSermonsByCampus)와 주일 성경 본문 카드(#sundayScriptureBody)가 함께 쓴다.
+    // numberClass: 절 번호 색·굵기 (배경색에 맞춰 넘긴다), rowClass: 절 사이 간격
+    function renderScriptureVersesHtml(text, numberClass, rowClass) {
+      const rows = escapeHtml(String(text || '')).trim().split(/\s+(?=\d+\s)/).map(part => {
+        const m = part.match(/^(\d+)\s+([\s\S]*)$/);
+        return m
+          ? `<p class="flex gap-1.5 items-baseline"><span class="${numberClass} shrink-0">${m[1]}</span><span>${m[2]}</span></p>`
+          : `<p>${part}</p>`;
+      });
+      return `<div class="${rowClass}">${rows.join('')}</div>`;
+    }
+
     let toastTimer = null;
     function showToast(message) {
       const toast = document.getElementById('toast');
@@ -4402,6 +4415,17 @@ const EVENT_PHOTO_UPCOMING = [];
         if (val) el.setAttribute('href', val);
       });
 
+      // 주일 성경 본문 카드: 절마다 한 줄씩 (파란 배경 위에서는 밝은 앰버로 절 번호 강조)
+      const sundayScriptureBody = document.getElementById('sundayScriptureBody');
+      const sundayScriptureText = WEEKLY_DATA.sermon?.scriptureText;
+      if (sundayScriptureBody && typeof sundayScriptureText === 'string' && sundayScriptureText.trim()) {
+        sundayScriptureBody.innerHTML = renderScriptureVersesHtml(
+          sundayScriptureText,
+          'font-extrabold text-amber-300',
+          'space-y-2'
+        );
+      }
+
       const pointsList = document.getElementById('sermonPointsList');
       if (pointsList && Array.isArray(WEEKLY_DATA.sermon?.points)) {
         pointsList.innerHTML = WEEKLY_DATA.sermon.points.map((pt, i) => `
@@ -4457,17 +4481,10 @@ const EVENT_PHOTO_UPCOMING = [];
         serviceList.innerHTML = sermons.map((item, idx) => {
           const panelId = `serviceScripture-${campus}-${idx}`;
           const hasText = Boolean(item.scriptureText && item.scriptureText.trim());
-          const verseHtml = hasText ? (() => {
-            // 절 번호(예: "13 ") 앞에서 끊어 절마다 한 줄씩 표시한다
-            const parts = escapeHtml(item.scriptureText).trim().split(/\s+(?=\d+\s)/);
-            const rows = parts.map(part => {
-              const m = part.match(/^(\d+)\s+([\s\S]*)$/);
-              return m
-                ? `<p class="flex gap-1.5 items-baseline"><span class="font-extrabold text-duranno-600 shrink-0">${m[1]}</span><span>${m[2]}</span></p>`
-                : `<p>${part}</p>`;
-            });
-            return `<div class="space-y-1.5">${rows.join('')}</div>`;
-          })() : '';
+          // 절 번호(예: "13 ") 앞에서 끊어 절마다 한 줄씩 표시한다 (흰 카드 위에서는 브랜드 블루)
+          const verseHtml = hasText
+            ? renderScriptureVersesHtml(item.scriptureText, 'font-extrabold text-duranno-600', 'space-y-1.5')
+            : '';
           return `
           <div class="p-3.5 rounded-2xl bg-white border border-duranno-100 shadow-sm">
             <div class="flex items-center justify-between gap-2 mb-1">
