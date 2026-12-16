@@ -48,7 +48,7 @@
 
 | 항목 | 현재 값 |
 | --- | --- |
-| `index.html` | 694,150 bytes · **6,636줄** (단일 파일, 빌드 없음) |
+| `index.html` | 707,861 bytes · **6,734줄** (단일 파일, 빌드 없음) |
 | 최신 주보 | **2026-12-13 주보** 반영 — 주일 설교 「쉬.먹.마.즐을 위한 탐심」(눅 12:13~21, 이상문 담임목사), 목장 나눔지, 방화·운양 예배별 말씀, 교회 소식 11건, 다음 주 봉사자, 온라인 주보 모달 |
 | 설교 영상 | `WEEKLY_DATA.sermon.youtubeUrl` = `https://www.youtube.com/watch?v=NSP4Krj5L_E` (12/13 주일 3부 `[두란노교회-두목TV] 26-12-13-주일-주일 3부`, 2026-12-13 반영) — 매주 주일 15:00 예약 작업이 새 영상으로 교체 |
 | 행사 사진 | 앨범 **6개 · 사진 41장** (`assets/events/` 폴더 6개) |
@@ -60,6 +60,7 @@
 
 | 커밋 | 내용 |
 | --- | --- |
+| (2026-12-16) | **예배별 말씀 카드에 `본문말씀보기` 토글 추가**: 방화 5개(주일 1·2·3·4부·수요 1·2부)·운양 5개(주일 1·2·3부·4부·저녁찬양·수요 1·2부) 예배 항목에 `scriptureText`(개역개정)를 넣고, 카드마다 `본문말씀보기 ▾` 버튼으로 본문을 펼치고 `접기 ▴`로 닫습니다. 절 번호는 굵게 강조(6.9 참고) |
 | (2026-12-13) | **주일 3부 설교 영상 반영**: `WEEKLY_DATA.sermon.youtubeUrl`과 `data-bind-href="sermon.youtubeUrl"` 기본 href 2곳을 12/13 주일 3부 영상 `https://www.youtube.com/watch?v=NSP4Krj5L_E`로 교체 |
 | (2026-12-12) | **2026-12-13 주보 반영**: 설교 「쉬.먹.마.즐을 위한 탐심」(눅 12:13~21)과 3대 대지·요약, 목장 나눔지(질문 5개·기도제목), 방화 1·2·3·4부/수요 1·2부와 운양 1~4부·주일저녁(선교헌신예배)·수요 1·2부 예배별 말씀, 교회 소식 11건(선교헌신예배·수요 연합·성탄 일정·송구영신예배·양육·자녀교육 세미나·동정·새가족), 다음 주 봉사자·대표기도(방화·운양), 온라인 주보 모달 문구를 12/13 기준으로 교체 |
 | (2026-12-12) | **집회 포스터 정리 + 오.특.새 내용 전체 삭제**: 홈 미리보기 제목을 `다음 집회 · 오.작.밤`으로 바꾸고, `POSTERS_DATA`의 종료된 집회 포스터 2장(Base64)과 홈 배너 변수를 삭제. 포스터 탭 제목·퀵메뉴·푸터 문구를 `부흥회 · 집회 포스터`로 정리(오.작.밤 2장은 `준비 중` 유지). 이어서 **내년(2027년)부터 없어지는 오.특.새 관련 표기·포스터·배너·약어를 사이트에서 모두 삭제** — 약어 해설 12가지 → 11가지, 메뉴 하위 문구·약어 검색 예시·주석 정리, 미사용 홈 배너 이미지 2장 삭제. 오.작.밤·어.특.새·정규 새벽예배·주보 데이터는 그대로 |
@@ -74,7 +75,7 @@
 | `2e94c15` | 부흥성회 종료 정리(광고 팝업·홈 배너·포스터 카드 내림) |
 | `c999dc7` · `ab05da9` · `55f5664` · `9980c4d` | 12월 6일 주보 반영(설교·소식·봉사자·주보 모달·영어주일학교·백영관대학·안내 문구) |
 
-> 이 문서(2026-12-06 최초 작성) 이후 바뀐 것은 **12/6 설교 영상 반영**, **개화산역 성탄트리 앨범**, **행사 사진 문체 통일** 세 건이며, 이 문서에 함께 반영했습니다.
+> 이 문서(2026-12-06 최초 작성) 이후 바뀐 것은 **12/6 설교 영상 반영**, **개화산역 성탄트리 앨범**, **행사 사진 문체 통일**, **예배별 본문 말씀 보기(6.9)** 네 건이며, 이 문서에 함께 반영했습니다.
 
 ---
 
@@ -255,8 +256,8 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 | `sermon.points` | **3개 권장** 3대 대지 배열 | 개수는 자유(화면에 번호 붙어 출력) |
 | `sermon.conclusion` | 결론 | |
 | `sermon.youtubeUrl` | 설교 영상 링크 | 6.2 참고 |
-| `sermon.banghwaSermons[]` | 방화 예배별 말씀 `{service,title,scripture,preacher}` | 주일 1~4부 + 수요 1·2부 |
-| `sermon.unyangSermons[]` | 운양 예배별 말씀 | 주일 1~4부 + 저녁찬양 + 수요 1·2부 |
+| `sermon.banghwaSermons[]` | 방화 예배별 말씀 `{service,title,scripture,preacher,scriptureText}` | 주일 1~4부 + 수요 1·2부. **`scriptureText`는 개역개정 본문 전문(한 줄)** — 6.9 참고 |
+| `sermon.unyangSermons[]` | 운양 예배별 말씀 (같은 5개 키) | 주일 1~4부 + 저녁찬양 + 수요 1·2부 |
 | `mokjang.hymns` | 목장 나눔지 찬양 | |
 | `mokjang.scriptureText` | 나눔지 본문 | |
 | `mokjang.questions[]` | 말씀 살피기 질문 | 보통 4개(ㄱㄴㄷㄹ) |
@@ -301,7 +302,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 #### 6.1-4. 주보 반영 체크리스트
 
 - [ ] `sermon.*` (badge·date·title·scripture·preacher·scriptureText·summary·points·conclusion)
-- [ ] `sermon.banghwaSermons[]` / `sermon.unyangSermons[]` (부수·시간·본문·제목·설교자)
+- [ ] `sermon.banghwaSermons[]` / `sermon.unyangSermons[]` (부수·시간·본문·제목·설교자 + `scriptureText` 개역개정 본문 전문)
 - [ ] `mokjang.*` (찬양·본문·질문·기도제목)
 - [ ] `news[]` (카테고리·제목·상세, 빠진 소식/지난 소식 삭제)
 - [ ] `nextWeekVolunteers.*` (대표기도·성전섬김·안내·헌금)
@@ -450,6 +451,19 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
   유튜브가 서버 요청에는 축약 페이지를 주기 때문에, **`currentVideoEndpoint`(현재 재생 영상) + `videoDetails` 가 함께 있고 `LIVE_STREAM_OFFLINE`이 아닐 때만** 방송 중으로 판단합니다. 이 조건은 방송 중/아님이 실제로 확인된 뒤 정한 것이므로 **임의로 바꾸지 마세요.**
 - **서버 코드에 `script.external_request` 권한이 추가되어 있습니다.** Apps Script 승인을 지우면 이 기능이 멈춥니다(게시판은 계속 동작).
 - **교회에 확인할 것**: 방화예배당은 새벽예배를 자체 채널(`두란노 방화예배당`)로, 운양은 `두목TV`로 송출한다고 들었습니다. 다른 예배도 채널이 다르면 `LIVE_CHANNELS`의 채널 ID만 바꾸면 됩니다.
+
+---
+
+### 6.9 예배별 본문 말씀 보기 (2026-12-16 추가)
+
+예배·설교 탭의 **예배별 말씀 카드**마다 `본문말씀보기` 버튼을 두어, 카드 안에서 성경 본문(개역개정)을 펼쳐 봅니다.
+
+- **데이터**: `WEEKLY_DATA.sermon.banghwaSermons[]` · `unyangSermons[]` 각 항목의 **`scriptureText`**
+  - 개역개정 본문 전문을 **줄바꿈 없이 한 줄 문자열**로 넣습니다. 절 번호는 본문 안에 `1 `, `13 ` 처럼 숫자와 공백으로 그대로 적습니다(화면에서 자동으로 굵게 강조).
+  - 주보 본문 표기(`scripture`)와 **같은 범위**로 넣습니다. 예: `scripture: "눅 12:13~21"` → `scriptureText`는 13~21절 전체.
+  - 비워 두면 그 카드에는 버튼이 생기지 않습니다(본문을 모를 때는 억지로 채우지 말고 비워 둡니다).
+- **화면**: `renderServiceSermonsByCampus()`가 카드마다 `#serviceScripture-{campus}-{idx}` 패널을 만들고, `toggleServiceScripture(panelId, btn)`가 `hidden` 클래스를 토글하며 버튼 글자를 `본문말씀보기 ▾` ↔ `접기 ▴`, `aria-expanded`를 바꿉니다.
+- **주의**: `scriptureText`는 `escapeHtml()`을 거친 뒤 절 번호만 `<span>`으로 감싸므로, 본문에 `<`·`>`·`&`가 있어도 그대로 글자로 보입니다. 카드 순서(`idx`)가 패널 id에 쓰이므로 **예배 항목 순서를 바꾸면 패널 id도 함께 바뀝니다**(문제 없음).
 
 ---
 

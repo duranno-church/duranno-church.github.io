@@ -127,19 +127,79 @@ const WEEKLY_DATA = {
     conclusion: "무리 중의 한 사람은 누구나 해당됩니다. 어리석은 부자보다는 하나님께 부요한 자가 되어야 합니다. 이 땅의 삶은 그리 길지 않기에 영원한 삶을 준비하며 살아야 하기 때문입니다.",
     // 서울방화예배당 예배별 말씀 (주일 날짜는 serviceSermonsTitle에서 표기)
     banghwaSermons: [
-      { service: "주일 1부 (오전 6:30)", title: "여호와의 영광을 바라볼 때", scripture: "사 35:1~4", preacher: "임동훈 목사" },
-      { service: "주일 2·3부 (오전 8:30 / 10:30)", title: "쉬.먹.마.즐을 위한 탐심", scripture: "눅 12:13~21", preacher: "이상문 목사" },
-      { service: "주일 4부 젊은세대 (오후 1:30)", title: "예정된 우연", scripture: "엡 1:1~6", preacher: "윤 준 전도사" },
-      { service: "수요 1부 (오전 11:00)", title: "꾸집 기도", scripture: "행 1:12~14", preacher: "이상문 목사" },
-      { service: "수요 2부 (오후 8:00)", title: "배신자 대신자", scripture: "행 1:15~26", preacher: "이상문 목사" }
+      {
+        service: "주일 1부 (오전 6:30)",
+        title: "여호와의 영광을 바라볼 때",
+        scripture: "사 35:1~4",
+        preacher: "임동훈 목사",
+        scriptureText: "1 광야와 메마른 땅이 기뻐하며 사막이 백합화 같이 피어 즐거워하며 2 무성하게 피어 기쁜 노래로 즐거워하며 레바논의 영광과 갈멜과 사론의 아름다움을 얻을 것이라 그것들이 여호와의 영광 곧 우리 하나님의 아름다움을 보리로다 3 너희는 약한 손을 강하게 하며 떨리는 무릎을 굳게 하며 4 겁내는 자들에게 이르기를 굳세어라, 두려워하지 말라, 보라 너희 하나님이 오사 보복하시며 갚아 주실 것이라 하나님이 오사 너희를 구하시리라 하라"
+      },
+      {
+        service: "주일 2·3부 (오전 8:30 / 10:30)",
+        title: "쉬.먹.마.즐을 위한 탐심",
+        scripture: "눅 12:13~21",
+        preacher: "이상문 목사",
+        scriptureText: "13 무리 중에 한 사람이 이르되 선생님 내 형을 명하여 유산을 나와 나누게 하소서 하니 14 이르시되 이 사람아 누가 나를 너희의 재판장이나 물건 나누는 자로 세웠느냐 하시고 15 그들에게 이르시되 삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라 하시고 16 또 비유로 그들에게 말하여 이르시되 한 부자가 그 밭에 소출이 풍성하매 17 심중에 생각하여 이르되 내가 곡식 쌓아 둘 곳이 없으니 어찌할까 하고 18 또 이르되 내가 이렇게 하리라 내 곳간을 헐고 더 크게 짓고 내 모든 곡식과 물건을 거기 쌓아 두리라 19 또 내가 내 영혼에게 이르되 영혼아 여러 해 쓸 물건을 많이 쌓아 두었으니 평안히 쉬고 먹고 마시고 즐거워하자 하리라 하되 20 하나님은 이르시되 어리석은 자여 오늘 밤에 네 영혼을 도로 찾으리니 그러면 네 준비한 것이 누구의 것이 되겠느냐 하셨으니 21 자기를 위하여 재물을 쌓아 두고 하나님께 대하여 부요하지 못한 자가 이와 같으니라"
+      },
+      {
+        service: "주일 4부 젊은세대 (오후 1:30)",
+        title: "예정된 우연",
+        scripture: "엡 1:1~6",
+        preacher: "윤 준 전도사",
+        scriptureText: "1 하나님의 뜻으로 말미암아 그리스도 예수의 사도 된 바울은 에베소에 있는 성도들과 그리스도 예수 안에 있는 신실한 자들에게 편지하노니 2 하나님 우리 아버지와 주 예수 그리스도로부터 은혜와 평강이 너희에게 있을지어다 3 찬송하리로다 하나님 곧 우리 주 예수 그리스도의 아버지께서 그리스도 안에서 하늘에 속한 모든 신령한 복을 우리에게 주시되 4 곧 창세 전에 그리스도 안에서 우리를 택하사 우리로 사랑 안에서 그 앞에 거룩하고 흠이 없게 하시려고 5 그 기쁘신 뜻대로 우리를 예정하사 예수 그리스도로 말미암아 자기의 아들들이 되게 하셨으니 6 이는 그가 사랑하시는 자 안에서 우리에게 거저 주시는 바 그의 은혜의 영광을 찬송하게 하려는 것이라"
+      },
+      {
+        service: "수요 1부 (오전 11:00)",
+        title: "꾸집 기도",
+        scripture: "행 1:12~14",
+        preacher: "이상문 목사",
+        scriptureText: "12 제자들이 감람원이라 하는 산으로부터 예루살렘에 돌아오니 이 산은 예루살렘에서 가까워 안식일에 가기 알맞은 길이라 13 들어가 그들이 유하는 다락방으로 올라가니 베드로, 요한, 야고보, 안드레와 빌립, 도마와 바돌로매, 마태와 및 알패오의 아들 야고보, 셀롯인 시몬, 야고보의 아들 유다가 다 거기 있어 14 여자들과 예수의 어머니 마리아와 예수의 아우들과 더불어 마음을 같이하여 오로지 기도에 힘쓰더라"
+      },
+      {
+        service: "수요 2부 (오후 8:00)",
+        title: "배신자 대신자",
+        scripture: "행 1:15~26",
+        preacher: "이상문 목사",
+        scriptureText: "15 모인 무리의 수가 약 백이십 명이나 되더라 그 때에 베드로가 그 형제들 가운데 일어서서 이르되 16 형제들아 성령이 다윗의 입을 통하여 예수 잡는 자들의 길잡이가 된 유다를 가리켜 미리 말씀하신 성경이 응하였으니 마땅하도다 17 이 사람은 본래 우리 수 가운데 참여하여 이 직무의 한 부분을 맡았던 자라 18 (이 사람이 불의의 삯으로 밭을 사고 후에 몸이 곤두박질하여 배가 터져 창자가 다 흘러 나온지라 19 이 일이 예루살렘에 사는 모든 사람에게 알리어져 그들의 말로는 그 밭을 아겔다마라 하니 이는 피밭이라는 뜻이라) 20 시편에 기록하였으되 그의 거처를 황폐하게 하시며 거기 거하는 자가 없게 하소서 하였고 또 일렀으되 그의 직분을 타인이 취하게 하소서 하였도다 21 이러하므로 요한의 세례로부터 우리 가운데서 올려져 가신 날까지 주 예수께서 우리 가운데 출입하실 때에 22 항상 우리와 함께 다니던 사람 중에 하나를 세워 우리와 더불어 예수께서 부활하심을 증언할 사람이 되게 하여야 하리라 하거늘 23 그들이 두 사람을 내세우니 하나는 바사바라고도 하고 별명은 유스도라고 하는 요셉이요 하나는 맛디아라 24 그들이 기도하여 이르되 뭇 사람의 마음을 아시는 주여 이 두 사람 중에 누가 주님께 택하신 바 되어 25 봉사와 및 사도의 직무를 대신할 자인지를 보이시옵소서 유다는 이 직무를 버리고 제 곳으로 갔나이다 하고 26 제비 뽑아 맛디아를 얻으니 그가 열한 사도의 수에 들어가니라"
+      }
     ],
     // 김포운양예배당 예배별 말씀
     unyangSermons: [
-      { service: "주일 1·2·3부 (7:30 / 9:30 / 11:30)", title: "쉬.먹.마.즐을 위한 탐심", scripture: "눅 12:13~21", preacher: "이상문 목사" },
-      { service: "주일 4부 젊은세대 (오후 1:30)", title: "호의가 상처로 돌아올 때!", scripture: "대상 19:1~9", preacher: "남기호 목사" },
-      { service: "주일 저녁찬양예배 (오후 8:00) · 선교헌신예배", title: "돌아가야 할 때가 있습니다", scripture: "행 14:21~28", preacher: "김경래 선교사" },
-      { service: "수요 1부 (오전 11:00)", title: "꾸집 기도", scripture: "행 1:12~14", preacher: "이상문 목사" },
-      { service: "수요 2부 (오후 8:00)", title: "배신자 대신자", scripture: "행 1:15~26", preacher: "이상문 목사" }
+      {
+        service: "주일 1·2·3부 (7:30 / 9:30 / 11:30)",
+        title: "쉬.먹.마.즐을 위한 탐심",
+        scripture: "눅 12:13~21",
+        preacher: "이상문 목사",
+        scriptureText: "13 무리 중에 한 사람이 이르되 선생님 내 형을 명하여 유산을 나와 나누게 하소서 하니 14 이르시되 이 사람아 누가 나를 너희의 재판장이나 물건 나누는 자로 세웠느냐 하시고 15 그들에게 이르시되 삼가 모든 탐심을 물리치라 사람의 생명이 그 소유의 넉넉한 데 있지 아니하니라 하시고 16 또 비유로 그들에게 말하여 이르시되 한 부자가 그 밭에 소출이 풍성하매 17 심중에 생각하여 이르되 내가 곡식 쌓아 둘 곳이 없으니 어찌할까 하고 18 또 이르되 내가 이렇게 하리라 내 곳간을 헐고 더 크게 짓고 내 모든 곡식과 물건을 거기 쌓아 두리라 19 또 내가 내 영혼에게 이르되 영혼아 여러 해 쓸 물건을 많이 쌓아 두었으니 평안히 쉬고 먹고 마시고 즐거워하자 하리라 하되 20 하나님은 이르시되 어리석은 자여 오늘 밤에 네 영혼을 도로 찾으리니 그러면 네 준비한 것이 누구의 것이 되겠느냐 하셨으니 21 자기를 위하여 재물을 쌓아 두고 하나님께 대하여 부요하지 못한 자가 이와 같으니라"
+      },
+      {
+        service: "주일 4부 젊은세대 (오후 1:30)",
+        title: "호의가 상처로 돌아올 때!",
+        scripture: "대상 19:1~9",
+        preacher: "남기호 목사",
+        scriptureText: "1 그 후에 암몬 자손의 왕 나하스가 죽고 그의 아들이 대신하여 왕이 되니 2 다윗이 이르되 하눈의 아버지 나하스가 전에 내게 호의를 베풀었으니 이제 내가 그의 아들 하눈에게 호의를 베풀리라 하고 사절들을 보내서 그의 아버지 죽음을 문상하게 하니라 다윗의 신하들이 암몬 자손의 땅에 이르러 하눈에게 나아가 문상하매 3 암몬 자손의 방백들이 하눈에게 말하되 왕은 다윗이 조문사절을 보낸 것이 왕의 부친을 존경함인 줄로 여기시나이까 그의 신하들이 왕에게 나아온 것이 이 땅을 엿보고 정탐하여 전복시키고자 함이 아니니이까 하는지라 4 하눈이 이에 다윗의 신하들을 잡아 그들의 수염을 깎고 그 의복을 볼기 중간까지 자르고 돌려보내매 5 어떤 사람이 다윗에게 가서 그 사람들이 당한 일을 말하니라 그 사람들이 심히 부끄러워하므로 다윗이 그들을 맞으러 보내 왕이 이르기를 너희는 수염이 자라기까지 여리고에 머물다가 돌아오라 하니라 6 암몬 자손이 자기가 다윗에게 밉게 한 줄 안지라 하눈과 암몬 자손은 더불어 은 천 달란트를 아람 나하라임과 아람마아가와 소바에 보내 병거와 마병을 삯 내되 7 곧 병거 삼만 이천 대와 마아가 왕과 그의 군대를 고용하였더니 그들이 와서 메드바 앞에 진 치매 암몬 자손이 그 모든 성읍으로부터 모여 와서 싸우려 한지라 8 다윗이 듣고 요압과 용사의 온 무리를 보냈더니 9 암몬 자손은 나가서 성문 앞에 진을 치고 도우러 온 여러 왕은 따로 들에 있더라"
+      },
+      {
+        service: "주일 저녁찬양예배 (오후 8:00) · 선교헌신예배",
+        title: "돌아가야 할 때가 있습니다",
+        scripture: "행 14:21~28",
+        preacher: "김경래 선교사",
+        scriptureText: "21 복음을 그 성에서 전하여 많은 사람을 제자로 삼고 루스드라와 이고니온과 안디옥으로 돌아가서 22 제자들의 마음을 굳게 하여 이 믿음에 머물러 있으라 권하고 또 우리가 하나님의 나라에 들어가려면 많은 환난을 겪어야 할 것이라 하고 23 각 교회에서 장로들을 택하여 금식 기도 하며 그들이 믿는 주께 그들을 위탁하고 24 비시디아 가운데로 지나서 밤빌리아에 이르러 25 말씀을 버가에서 전하고 앗달리아로 내려가서 26 거기서 배 타고 안디옥에 이르니 이 곳은 두 사도가 이룬 그 일을 위하여 전에 하나님의 은혜에 부탁하던 곳이라 27 그들이 이르러 교회를 모아 하나님이 함께 행하신 모든 일과 이방인들에게 믿음의 문을 여신 것을 보고하고 28 제자들과 함께 오래 있으니라"
+      },
+      {
+        service: "수요 1부 (오전 11:00)",
+        title: "꾸집 기도",
+        scripture: "행 1:12~14",
+        preacher: "이상문 목사",
+        scriptureText: "12 제자들이 감람원이라 하는 산으로부터 예루살렘에 돌아오니 이 산은 예루살렘에서 가까워 안식일에 가기 알맞은 길이라 13 들어가 그들이 유하는 다락방으로 올라가니 베드로, 요한, 야고보, 안드레와 빌립, 도마와 바돌로매, 마태와 및 알패오의 아들 야고보, 셀롯인 시몬, 야고보의 아들 유다가 다 거기 있어 14 여자들과 예수의 어머니 마리아와 예수의 아우들과 더불어 마음을 같이하여 오로지 기도에 힘쓰더라"
+      },
+      {
+        service: "수요 2부 (오후 8:00)",
+        title: "배신자 대신자",
+        scripture: "행 1:15~26",
+        preacher: "이상문 목사",
+        scriptureText: "15 모인 무리의 수가 약 백이십 명이나 되더라 그 때에 베드로가 그 형제들 가운데 일어서서 이르되 16 형제들아 성령이 다윗의 입을 통하여 예수 잡는 자들의 길잡이가 된 유다를 가리켜 미리 말씀하신 성경이 응하였으니 마땅하도다 17 이 사람은 본래 우리 수 가운데 참여하여 이 직무의 한 부분을 맡았던 자라 18 (이 사람이 불의의 삯으로 밭을 사고 후에 몸이 곤두박질하여 배가 터져 창자가 다 흘러 나온지라 19 이 일이 예루살렘에 사는 모든 사람에게 알리어져 그들의 말로는 그 밭을 아겔다마라 하니 이는 피밭이라는 뜻이라) 20 시편에 기록하였으되 그의 거처를 황폐하게 하시며 거기 거하는 자가 없게 하소서 하였고 또 일렀으되 그의 직분을 타인이 취하게 하소서 하였도다 21 이러하므로 요한의 세례로부터 우리 가운데서 올려져 가신 날까지 주 예수께서 우리 가운데 출입하실 때에 22 항상 우리와 함께 다니던 사람 중에 하나를 세워 우리와 더불어 예수께서 부활하심을 증언할 사람이 되게 하여야 하리라 하거늘 23 그들이 두 사람을 내세우니 하나는 바사바라고도 하고 별명은 유스도라고 하는 요셉이요 하나는 맛디아라 24 그들이 기도하여 이르되 뭇 사람의 마음을 아시는 주여 이 두 사람 중에 누가 주님께 택하신 바 되어 25 봉사와 및 사도의 직무를 대신할 자인지를 보이시옵소서 유다는 이 직무를 버리고 제 곳으로 갔나이다 하고 26 제비 뽑아 맛디아를 얻으니 그가 열한 사도의 수에 들어가니라"
+      }
     ]
   },
 
@@ -4394,16 +4454,62 @@ const EVENT_PHOTO_UPCOMING = [];
       }
 
       if (serviceList) {
-        serviceList.innerHTML = sermons.map(item => `
+        serviceList.innerHTML = sermons.map((item, idx) => {
+          const panelId = `serviceScripture-${campus}-${idx}`;
+          const hasText = Boolean(item.scriptureText && item.scriptureText.trim());
+          const verseHtml = hasText ? (() => {
+            // 절 번호(예: "13 ") 앞에서 끊어 절마다 한 줄씩 표시한다
+            const parts = escapeHtml(item.scriptureText).trim().split(/\s+(?=\d+\s)/);
+            const rows = parts.map(part => {
+              const m = part.match(/^(\d+)\s+([\s\S]*)$/);
+              return m
+                ? `<p class="flex gap-1.5 items-baseline"><span class="font-extrabold text-duranno-600 shrink-0">${m[1]}</span><span>${m[2]}</span></p>`
+                : `<p>${part}</p>`;
+            });
+            return `<div class="space-y-1.5">${rows.join('')}</div>`;
+          })() : '';
+          return `
           <div class="p-3.5 rounded-2xl bg-white border border-duranno-100 shadow-sm">
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="px-2 py-0.5 rounded ${campus === 'unyang' ? 'bg-duranno-700' : 'bg-duranno-600'} text-white text-sm font-extrabold">${escapeHtml(item.service)}</span>
               <span class="text-sm font-bold text-star-orange">${escapeHtml(item.scripture)}</span>
             </div>
             <p class="font-extrabold text-duranno-800 text-sm">${escapeHtml(item.title)}</p>
-            <p class="text-sm text-slate-500 mt-0.5">${escapeHtml(item.preacher)}</p>
+            <div class="flex items-center justify-between gap-2 mt-1">
+              <p class="text-sm text-slate-500">${escapeHtml(item.preacher)}</p>
+              ${hasText ? `
+                <button type="button"
+                        onclick="toggleServiceScripture('${panelId}', this)"
+                        aria-expanded="false"
+                        aria-controls="${panelId}"
+                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-duranno-50 hover:bg-duranno-100 border border-duranno-200 text-xs font-extrabold text-duranno-700 transition shrink-0">
+                  <span>본문말씀보기</span>
+                  <span aria-hidden="true" class="text-[10px]">▾</span>
+                </button>
+              ` : ''}
+            </div>
+            ${hasText ? `
+              <div id="${panelId}" class="hidden mt-2.5 pt-2.5 border-t border-duranno-100 bg-duranno-50/70 rounded-xl p-3 text-sm text-slate-700 leading-relaxed">
+                <p class="text-xs font-extrabold text-duranno-700 mb-1">${escapeHtml(item.scripture)} (개역개정)</p>
+                ${verseHtml}
+              </div>
+            ` : ''}
           </div>
-        `).join('');
+        `;
+        }).join('');
+      }
+    }
+
+    function toggleServiceScripture(panelId, btn) {
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !isHidden);
+      if (btn) {
+        btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        const spans = btn.querySelectorAll('span');
+        if (spans[0]) spans[0].textContent = isHidden ? '접기' : '본문말씀보기';
+        if (spans[1]) spans[1].textContent = isHidden ? '▴' : '▾';
       }
     }
 
