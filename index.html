@@ -892,6 +892,37 @@ const EVENT_PHOTO_UPCOMING = [];
       #lightboxImg.lb-next,
       #lightboxImg.lb-prev { animation: none !important; }
     }
+
+    /* ===================== 우측 하단 빠른 이동(퀵 메뉴) 드로어 ===================== */
+    /* 닫힌 상태에서는 보이지 않고 클릭도 막습니다. 열면 버튼 위로 아래→위로 부드럽게 올라옵니다. */
+    #symbolQuickDrawer {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(1.5rem) scale(.97);
+      transform-origin: bottom right;
+      transition: opacity .24s ease,
+                  transform .34s cubic-bezier(.33, 1, .68, 1),
+                  visibility 0s linear .34s;
+      will-change: opacity, transform;
+    }
+    #symbolQuickDrawer.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      transition: opacity .22s ease,
+                  transform .38s cubic-bezier(.22, 1, .36, 1),
+                  visibility 0s linear 0s;
+    }
+    /* 움직임 줄이기 설정을 쓰는 분에게는 애니메이션 없이 바로 열고 닫습니다. */
+    @media (prefers-reduced-motion: reduce) {
+      #symbolQuickDrawer,
+      #symbolQuickDrawer.is-open {
+        transition: none;
+        transform: none;
+      }
+    }
   
     /* 교단명은 1600px 이상에서만 로고 옆에 표기 (그 이하에서는 교단 마크만 표시해 상단 메뉴가 밀리지 않도록) */
     @media (max-width: 1599.98px) {
@@ -3432,8 +3463,8 @@ const EVENT_PHOTO_UPCOMING = [];
 
   <!-- ==================== 우측 하단 노란색·오렌지빛 'D' 심볼 플로팅 퀵 메뉴 ==================== -->
   <div class="fixed bottom-5 right-5 z-30 flex flex-col items-end">
-    <!-- 퀵 메뉴 팝업 패널 -->
-    <div id="symbolQuickDrawer" class="hidden mb-3 w-72 max-h-[75vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-duranno-100">
+    <!-- 퀵 메뉴 팝업 패널 (버튼 위로 absolute 배치해 열고 닫을 때 버튼 위치가 흔들리지 않음) -->
+    <div id="symbolQuickDrawer" aria-hidden="true" class="absolute bottom-full right-0 mb-3 w-72 max-h-[75vh] overflow-y-auto bg-white rounded-3xl shadow-2xl border border-duranno-100">
       <div class="bg-gradient-to-r from-duranno-800 to-duranno-600 px-5 py-4 text-white flex items-center justify-between">
         <div>
           <span class="text-sm font-extrabold text-star-gold tracking-wider">✦ DURANNO QUICK MENU</span>
@@ -3482,8 +3513,11 @@ const EVENT_PHOTO_UPCOMING = [];
     <!-- 글씨 없는 노란색·오렌지빛 'D' + 4각 별빛 심볼 플로팅 버튼 -->
     <button
       type="button"
+      id="symbolQuickBtn"
       onclick="toggleQuickDrawer()"
       aria-label="두란노교회 퀵 메뉴 열기"
+      aria-controls="symbolQuickDrawer"
+      aria-expanded="false"
       title="두란노교회 퀵 메뉴"
       class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white hover:scale-105 active:scale-95 shadow-2xl border-2 border-star-gold/70 flex items-center justify-center transition transform"
     >
@@ -4296,9 +4330,27 @@ const EVENT_PHOTO_UPCOMING = [];
       }
     }
 
+    function setQuickDrawerOpen(isOpen) {
+      const drawer = document.getElementById('symbolQuickDrawer');
+      const btn = document.getElementById('symbolQuickBtn');
+      if (!drawer) return;
+      const open = !!isOpen;
+      drawer.classList.toggle('is-open', open);
+      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (btn) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? '두란노교회 퀵 메뉴 닫기' : '두란노교회 퀵 메뉴 열기');
+      }
+    }
+
+    function closeQuickDrawer() {
+      setQuickDrawerOpen(false);
+    }
+
     function toggleQuickDrawer() {
       const drawer = document.getElementById('symbolQuickDrawer');
-      if (drawer) drawer.classList.toggle('hidden');
+      if (!drawer) return;
+      setQuickDrawerOpen(!drawer.classList.contains('is-open'));
     }
 
     // ==================== 모달 제어 ====================
@@ -5587,8 +5639,7 @@ const EVENT_PHOTO_UPCOMING = [];
       if (menu) menu.classList.add('hidden');
       const menuBtn = document.getElementById('mobileMenuBtn');
       if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-      const drawer = document.getElementById('symbolQuickDrawer');
-      if (drawer) drawer.classList.add('hidden');
+      closeQuickDrawer();
 
       if (opts.tab && typeof switchBoardTab === 'function') switchBoardTab(opts.tab);
       if (opts.campus && typeof switchBoardCampus === 'function') switchBoardCampus(opts.campus);
@@ -5905,8 +5956,7 @@ const EVENT_PHOTO_UPCOMING = [];
       const t = (type === 'prayer') ? 'prayer' : 'newcomer';
       const menu = document.getElementById('mobileMenu');
       if (menu) menu.classList.add('hidden');
-      const drawer = document.getElementById('symbolQuickDrawer');
-      if (drawer) drawer.classList.add('hidden');
+      closeQuickDrawer();
       navigateTo('board', true, false);
       switchBoardTab(t);
       setTimeout(() => {
@@ -6456,6 +6506,8 @@ const EVENT_PHOTO_UPCOMING = [];
         }
         if (closeAllNavDropdowns()) return;
         if (closeTopModal()) return;
+        const quickDrawer = document.getElementById('symbolQuickDrawer');
+        if (quickDrawer && quickDrawer.classList.contains('is-open')) { closeQuickDrawer(); return; }
         const menu = document.getElementById('mobileMenu');
         if (menu && !menu.classList.contains('hidden')) toggleMobileMenu();
       });
