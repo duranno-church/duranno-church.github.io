@@ -11,7 +11,7 @@
 | 기술 | HTML + Tailwind CSS(CDN) + Vanilla JavaScript **단일 파일** (`index.html`) |
 | 빌드 | **없음.** 파일을 그대로 올리면 그대로 서비스됩니다. |
 | 서버 비용 | **0원** (GitHub Pages 무료 + Google Sheets/Apps Script 무료) |
-| 최종 확인 | **2026-12-20** 기준 `index.html` 710,096 bytes(약 693KB) · 2026-12-20 주보 반영(설교 「주님이 오셨을 때」·목장 나눔지·교회 소식 9건·다음 주 봉사자·주보 모달·예배별 본문말씀보기 개역개정 갱신) · 우측 하단 빠른 이동 메뉴 열기·닫기 애니메이션 · 행사 앨범 6개·사진 41장 · Pages `built` · HTTPS 적용 |
+| 최종 확인 | **2026-12-20** 기준 `index.html` 921,321 bytes(약 900KB) · 2026-12-20 주보 반영(설교 「주님이 오셨을 때」·목장 나눔지·교회 소식 9건·다음 주 봉사자·주보 모달·예배별 본문말씀보기 개역개정 갱신) · 상단 헤더 스크롤 숨김·로고 투명 PNG 누끼·라이트 모드 고정 · 우측 하단 빠른 이동 메뉴 애니메이션 · 행사 앨범 6개·사진 41장 · Pages `built` · HTTPS 적용 |
 
 ---
 
@@ -48,7 +48,7 @@
 
 | 항목 | 현재 값 |
 | --- | --- |
-| `index.html` | 710,096 bytes · **6,812줄** (단일 파일, 빌드 없음) |
+| `index.html` | 921,321 bytes · **6,902줄** (단일 파일, 빌드 없음) |
 | 최신 주보 | **2026-12-20 주보** 반영 — 주일 설교 「주님이 오셨을 때」(마 15:1~10, 이상문 담임목사), 목장 나눔지(질문 6개·기도제목), 방화·운양 예배별 말씀 카드 10개(개역개정 `scriptureText` 갱신, 운양 주일저녁은 청소년·청년 성탄발표회 및 세례식 안내), 교회 소식 9건, 다음 주 봉사자, 온라인 주보 모달 |
 | 설교 영상 | `WEEKLY_DATA.sermon.youtubeUrl` = `https://www.youtube.com/watch?v=NSP4Krj5L_E` (12/13 주일 3부, 2026-12-13 반영 · 12/20 주보 반영 때는 기존 값 유지) — 매주 주일 15:00 예약 작업이 새 영상으로 교체 |
 | 행사 사진 | 앨범 **6개 · 사진 41장** (`assets/events/` 폴더 6개) |
@@ -60,6 +60,7 @@
 
 | 커밋 | 내용 |
 | --- | --- |
+| (2026-12-20) | **상단 헤더 숨김·로고 누끼·라이트 모드 고정**: ① 아래로 스크롤하면 `#main-header`가 위로 부드럽게 숨고(`transform: translateY(-100%)`, `transition: transform .32s`) 위로 스크롤·최상단 부근이면 다시 나타납니다. 모바일 전체메뉴·모달(라이브 팝업 포함)이 열려 있으면 숨기지 않으며(`isHeaderHideLocked`·`setHeaderHidden`), `prefers-reduced-motion: reduce`에서는 즉시 전환. ② 헤더 좌측 로고(`#headerLogoImg`)의 흰 배경 JPEG를 흰색 제거·경계 안티앨리어싱·디프린징한 **투명 PNG(1543×448)**로 교체(원본 백업 `downloads/두란노교회_로고_헤더_원본_2026-12-20.jpeg`). ③ `<meta name="color-scheme" content="light only">`·`supported-color-schemes`·CSS `color-scheme: light only`·`prefers-color-scheme: dark` 라이트 배경 고정·`tailwind.config darkMode: 'class'`로 OS·브라우저가 다크모드여도 항상 흰 화면 유지 |
 | (2026-12-20) | **우측 하단 빠른 이동(퀵 메뉴) 애니메이션**: 플로팅 버튼을 누르면 `#symbolQuickDrawer`가 버튼 위(`absolute bottom-full right-0`)에서 아래→위로 부드럽게 올라오며 열리고, 닫을 때도 아래로 내려가며 사라집니다(`#symbolQuickDrawer`·`.is-open` CSS 전환 + `visibility`/`pointer-events`·`aria-expanded`/`aria-hidden` 동기화, `prefers-reduced-motion: reduce`는 즉시 표시). 기존 `hidden` 클래스 토글 제거, `setQuickDrawerOpen()`·`closeQuickDrawer()`로 통일 |
 | (2026-12-20) | **2026-12-20 주보 반영**: 설교 「주님이 오셨을 때」(마 15:1~10)·요약·3대 대지·결론, 목장 나눔지(질문 6개·기도제목), 방화·운양 예배별 말씀 10개 카드(마 1:18~25·마 15:1~10·엡 1:15~23·요 1:9~12·행 2:5~13·행 2:14~21 개역개정 `scriptureText`), 교회 소식 9건(성탄발표회·수요 연합·성탄 일정·송구영신예배·새가족반·확신반 50기·전도대·방송·교우·환영), 다음 주 봉사자·대표기도(방화·운양), 온라인 주보 모달, 차량운행 시간표(운양 수요 1부) 갱신. 지명 오타 교정(`래미안`, `파키스탄`). 주보에 있는 개인 휴대전화 번호는 넣지 않음 |
 | (2026-12-16) | **주일 성경 본문 카드도 절마다 줄바꿈**: 왼쪽 파란 「주일 성경 본문」 큰 카드(`WEEKLY_DATA.sermon.scriptureText`)를 예배별 말씀 카드와 **같은 규칙·같은 함수**(`renderScriptureVersesHtml`)로 절마다 한 줄씩 표시. 절 번호는 파란 배경 위에서 `text-amber-300` 굵게 (6.9 참고) |
@@ -78,7 +79,7 @@
 | `2e94c15` | 부흥성회 종료 정리(광고 팝업·홈 배너·포스터 카드 내림) |
 | `c999dc7` · `ab05da9` · `55f5664` · `9980c4d` | 12월 6일 주보 반영(설교·소식·봉사자·주보 모달·영어주일학교·백영관대학·안내 문구) |
 
-> 이 문서(2026-12-06 최초 작성) 이후 바뀐 것은 **12/6 설교 영상 반영**, **개화산역 성탄트리 앨범**, **행사 사진 문체 통일**, **예배별 본문 말씀 보기(6.9)** 네 건이며, 이 문서에 함께 반영했습니다.
+> 이 문서(2026-12-06 최초 작성) 이후 바뀐 것은 **12/6 설교 영상 반영**, **개화산역 성탄트리 앨범**, **행사 사진 문체 통일**, **예배별 본문 말씀 보기(6.9)**, **상단 헤더 숨김·로고 누끼·라이트 모드 고정(2026-12-20)** 다섯 건이며, 이 문서에 함께 반영했습니다.
 
 ---
 
@@ -198,8 +199,8 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 | 5 | 사진 경로 설정 | `MEDIA_CONFIG` | 담임목사님 사진 4종, 예배당별 성전 사진 |
 | 6 | 행사 사진 데이터 | `EVENT_PHOTOS_DATA` | 행사 앨범 배열 |
 | 7 | ★ 매주 수정 구역 끝 | `★ [매주 수정 구역 끝]` | 여기까지가 "데이터 구역" |
-| 8 | 스타일 | `<script src="https://cdn.tailwindcss.com">`, `tailwind.config` | 테마 색·폰트, 히어로 애니메이션, 모달 애니메이션 |
-| 9 | 헤더 | `id="main-header"` | 로고, 데스크톱 드롭다운 9개, 모바일 메뉴, 방문자 수 |
+| 8 | 스타일 | `<script src="https://cdn.tailwindcss.com">`, `tailwind.config` | 테마 색·폰트, 라이트 모드 고정(`color-scheme: light only`), 헤더 스크롤 숨김 전환(`#main-header.header-hidden`), 히어로·모달 애니메이션 |
+| 9 | 헤더 | `id="main-header"` | 로고(누끼 투명 PNG `#headerLogoImg`), 데스크톱 드롭다운 9개, 모바일 메뉴, 방문자 수 · 스크롤 방향에 따라 숨김/복귀(`initHeaderScrollHide`) |
 | 10 | 페이지 섹션 | `id="page-home"` … `id="page-location"` | 10개 페이지 본문 |
 | 11 | 푸터 | `교회 공식 채널 바로가기` | 유튜브·인스타·카카오톡 버튼, 주소 |
 | 12 | 모달 | `id="...Modal"` 12종 | 목장 나눔지, 온라인 주보, 포스터 상세, 목사님 사진, 주보 QR, 헌금 QR, 라이트박스, 예배 라이브 팝업, 게시판 4종 |
@@ -249,7 +250,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 
 | 키 | 설명 | 주의 |
 | --- | --- | --- |
-| `logoImageUrl` | 로고 경로. **비워 두세요** | 비우면 HTML에 내장된 공식 로고 사용 |
+| `logoImageUrl` | 로고 경로. **비워 두세요** | 비우면 HTML에 내장된 공식 로고(흰 배경을 누끼 딴 투명 PNG, 2026-12-20) 사용 |
 | `youtubeChannelUrl` | 두목TV 채널 | 보통 그대로 |
 | `sermon.badge` | "12월 13일 주일예배 말씀" | 날짜 포함 → 매주 수정 |
 | `sermon.date` | "2026.12.13" | 매주 수정 |
@@ -520,6 +521,7 @@ git diff --cached | grep -nE "010-|@(gmail|naver|daum)\."
 - `<script type="application/ld+json">` 의 `schema.org/Church` (교회명·대표전화·두 예배당 주소·`sameAs` SNS)
 - `<meta name="naver-site-verification">` (네이버 소유확인 — 지우면 검색 등록이 풀릴 수 있음)
 - `<meta name="robots" content="index, follow">` — **검색 노출을 원하지 않을 때만** 바꿉니다
+- `<meta name="color-scheme" content="light only">` / `<meta name="supported-color-schemes" content="light only">` — OS·브라우저 다크모드에서도 라이트 모드(흰 화면)로 고정(2026-12-20 추가). 지우면 삼성인터넷·크롬 자동 다크에서 화면이 어두워질 수 있습니다
 - `robots.txt`, `sitemap.xml` (도메인·경로 변경 시 함께 갱신)
 - 페이지 제목(`h1`)은 페이지마다 1개. 새 섹션을 넣을 때 `h1`을 중복 생성하지 마세요.
 
@@ -616,6 +618,8 @@ curl -sI https://durannochurch.com/AI_GUIDE.md | head -3
 
 - [ ] 홈 첫 화면이 3초 안에 뜨고 히어로 사진이 넘어간다
 - [ ] 9개 메뉴(데스크톱 드롭다운 / 모바일 아코디언) 모두 열리고 해당 페이지로 이동한다
+- [ ] 아래로 스크롤하면 상단 헤더가 숨고, 위로 스크롤·최상단이면 다시 보인다 (전체메뉴·모달 열림 중에는 숨지 않는다)
+- [ ] 헤더 로고에 흰 네모 배경이 없고, 다크모드에서도 흰 화면(라이트 모드)으로 보인다
 - [ ] 예배·설교: 설교 제목·본문·3대 대지·예배별 말씀 카드가 새 주보와 일치한다
 - [ ] 소식·나눔 6개 탭: 교회 소식 / 봉사자 / 릴레이 기도 / 동아리 / 가족 사업장 / 행사 사진이 모두 보인다
 - [ ] 행사 사진: 새 앨범이 **맨 앞**에 오고, 썸네일 클릭 → 라이트박스 → 좌우 넘기기/닫기가 된다
