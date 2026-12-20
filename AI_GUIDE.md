@@ -50,7 +50,7 @@
 | --- | --- |
 | `index.html` | 921,321 bytes · **6,902줄** (단일 파일, 빌드 없음) |
 | 최신 주보 | **2026-12-20 주보** 반영 — 주일 설교 「주님이 오셨을 때」(마 15:1~10, 이상문 담임목사), 목장 나눔지(질문 6개·기도제목), 방화·운양 예배별 말씀 카드 10개(개역개정 `scriptureText` 갱신, 운양 주일저녁은 청소년·청년 성탄발표회 및 세례식 안내), 교회 소식 9건, 다음 주 봉사자, 온라인 주보 모달 |
-| 설교 영상 | `WEEKLY_DATA.sermon.youtubeUrl` = `https://www.youtube.com/watch?v=NSP4Krj5L_E` (12/13 주일 3부, 2026-12-13 반영 · 12/20 주보 반영 때는 기존 값 유지) — 매주 주일 15:00 예약 작업이 새 영상으로 교체 |
+| 설교 영상 | `WEEKLY_DATA.sermon.youtubeUrl` = `https://www.youtube.com/watch?v=tpEeU26KVAY` (12/20 주일 3부 `[두란노교회-두목TV] 26-12-20-주일-주일 3부`, 2026-12-20 반영) — 매주 주일 15:00 예약 작업이 새 영상으로 교체 |
 | 행사 사진 | 앨범 **6개 · 사진 41장** (`assets/events/` 폴더 6개) |
 | 가족 사업장 | 39곳 표 (검색 UI는 2026-12-06 제거, `693174a`) |
 | 모달 | 12종 (2026-12-11 예배 라이브 팝업 추가) |
@@ -60,6 +60,7 @@
 
 | 커밋 | 내용 |
 | --- | --- |
+| (2026-12-20) | **주일 3부 설교 영상 반영**: `WEEKLY_DATA.sermon.youtubeUrl`과 `data-bind-href="sermon.youtubeUrl"` 기본 href 2곳을 12/20 주일 3부 영상 `https://www.youtube.com/watch?v=tpEeU26KVAY`로 교체 (12/13 → `NSP4Krj5L_E`에서 변경) |
 | (2026-12-20) | **상단 헤더 숨김·로고 누끼·라이트 모드 고정**: ① 아래로 스크롤하면 `#main-header`가 위로 부드럽게 숨고(`transform: translateY(-100%)`, `transition: transform .32s`) 위로 스크롤·최상단 부근이면 다시 나타납니다. 모바일 전체메뉴·모달(라이브 팝업 포함)이 열려 있으면 숨기지 않으며(`isHeaderHideLocked`·`setHeaderHidden`), `prefers-reduced-motion: reduce`에서는 즉시 전환. ② 헤더 좌측 로고(`#headerLogoImg`)의 흰 배경 JPEG를 흰색 제거·경계 안티앨리어싱·디프린징한 **투명 PNG(1543×448)**로 교체(원본 백업 `downloads/두란노교회_로고_헤더_원본_2026-12-20.jpeg`). ③ `<meta name="color-scheme" content="light only">`·`supported-color-schemes`·CSS `color-scheme: light only`·`prefers-color-scheme: dark` 라이트 배경 고정·`tailwind.config darkMode: 'class'`로 OS·브라우저가 다크모드여도 항상 흰 화면 유지 |
 | (2026-12-20) | **우측 하단 빠른 이동(퀵 메뉴) 애니메이션**: 플로팅 버튼을 누르면 `#symbolQuickDrawer`가 버튼 위(`absolute bottom-full right-0`)에서 아래→위로 부드럽게 올라오며 열리고, 닫을 때도 아래로 내려가며 사라집니다(`#symbolQuickDrawer`·`.is-open` CSS 전환 + `visibility`/`pointer-events`·`aria-expanded`/`aria-hidden` 동기화, `prefers-reduced-motion: reduce`는 즉시 표시). 기존 `hidden` 클래스 토글 제거, `setQuickDrawerOpen()`·`closeQuickDrawer()`로 통일 |
 | (2026-12-20) | **2026-12-20 주보 반영**: 설교 「주님이 오셨을 때」(마 15:1~10)·요약·3대 대지·결론, 목장 나눔지(질문 6개·기도제목), 방화·운양 예배별 말씀 10개 카드(마 1:18~25·마 15:1~10·엡 1:15~23·요 1:9~12·행 2:5~13·행 2:14~21 개역개정 `scriptureText`), 교회 소식 9건(성탄발표회·수요 연합·성탄 일정·송구영신예배·새가족반·확신반 50기·전도대·방송·교우·환영), 다음 주 봉사자·대표기도(방화·운양), 온라인 주보 모달, 차량운행 시간표(운양 수요 1부) 갱신. 지명 오타 교정(`래미안`, `파키스탄`). 주보에 있는 개인 휴대전화 번호는 넣지 않음 |
@@ -79,7 +80,7 @@
 | `2e94c15` | 부흥성회 종료 정리(광고 팝업·홈 배너·포스터 카드 내림) |
 | `c999dc7` · `ab05da9` · `55f5664` · `9980c4d` | 12월 6일 주보 반영(설교·소식·봉사자·주보 모달·영어주일학교·백영관대학·안내 문구) |
 
-> 이 문서(2026-12-06 최초 작성) 이후 바뀐 것은 **12/6 설교 영상 반영**, **개화산역 성탄트리 앨범**, **행사 사진 문체 통일**, **예배별 본문 말씀 보기(6.9)**, **상단 헤더 숨김·로고 누끼·라이트 모드 고정(2026-12-20)** 다섯 건이며, 이 문서에 함께 반영했습니다.
+> 이 문서(2026-12-06 최초 작성) 이후 바뀐 것은 **12/6 설교 영상 반영**, **개화산역 성탄트리 앨범**, **행사 사진 문체 통일**, **예배별 본문 말씀 보기(6.9)**, **상단 헤더 숨김·로고 누끼·라이트 모드 고정(2026-12-20)**, **12/20 설교 영상 반영** 여섯 건이며, 이 문서에 함께 반영했습니다.
 
 ---
 
@@ -322,7 +323,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 - 위치: **`WEEKLY_DATA.sermon.youtubeUrl`** (찾기: `youtubeUrl:`)
 - 이 값은 `data-bind-href="sermon.youtubeUrl"`이 붙은 **2곳**(홈 설교 카드의 "▶ 설교 바로보기", 예배·설교 페이지)에 동시에 적용됩니다.
 - 영상이 올라오기 전 기본값은 채널 라이브 목록 `https://www.youtube.com/@durannotv/streams`입니다. **개별 영상이 확인되면** `https://www.youtube.com/watch?v={영상ID}`로 바꿉니다.
-- 2026-12-20 주보 반영 때도 값은 12/13 주일 3부 영상 `https://www.youtube.com/watch?v=NSP4Krj5L_E` 그대로 두었고, 같은 날 15:00 예약 작업이 12/20 주일 3부 영상으로 교체합니다.
+- 2026-12-20 15:00 예약 작업에서 12/20 주일 3부 영상 `https://www.youtube.com/watch?v=tpEeU26KVAY`로 교체했습니다(2026-12-20 반영). 다음 주에는 이 값을 새 영상으로 교체합니다.
 - 주일 오후에 영상이 올라오는 것이 보통이므로, 안내 문구 `※ 설교 영상은 주일 오후에 업로드됩니다.`가 홈 카드와 예배 페이지에 있습니다. 업로드 시점이 바뀌면 이 문구도 함께 수정합니다.
 - `sermon.badge`·`sermon.date`도 해당 주일로 맞춰야 카드에 날짜가 어긋나지 않습니다.
 - 영상 ID를 바꿀 때 `iframe`을 새로 넣지 마세요. 이 사이트는 **임베드 없이 유튜브로 이동하는 링크 방식**입니다(모바일 데이터·재생 정책·저작권 문제 회피).
