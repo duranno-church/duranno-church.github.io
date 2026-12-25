@@ -11,7 +11,7 @@
 | 기술 | HTML + Tailwind CSS(CDN) + Vanilla JavaScript **단일 파일** (`index.html`) |
 | 빌드 | **없음.** 파일을 그대로 올리면 그대로 서비스됩니다. |
 | 서버 비용 | **0원** (GitHub Pages 무료 + Google Sheets/Apps Script 무료) |
-| 최종 확인 | **2026-12-20** 기준 `index.html` 921,321 bytes(약 900KB) · 2026-12-20 주보 반영(설교 「주님이 오셨을 때」·목장 나눔지·교회 소식 9건·다음 주 봉사자·주보 모달·예배별 본문말씀보기 개역개정 갱신) · 상단 헤더 스크롤 숨김·로고 투명 PNG 누끼·라이트 모드 고정 · 우측 하단 빠른 이동 메뉴 애니메이션 · 행사 앨범 6개·사진 41장 · Pages `built` · HTTPS 적용 |
+| 최종 확인 | **2026-12-25** 기준 `index.html` 927,343 bytes(약 906KB) · 2026-12-20 주보 반영(설교 「주님이 오셨을 때」·목장 나눔지·교회 소식 9건·다음 주 봉사자·주보 모달·예배별 본문말씀보기 개역개정 갱신) · 성탄 행사 앨범 4개(성탄 감사예배·주일학교 성탄 발표회·청소년·청년부 성탄 발표회·헌아식 및 세례식)·18장 추가 · 상단 헤더 스크롤 숨김·로고 투명 PNG 누끼·라이트 모드 고정 · 우측 하단 빠른 이동 메뉴 애니메이션 · 행사 앨범 10개·사진 59장 · Pages `built` · HTTPS 적용 |
 
 ---
 
@@ -44,22 +44,23 @@
 - `CNAME` 파일 내용은 `durannochurch.com` 한 줄입니다. **지우면 커스텀 도메인이 풀립니다.**
 - HTTPS는 GitHub Pages의 Let's Encrypt 인증서로 자동 갱신됩니다. 인증서 파일을 저장소에 넣지 마세요.
 
-### 1-2. 2026-12-20 현재 상태 (2026-12-20 주보 반영 후)
+### 1-2. 2026-12-25 현재 상태 (성탄 행사 앨범 4개 추가 후)
 
 | 항목 | 현재 값 |
 | --- | --- |
-| `index.html` | 921,321 bytes · **6,902줄** (단일 파일, 빌드 없음) |
+| `index.html` | 927,343 bytes · **6,966줄** (단일 파일, 빌드 없음) |
 | 최신 주보 | **2026-12-20 주보** 반영 — 주일 설교 「주님이 오셨을 때」(마 15:1~10, 이상문 담임목사), 목장 나눔지(질문 6개·기도제목), 방화·운양 예배별 말씀 카드 10개(개역개정 `scriptureText` 갱신, 운양 주일저녁은 청소년·청년 성탄발표회 및 세례식 안내), 교회 소식 9건, 다음 주 봉사자, 온라인 주보 모달 |
 | 설교 영상 | `WEEKLY_DATA.sermon.youtubeUrl` = `https://www.youtube.com/watch?v=tpEeU26KVAY` (12/20 주일 3부 `[두란노교회-두목TV] 26-12-20-주일-주일 3부`, 2026-12-20 반영) — 매주 주일 15:00 예약 작업이 새 영상으로 교체 |
-| 행사 사진 | 앨범 **6개 · 사진 41장** (`assets/events/` 폴더 6개) |
+| 행사 사진 | 앨범 **10개 · 사진 59장** (`assets/events/` 폴더 10개) — 2026-12-25 성탄 앨범 4개·18장 추가 |
 | 가족 사업장 | 39곳 표 (검색 UI는 2026-12-06 제거, `693174a`) |
 | 모달 | 12종 (2026-12-11 예배 라이브 팝업 추가) |
 | 배포 상태 | `gh-pages`·`main` 같은 커밋 · Pages `built` · `https_enforced: true` |
 
-#### 2026-12-05 ~ 12-07 최근 반영 이력 (최신순)
+#### 2026-12-05 ~ 12-25 최근 반영 이력 (최신순)
 
 | 커밋 | 내용 |
 | --- | --- |
+| (2026-12-25) | **성탄 행사 사진 앨범 4개·18장 추가**: `EVENT_PHOTOS_DATA` 맨 앞에 ① **성탄 감사예배**(2026.12.25, 서울방화, 4장 — `2026-12-25-banghwa-christmas-worship`) ② **주일학교 성탄 발표회**(2026.12.24, 연합행사, 5장 — `2026-12-24-sunday-school-christmas`) ③ **청소년·청년부 성탄 발표회**(2026.12.20, 연합행사, 7장 — `2026-12-20-youth-christmas-presentation`) ④ **헌아식 및 세례식**(2026.12.20, 연합행사, 2장 — `2026-12-20-baptism-dedication`). 연합행사 3개는 `host: '서울방화 · 김포운양 예배당 연합'`, `place: '김포운양예배당'`(주보 12/20 운양연합 기준). 긴 변 1600px·품질 85(장당 238~405KB), `desc`·`caption` 모두 `~습니다.` 체. 중복·흔들린 사진 4장(48471·48472·48452·48405)은 제외 |
 | (2026-12-20) | **주일 3부 설교 영상 반영**: `WEEKLY_DATA.sermon.youtubeUrl`과 `data-bind-href="sermon.youtubeUrl"` 기본 href 2곳을 12/20 주일 3부 영상 `https://www.youtube.com/watch?v=tpEeU26KVAY`로 교체 (12/13 → `NSP4Krj5L_E`에서 변경) |
 | (2026-12-20) | **상단 헤더 숨김·로고 누끼·라이트 모드 고정**: ① 아래로 스크롤하면 `#main-header`가 위로 부드럽게 숨고(`transform: translateY(-100%)`, `transition: transform .32s`) 위로 스크롤·최상단 부근이면 다시 나타납니다. 모바일 전체메뉴·모달(라이브 팝업 포함)이 열려 있으면 숨기지 않으며(`isHeaderHideLocked`·`setHeaderHidden`), `prefers-reduced-motion: reduce`에서는 즉시 전환. ② 헤더 좌측 로고(`#headerLogoImg`)의 흰 배경 JPEG를 흰색 제거·경계 안티앨리어싱·디프린징한 **투명 PNG(1543×448)**로 교체(원본 백업 `downloads/두란노교회_로고_헤더_원본_2026-12-20.jpeg`). ③ `<meta name="color-scheme" content="light only">`·`supported-color-schemes`·CSS `color-scheme: light only`·`prefers-color-scheme: dark` 라이트 배경 고정·`tailwind.config darkMode: 'class'`로 OS·브라우저가 다크모드여도 항상 흰 화면 유지 |
 | (2026-12-20) | **우측 하단 빠른 이동(퀵 메뉴) 애니메이션**: 플로팅 버튼을 누르면 `#symbolQuickDrawer`가 버튼 위(`absolute bottom-full right-0`)에서 아래→위로 부드럽게 올라오며 열리고, 닫을 때도 아래로 내려가며 사라집니다(`#symbolQuickDrawer`·`.is-open` CSS 전환 + `visibility`/`pointer-events`·`aria-expanded`/`aria-hidden` 동기화, `prefers-reduced-motion: reduce`는 즉시 표시). 기존 `hidden` 클래스 토글 제거, `setQuickDrawerOpen()`·`closeQuickDrawer()`로 통일 |
@@ -80,7 +81,7 @@
 | `2e94c15` | 부흥성회 종료 정리(광고 팝업·홈 배너·포스터 카드 내림) |
 | `c999dc7` · `ab05da9` · `55f5664` · `9980c4d` | 12월 6일 주보 반영(설교·소식·봉사자·주보 모달·영어주일학교·백영관대학·안내 문구) |
 
-> 이 문서(2026-12-06 최초 작성) 이후 바뀐 것은 **12/6 설교 영상 반영**, **개화산역 성탄트리 앨범**, **행사 사진 문체 통일**, **예배별 본문 말씀 보기(6.9)**, **상단 헤더 숨김·로고 누끼·라이트 모드 고정(2026-12-20)**, **12/20 설교 영상 반영** 여섯 건이며, 이 문서에 함께 반영했습니다.
+> 이 문서(2026-12-06 최초 작성) 이후 바뀐 것은 **12/6 설교 영상 반영**, **개화산역 성탄트리 앨범**, **행사 사진 문체 통일**, **예배별 본문 말씀 보기(6.9)**, **상단 헤더 숨김·로고 누끼·라이트 모드 고정(2026-12-20)**, **12/20 설교 영상 반영**, **성탄 행사 앨범 4개 추가(2026-12-25)** 일곱 건이며, 이 문서에 함께 반영했습니다.
 
 ---
 
@@ -152,7 +153,11 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
     ├── pastor-01-main.jpg ...     담임목사님 사진 4종
     ├── youtube-dumok-banner.jpg   유튜브 두목TV 배너
     ├── qr-youtube.jpg / qr-bulletin.jpg / qr-offering.jpg   QR 이미지 3종
-    └── events/                    ★ 행사 사진 앨범 (2026-12-07 기준 6개 폴더 · 41장)
+    └── events/                    ★ 행사 사진 앨범 (2026-12-25 기준 10개 폴더 · 59장)
+        ├── 2026-12-25-banghwa-christmas-worship/01.jpg ~ 04.jpg     성탄 감사예배 (서울방화)
+        ├── 2026-12-24-sunday-school-christmas/01.jpg ~ 05.jpg        주일학교 성탄 발표회 (연합행사)
+        ├── 2026-12-20-youth-christmas-presentation/01.jpg ~ 07.jpg   청소년·청년부 성탄 발표회 (연합행사)
+        ├── 2026-12-20-baptism-dedication/01.jpg ~ 02.jpg             헌아식 및 세례식 (연합행사)
         ├── 2026-12-06-banghwa-gaehwasan-tree/01.jpg ~ 05.jpg   청년부 개화산역 성탄트리 설치 (서울방화)
         ├── 2026-12-03-revival/01.jpg ~ 07.jpg                   2026년 12월 동계 부흥성회 (연합행사)
         ├── 2026-11-29-banghwa-bible-recitation/01.jpg ~ 16.jpg   제1회 성경암송대회 (서울방화)
