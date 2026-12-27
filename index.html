@@ -4061,7 +4061,7 @@ const EVENT_PHOTO_UPCOMING = [];
 
   <!-- ==================== 예배 실시간 라이브 팝업 (예배 시작 5분 전부터) ==================== -->
   <div id="worshipLiveModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-duranno-100">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-duranno-100">
       <div class="h-1.5 bg-gradient-to-r from-red-500 via-star-orange to-duranno-600"></div>
       <div class="p-6">
         <div class="flex items-start justify-between gap-3 mb-4">
@@ -6872,19 +6872,51 @@ const EVENT_PHOTO_UPCOMING = [];
       });
     }
 
+    /* [2026-12-27 추가] 유튜브 주소에서 11자리 영상 ID만 안전하게 뽑습니다.
+       youtube.com/watch?v=… · youtu.be/… · /live/… · /embed/… · /shorts/… 지원, 형식이 아니면 '' */
+    function extractYoutubeVideoId(url) {
+      if (!url) return '';
+      const s = String(url).trim();
+      const m = s.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?=[^A-Za-z0-9_-]|$)/);
+      return m ? m[1] : '';
+    }
+
+    /* [2026-12-27 추가] 라이브 팝업 썸네일 폴백: maxresdefault 실패 → hqdefault 시도 →
+       그것도 실패하면 깨진 이미지 대신 썸네일 링크 영역을 통째로 숨깁니다. */
+    function handleWorshipLiveThumbError(img) {
+      if (!img) return;
+      const tried = img.getAttribute('data-thumb-fallback') || '';
+      if (tried !== 'hq') {
+        img.setAttribute('data-thumb-fallback', 'hq');
+        img.src = img.src.replace(/\/maxresdefault\.jpg(\?.*)?$/, '/hqdefault.jpg');
+        return;
+      }
+      const link = img.closest ? img.closest('a') : img.parentNode;
+      if (link && link.style) link.style.display = 'none';
+    }
+
     function worshipLiveCardHtml(campusKey, info) {
       const meta = LIVE_CAMPUS_META[campusKey] || { name: campusKey, channel: '유튜브' };
       const titleText = (info && info.title ? info.title : '예배 실시간 방송 중');
       const url = (info && info.url ? info.url : '');
+      const rawVideoId = (info && typeof info.videoId === 'string') ? info.videoId.trim() : '';
+      const videoId = /^[A-Za-z0-9_-]{11}$/.test(rawVideoId) ? rawVideoId : extractYoutubeVideoId(url);
+      /* 설교 제목·날짜가 이미 들어 있는 유튜브 썸네일(16:9). 위에 오버레이는 얹지 않습니다. */
+      const thumbHtml = videoId
+        ? '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="block aspect-video w-full overflow-hidden rounded-xl border border-duranno-100/80 bg-slate-900 mb-3 shadow-sm">' +
+            '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(videoId) + '/maxresdefault.jpg" alt="' + escapeHtml(titleText) + '" loading="eager" class="w-full h-full object-cover" onerror="handleWorshipLiveThumbError(this)">' +
+          '</a>'
+        : '';
       return '' +
         '<div class="rounded-2xl border border-duranno-100 bg-duranno-50/70 p-4">' +
-          '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+          '<div class="flex items-center justify-between gap-2 mb-2.5">' +
             '<span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-duranno-700">' +
               '<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>' +
               escapeHtml(meta.name) + ' · ' + escapeHtml(meta.channel) +
             '</span>' +
             '<span class="text-[11px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full border border-red-100">방송 중</span>' +
           '</div>' +
+          thumbHtml +
           '<p class="text-sm font-bold text-slate-800 line-clamp-1 mb-3">' + escapeHtml(titleText) + '</p>' +
           '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold shadow-sm transition">' +
             '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' +
