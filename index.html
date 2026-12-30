@@ -3612,13 +3612,26 @@ const EVENT_PHOTO_UPCOMING = [];
           </p>
         </div>
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full lg:w-auto">
-          <div class="px-4 py-3 rounded-2xl bg-duranno-950 border border-duranno-600 text-center sm:text-left">
-            <span class="block text-sm text-star-gold font-bold">수협 · 예금주: 두란노교회</span>
-            <span class="text-base sm:text-lg font-black text-white tracking-wide">1130-0051-7532</span>
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-duranno-950 border border-duranno-600 text-left">
+              <div class="min-w-0">
+                <span class="block text-sm text-star-gold font-bold">수협 · 예금주: 두란노교회</span>
+                <span class="block text-base sm:text-lg font-black text-white tracking-wide whitespace-nowrap">1130-0051-7532 <span class="text-star-gold">(운양)</span></span>
+              </div>
+              <button type="button" onclick="copyText('1130-0051-7532', '운양 수협 헌금 계좌번호가 복사되었습니다.')" aria-label="운양 수협 헌금 계좌번호 1130-0051-7532 복사" class="shrink-0 min-h-[44px] px-3.5 py-2 rounded-xl bg-logo-gradient hover:opacity-95 text-white font-extrabold text-sm transition">
+                복사
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-duranno-950 border border-duranno-600 text-left">
+              <div class="min-w-0">
+                <span class="block text-sm text-star-gold font-bold">수협</span>
+                <span class="block text-base sm:text-lg font-black text-white tracking-wide whitespace-nowrap">1010-0549-8379 <span class="text-star-gold">(방화)</span></span>
+              </div>
+              <button type="button" onclick="copyText('1010-0549-8379', '방화 수협 헌금 계좌번호가 복사되었습니다.')" aria-label="방화 수협 헌금 계좌번호 1010-0549-8379 복사" class="shrink-0 min-h-[44px] px-3.5 py-2 rounded-xl bg-logo-gradient hover:opacity-95 text-white font-extrabold text-sm transition">
+                복사
+              </button>
+            </div>
           </div>
-          <button type="button" onclick="copyText('1130-0051-7532', '수협 두란노교회 헌금 계좌번호가 복사되었습니다.')" class="px-4 py-3 rounded-2xl bg-logo-gradient hover:opacity-95 text-white font-extrabold text-sm transition">
-            계좌번호 복사
-          </button>
           <button
             type="button"
             onclick="openOfferingQrModal()"
@@ -4001,7 +4014,8 @@ const EVENT_PHOTO_UPCOMING = [];
         </div>
         <p class="text-sm text-slate-600 mt-3 leading-relaxed">
           휴대폰 카메라로 스캔하시면 <strong>온라인 헌금</strong> 페이지로 연결됩니다.<br>
-          계좌: <strong>수협 1130-0051-7532 (예금주: 두란노교회)</strong>
+          계좌: <strong>수협 1130-0051-7532 (운양 · 예금주: 두란노교회)</strong><br>
+          <strong>수협 1010-0549-8379 (방화)</strong>
         </p>
       </div>
       <button type="button" onclick="closeModal('offeringQrModal')" class="w-full mt-5 py-3 rounded-xl bg-duranno-600 hover:bg-duranno-700 text-white text-sm font-extrabold transition">
