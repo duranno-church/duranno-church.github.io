@@ -44,11 +44,11 @@
 - `CNAME` 파일 내용은 `durannochurch.com` 한 줄입니다. **지우면 커스텀 도메인이 풀립니다.**
 - HTTPS는 GitHub Pages의 Let's Encrypt 인증서로 자동 갱신됩니다. 인증서 파일을 저장소에 넣지 마세요.
 
-### 1-2. 2026-12-30 현재 상태 (12/27 주보·설교 영상 반영 후 · 교역자 명단 정리 · 담임목사·섬기는 분들 2탭 분리 · 푸터 헌금 계좌 2곳)
+### 1-2. 2026-12-30 현재 상태 (12/27 주보·설교 영상 반영 후 · 교역자 명단 정리 · 담임목사·섬기는 분들 2탭 분리 · 푸터 헌금 계좌 2곳 · 담임목사 사진 슬라이드쇼·인사말·친필 서명)
 
 | 항목 | 현재 값 |
 | --- | --- |
-| `index.html` | 943,003 bytes · **7,236줄** (단일 파일, 빌드 없음) |
+| `index.html` | 961,088 bytes · **7,545줄** (단일 파일, 빌드 없음) |
 | 최신 주보 | **2026-12-27 주보** 반영 — 주일 설교 「가는 세월 그 누구가 잡을 수 있나요」(창세기 16:15~17:1, 이상문 담임목사), 목장 나눔지(질문 6개·기도제목), 방화·운양 예배별 말씀 카드 10개(개역개정 `scriptureText` 갱신, 운양 주일저녁은 「시므온과 안나」 눅 2:34~40), 교회 소식 11건, 다음 주 봉사자, 1월 릴레이 기도표, 온라인 주보 모달, 오.작.밤 주기(매월 첫 주간·2월 셋째 주간) |
 | 설교 영상 | `WEEKLY_DATA.sermon.youtubeUrl` = `https://www.youtube.com/watch?v=YGo2zA85lpo&t=2560s` (12/27 송년주일 3부 `[두란노교회-두목TV] 26-12-27-주일-송년주일 3부`, `&t=2560s` = 42:40 설교 시작, 2026-12-27 반영) — 매주 주일 15:00 예약 작업이 새 영상으로 교체하고 설교 시작 시각을 `&t={초}s`로 붙임 |
 | 행사 사진 | 앨범 **10개 · 사진 59장** (`assets/events/` 폴더 10개) — 2026-12-25 성탄 앨범 4개·18장 추가, 같은 날 기존 6개 앨범 41장을 포함한 전 앨범의 사진별 `caption` 제거(앨범 `title`·`date`·`campusLabel`·`host`·`place`·`desc`는 유지) |
@@ -61,6 +61,8 @@
 
 | 커밋 | 내용 |
 | --- | --- |
+| (2026-12-30) | **담임목사 사진 확대·자동 슬라이드쇼**: 탭 1 상단 2열을 좌 `lg:col-span-5`(사진) / 우 `lg:col-span-7`(학력·TV)로 넓히고 메인 사진을 `aspect-[4/4.5]`(모바일·태블릿은 가운데 정렬 `max-w-md sm:max-w-lg`)로 키움. 사진은 두 레이어(`#pastorMainImg`·`#pastorMainImgNext`, `.pastor-slide`) 교차 페이드(opacity `.7s ease-in-out`) + 은은한 스케일(`1.0 → 1.03`, 4.4s)로 **4초마다** 4장이 자동 순환(`PASTOR_SLIDE_INTERVAL = 4000`, `selectPastorPhoto`·`syncPastorSlideshow`·`initPastorSlideshow`). 썸네일·하단 도트(`#pastorSlideDots`) 클릭 시 즉시 전환 후 4초 리셋, 캡션(`#pastorPhotoTitle`·`#pastorPhotoCaption`)·썸네일 테두리·도트 동기화. 호버(`pointerenter/leave`)·키보드 포커스(`:focus-visible`)·라이트박스 열림·`섬기는 분들` 탭/다른 페이지·브라우저 백그라운드·`prefers-reduced-motion`에서는 자동 전환 정지. 전환이 끝나면 보이는 레이어가 늘 `#pastorMainImg`가 되도록 id를 맞바꾸고 `#pastorSlideStage.dataset.slideIndex` 갱신. 학력 목록은 우측 열이 좁아져 2단 → 1단(`space-y-1.5`)으로 정돈 |
+| (2026-12-30) | **담임목사 인사말 · 목회 비전 + 친필 서명**: 탭 1의 상단 2열 **바로 아래 전체 폭**에 `#pastor-greeting` 섹션(카드 `bg-duranno-50`, `#pastorGreetingTitle`) 추가 — 부제 `할렐루야! …환영합니다.`, 본문 2문단, 인용 박스 2개(`border-l-4 border-star-orange`), `우리 두란노교회가 꿈꾸는 비전` 3항목(`md:grid-cols-3` 번호 카드), 맺음말, 서명 줄(`두란노교회 담임목사 이상문`) 오른쪽에 친필 서명 이미지 `assets/pastor-signature.png`(526×209 투명 PNG, 먹색 `#2C2428` 단색 + 알파, `h-12 sm:h-14`). 서명은 2027년 축복의 말씀 카드 사진(`attachments/2026-12-30/photo-77fd7f4134374ad485f2bf9b7ee9f3f0.jpg`) 오른쪽 아래 `이상문` 손글씨만 꺼낸 것(앞의 손글씨 `담임목사` 제외) |
 | (2026-12-30) | **푸터 헌금 계좌 2곳(운양·방화)**: `온라인 헌금 안내` 계좌 카드를 두 줄로 나눠 ① 기존 `수협 · 예금주: 두란노교회` / `1130-0051-7532`에 **`(운양)`** 추가 ② **`수협` / `1010-0549-8379 (방화)`** 추가(예금주 미표기 — 확인되지 않아 비움). 기존 큰 `계좌번호 복사` 버튼을 계좌 줄마다 `복사` 버튼(`min-h-[44px]`, `aria-label`에 캠퍼스·번호 포함)으로 바꿔 각각 `copyText('1130-0051-7532', '운양 수협 헌금 계좌번호가 복사되었습니다.')` / `copyText('1010-0549-8379', '방화 수협 헌금 계좌번호가 복사되었습니다.')`를 실행. `#offeringQrModal` 문구도 `수협 1130-0051-7532 (운양 · 예금주: 두란노교회)` / `수협 1010-0549-8379 (방화)`로 갱신(QR 이미지 파일은 변경 없음) |
 | (2026-12-30) | **담임목사 · 섬기는 분들 2탭 분리**: `#page-pastor` 맨 위에 2탭 전환 바를 넣고(탭 버튼 `#pastorTab-senior` `담임목사` / `#pastorTab-staff` `섬기는 분들`, `switchPastorTab('senior'|'staff')`, 활성 표시는 `aria-selected="true"` + `.pastor-tab` CSS), 탭 1 `#pastorPanel-senior`에 담임 이상문 목사(사진 4열·학력 2단 8열·TV 설교 방송 카드, 앵커 `#pastor-main`·`#pastor-tv`), 탭 2 `#pastorPanel-staff`에 부목사(임동훈·남기호)·전도사(김혜정·안기표·윤 준)·장로·협동전도사·사무간사·사역자 명단의 섹션 카드(앵커 `#pastor-staff`)를 분리. 상단 드롭다운 `navDrop-pastor`·모바일 `mobPanel-pastor`에 탭 그룹 라벨(`✦ 담임목사 탭` / `✦ 섬기는 분들 탭`)을 넣고 `navGo('pastor', anchorId, {pastorTab:'senior'|'staff'})`로 해당 탭을 연 뒤 앵커로 스크롤. 첫 진입은 `DOMContentLoaded`에서 `switchPastorTab('senior')`로 담임목사 탭이며, 다른 화면에서 돌아오면 마지막으로 본 탭이 유지됨. 문구 통일: `교회를 섬기는 분들`·드롭다운 `교역자·섬기는 분들` → `섬기는 분들`. `유영빈` 0건·협동전도사 `서송자, 김영자, 김내숙, 조민현, 이옥자` 유지 |
 | (2026-12-30) | **교역자 명단 정리(유영빈 전도사 제거·이옥자 협동전도사)**: `섬기는 사람들` 전도사 줄(2181행)에서 `유영빈(유,초,소년부)`와 `방화/이옥자(초등부)`를 제거하고 `협동전도사:` 줄(2186행) 끝에 `이옥자`를 추가(서송자, 김영자, 김내숙, 조민현, 이옥자). 다음세대 부서 안내의 유년부 담당 `유영빈 전도사` 줄(2441행)은 삭제(빈 담당 줄 없음), 초등부 담당(2448행)은 `이옥자 전도사(방화) · 유영빈 전도사(운양)` → `이옥자 전도사(방화)`로 정리. 새가족반 담당·초등부 담당의 이옥자 전도사 표기는 유지. `유영빈` 잔여 0건 |
@@ -91,7 +93,7 @@
 | `2e94c15` | 부흥성회 종료 정리(광고 팝업·홈 배너·포스터 카드 내림) |
 | `c999dc7` · `ab05da9` · `55f5664` · `9980c4d` | 12월 6일 주보 반영(설교·소식·봉사자·주보 모달·영어주일학교·백영관대학·안내 문구) |
 
-> 이 문서(2026-12-06 최초 작성) 이후 바뀐 것은 **12/6 설교 영상 반영**, **개화산역 성탄트리 앨범**, **행사 사진 문체 통일**, **예배별 본문 말씀 보기(6.9)**, **상단 헤더 숨김·로고 누끼·라이트 모드 고정(2026-12-20)**, **12/20 설교 영상 반영**, **성탄 행사 앨범 4개 추가(2026-12-25)**, **성탄 앨범 사진별 설명 제거·모바일 스와이프(2026-12-25)**, **기존 앨범 6개 사진별 설명 제거(2026-12-25)**, **12/27 주보 반영(2026-12-26)**, **예배 라이브 팝업 썸네일(2026-12-27)**, **12/27 설교 영상 반영**, **설교 시작 시각(`&t=2560s`) 추가(2026-12-27)**, **교역자 명단 정리(2026-12-30)**, **담임목사·섬기는 분들 2탭 분리(2026-12-30)**, **푸터 헌금 계좌 2곳(2026-12-30)** 열여섯 건이며, 이 문서에 함께 반영했습니다.
+> 이 문서(2026-12-06 최초 작성) 이후 바뀐 것은 **12/6 설교 영상 반영**, **개화산역 성탄트리 앨범**, **행사 사진 문체 통일**, **예배별 본문 말씀 보기(6.9)**, **상단 헤더 숨김·로고 누끼·라이트 모드 고정(2026-12-20)**, **12/20 설교 영상 반영**, **성탄 행사 앨범 4개 추가(2026-12-25)**, **성탄 앨범 사진별 설명 제거·모바일 스와이프(2026-12-25)**, **기존 앨범 6개 사진별 설명 제거(2026-12-25)**, **12/27 주보 반영(2026-12-26)**, **예배 라이브 팝업 썸네일(2026-12-27)**, **12/27 설교 영상 반영**, **설교 시작 시각(`&t=2560s`) 추가(2026-12-27)**, **교역자 명단 정리(2026-12-30)**, **담임목사·섬기는 분들 2탭 분리(2026-12-30)**, **푸터 헌금 계좌 2곳(2026-12-30)**, **담임목사 사진 확대·자동 슬라이드쇼(2026-12-30)**, **담임목사 인사말·목회 비전·친필 서명(2026-12-30)** 열여덟 건이며, 이 문서에 함께 반영했습니다.
 
 ---
 
@@ -161,6 +163,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
     ├── banghwa-01-exterior.jpg    방화예배당 성전 사진 (01 외관, 02·03 본당)
     ├── unyang-01-front.jpg ...    운양예배당 성전 사진 (01 정면 ~ 06 본당)
     ├── pastor-01-main.jpg ...     담임목사님 사진 4종
+    ├── pastor-signature.png       담임목사님 친필 서명 `이상문` (526×209 투명 PNG, 분홍 꽃배경 제거)
     ├── youtube-dumok-banner.jpg   유튜브 두목TV 배너
     ├── qr-youtube.jpg / qr-bulletin.jpg / qr-offering.jpg   QR 이미지 3종
     └── events/                    ★ 행사 사진 앨범 (2026-12-25 기준 10개 폴더 · 59장)
@@ -182,6 +185,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 | --- | --- | --- |
 | 성전 사진 | `{예배당}-{번호}-{내용}.jpg` | `unyang-05-sanctuary-a.jpg` |
 | 담임목사님 사진 | `pastor-{번호}-{내용}.jpg` | `pastor-01-main.jpg` |
+| 담임목사님 친필 서명 | `pastor-signature.png` (투명 PNG) | `pastor-signature.png` |
 | 행사 앨범 폴더 | `{YYYY-MM-DD}-{행사-영문}.jpg` 폴더 안에 `01.jpg`부터 연번 | `2026-12-03-revival/01.jpg` |
 | 배너·QR | 소문자-하이픈, 날짜가 있으면 앞에 | `youtube-dumok-banner.jpg` |
 
@@ -435,7 +439,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 
 ### 6.7 성전 사진·담임목사님 사진·홈 슬라이드쇼
 
-- **담임목사님 사진**: `MEDIA_CONFIG.pastorPhotos[]` `{src,title,caption}` (현재 4장, 썸네일 클릭 시 큰 사진 모달)
+- **담임목사님 사진**: `MEDIA_CONFIG.pastorPhotos[]` `{src,title,caption}` (현재 4장, 4초 자동 슬라이드쇼 + 썸네일 클릭 전환 + 큰 사진 모달 — 아래 6.10의 「담임목사 사진 슬라이드쇼」 참고). 친필 서명은 `assets/pastor-signature.png`(투명 PNG).
 - **예배당 성전 사진**: `MEDIA_CONFIG.campuses.unyang.photos[]` / `.banghwa.photos[]` `{src,category,title,caption}`
 - **홈 히어로 슬라이드쇼**: HTML에 직접 있습니다 (찾기: `class="hero-slide is-active"`). 슬라이드 하나당 **같은 사진을 두 번** 씁니다.
 
@@ -500,11 +504,17 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 `#page-pastor`를 **탭 1 `담임목사`** 와 **탭 2 `섬기는 분들`** 두 화면으로 나눴습니다.
 
 - **탭 전환 바**: `#page-pastor` 맨 위 카드 안 2열 버튼. 버튼 id `#pastorTab-senior`(`담임목사`, 부제 `이상문 목사`) / `#pastorTab-staff`(`섬기는 분들`, 부제 `부목사 · 전도사 · 사역자`, 모바일에서는 부제 숨김). `onclick="switchPastorTab('senior'|'staff')"`, 활성은 `aria-selected="true"` + `.pastor-tab[aria-selected="true"]` CSS(`#0B5FA5` 배경·흰 글자).
-- **탭 1 `#pastorPanel-senior`**: 앵커 `#pastor-main`(카드 상단) · `#pastor-tv`(TV 설교 방송 카드 바로 위). 담임 이상문 목사 사진 영역(`#pastorMainImg`·썸네일 `#pastorThumbsGrid`, `openPastorLightbox()`), 학력·교단 섬김 2단 목록, `담임목사님 TV 설교 방송 안내` 카드.
+- **탭 1 `#pastorPanel-senior`**: 앵커 `#pastor-main`(카드 상단) · `#pastor-tv`(TV 설교 방송 카드 바로 위) · `#pastor-greeting`(인사말 섹션). 상단 2열은 좌 `#pastorPhotoCol`(`lg:col-span-5`, 사진 `#pastorPhotoBox` = `aspect-[4/4.5]` + 슬라이드쇼 레이어 `#pastorSlideStage` + 썸네일 `#pastorThumbsGrid` + 도트 `#pastorSlideDots`) / 우 `lg:col-span-7`(학력·교단·교계 섬김 1단 목록, `담임목사님 TV 설교 방송 안내` 카드). 그 아래 전체 폭 `#pastor-greeting`에는 `담임목사 인사말 · 목회 비전`(인용 박스 2개, 3대 비전 `md:grid-cols-3` 카드, 서명 줄 + `assets/pastor-signature.png`). 사진을 누르면 `openPastorLightbox()`로 큰 사진 모달.
 - **탭 2 `#pastorPanel-staff`**: 앵커 `#pastor-staff`(패널 맨 위). 부목사(임동훈·남기호)·전도사(김혜정·안기표·윤 준)·장로·협동전도사·사무간사·사역자 명단이 각각 별도 섹션 카드로 들어 있습니다. 명단을 고칠 때는 `id="pastorPanel-staff"` 안을 찾으세요.
 - **함수**: `switchPastorTab(tabKey)` 하나가 두 버튼의 `aria-selected`와 두 패널의 `hidden` 클래스를 함께 토글합니다(`'staff'`가 아니면 `'senior'`). `DOMContentLoaded`에서 `switchPastorTab('senior')`를 한 번 호출해 첫 진입 기본 탭을 정합니다.
 - **내비게이션**: 상단 드롭다운 `#navDrop-pastor`·모바일 `#mobPanel-pastor`의 세 항목(담임 이상문 목사 / TV 설교 방송 / 섬기는 분들)은 `navGo('pastor', anchorId, {pastorTab:'senior'|'staff'})`로 해당 탭을 연 뒤 앵커로 스크롤합니다. `navGo`의 `opts.pastorTab` 처리 한 줄이 `switchBoardTab`·`switchBoardCampus`보다 먼저 실행됩니다.
 - **주의**: `#pastor-tv`는 탭 1, `#pastor-staff`는 탭 2 안에 있어서 해당 탭이 닫혀 있으면 숨겨진 패널을 가리킵니다. 링크를 새로 걸 때는 반드시 `navGo(..., {pastorTab})`를 함께 쓰세요.
+- **담임목사 사진 슬라이드쇼 (2026-12-30)**: 4장이 **4초마다**(`PASTOR_SLIDE_INTERVAL = 4000`) 자동 순환합니다. 두 레이어 `#pastorMainImg`(보이는 사진) / `#pastorMainImgNext`(다음 사진)가 `.pastor-slide`이며, `opacity .7s ease-in-out` 크로스페이드 + `transform: scale(1.0 → 1.03)` 4.4초 은은한 줌. 전환이 끝나면(`PASTOR_SLIDE_SWAP_MS = 760`) 보이는 레이어가 늘 `#pastorMainImg`가 되도록 id를 맞바꿉니다(`settlePastorSlideLayers`). 현재 번호는 `#pastorSlideStage.dataset.slideIndex`.
+  - **정지 조건**: 사진 영역(`#pastorPhotoCol`) 마우스 호버(`pastorSlideHoverPaused`), 키보드 포커스(`:focus-visible`), 라이트박스(`#photoLightboxModal`) 열림, `#pastorPanel-senior`/`#page-pastor` 숨김(섬기는 분들 탭·다른 페이지), `document.hidden`, `prefers-reduced-motion: reduce`(자동 전환 없음, 전환 모션 0). 다시 보이면 `syncPastorSlideshow(true)`로 4초를 새로 셉니다(훅: `navigateTo`·`switchPastorTab`·`openLightbox`·`closeModal`의 `photoLightboxModal` 종료·`visibilitychange`).
+  - **수동 전환**: 썸네일 또는 도트를 누르면 `selectPastorPhoto(idx)` → `swapPastorSlideTo`로 즉시 전환하고 타이머를 4초부터 다시 셉니다. 캡션(`#pastorPhotoTitle`·`#pastorPhotoCaption`)·썸네일 활성 테두리·도트가 함께 동기화됩니다.
+  - **대체 카드**: 사진을 못 불러오면 `#pastorImgFallback`(null 안전 인라인 `onerror` + `syncPastorFallback()`).
+  - 사진 주소·문구를 바꿀 때는 `MEDIA_CONFIG.pastorPhotos[]`만 고치면 됩니다(첫 장은 HTML의 `#pastorMainImg src`도 함께 맞추세요).
+- **담임목사 인사말 · 목회 비전 (2026-12-30)**: `#pastor-greeting`의 문구는 목사님 인사말 원문을 토씨까지 그대로 옮긴 것입니다(임의 수정 금지). 서명 이미지 `assets/pastor-signature.png`는 `이상문` 목사님 친필 서명만 투명 PNG(RGBA, 먹색 `#2C2428` 단색 + 알파)로 꺼낸 것 — 다시 만들 때는 `tools/make_pastor_signature_2026_12_30.py`.
 
 ---
 

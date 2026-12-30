@@ -918,6 +918,38 @@ const EVENT_PHOTO_UPCOMING = [];
     .pastor-tab-sub { color: #64748b; }
     .pastor-tab[aria-selected="true"] .pastor-tab-sub { color: #E3EFFB; }
 
+    /* ===================== 담임목사님 사진 슬라이드쇼 (2026-12-30) ===================== */
+    /* 두 레이어(#pastorMainImg / #pastorMainImgNext)를 겹쳐 두고 opacity .7s 크로스페이드,
+       보이는 사진은 4.4초 동안 1.0 → 1.03으로 아주 은은하게 다가옵니다. */
+    .pastor-stage { position: relative; width: 100%; height: 100%; }
+    .pastor-slide {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      opacity: 0; transform: scale(1.0);
+      transition: opacity .7s ease-in-out, transform 4.4s linear;
+      will-change: opacity, transform;
+      pointer-events: none;
+    }
+    .pastor-slide.is-active { opacity: 1; transform: scale(1.03); }
+    .pastor-dot {
+      position: relative; width: .75rem; height: .75rem; padding: 0;
+      border: 0; background: transparent; cursor: pointer;
+    }
+    .pastor-dot::after {
+      content: ""; position: absolute; left: 50%; top: 50%;
+      width: .4rem; height: .4rem; border-radius: 9999px;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, .5);
+      transition: width .35s ease, background-color .35s ease;
+    }
+    .pastor-dot.is-active::after { width: 1.2rem; background: #F4B223; }
+    .pastor-dot:focus-visible { outline: 2px solid #F4B223; outline-offset: 2px; border-radius: 9999px; }
+    @media (prefers-reduced-motion: reduce) {
+      .pastor-slide { transition: none; transform: none; }
+      .pastor-slide.is-active { transform: none; }
+      .pastor-dot::after { transition: none; }
+    }
+
     /* ===================== 모바일 전체메뉴 아코디언 ===================== */
     .mob-group-panel {
       max-height: 0; opacity: 0; overflow: hidden;
@@ -2131,47 +2163,63 @@ const EVENT_PHOTO_UPCOMING = [];
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-              <div class="lg:col-span-4 space-y-2.5">
-                <div onclick="openPastorLightbox()" role="button" tabindex="0" aria-label="담임 이상문 목사 사진 크게 보기" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPastorLightbox();}" class="group relative aspect-[4/4.05] rounded-2xl overflow-hidden bg-duranno-50 border-2 border-duranno-200 shadow-md cursor-pointer">
-                  <img
-                    id="pastorMainImg"
-                    src="assets/pastor-01-main.jpg"
-                    alt="두란노교회 담임 이상문 목사"
-                    class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-300"
-                    onload="this.classList.remove('hidden'); document.getElementById('pastorImgFallback').classList.add('hidden');"
-                    onerror="this.classList.add('hidden'); document.getElementById('pastorImgFallback').classList.remove('hidden');"
-                  />
-                  <div id="pastorImgFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-5 text-center bg-gradient-to-b from-duranno-50 to-duranno-100">
+              <div id="pastorPhotoCol" class="lg:col-span-5">
+                <div class="max-w-md sm:max-w-lg lg:max-w-none mx-auto space-y-2.5">
+                <div id="pastorPhotoBox" onclick="openPastorLightbox()" role="button" tabindex="0" aria-label="담임 이상문 목사 사진 크게 보기" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openPastorLightbox();}" class="group relative aspect-[4/4.5] rounded-2xl overflow-hidden bg-duranno-50 border-2 border-duranno-200 shadow-md cursor-pointer">
+                  <div id="pastorSlideStage" class="pastor-stage">
+                    <img
+                      id="pastorMainImg"
+                      src="assets/pastor-01-main.jpg"
+                      alt="두란노교회 담임 이상문 목사"
+                      class="pastor-slide is-active"
+                      onload="this.classList.remove('hidden'); var f=document.getElementById('pastorImgFallback'); if(f)f.classList.add('hidden');"
+                      onerror="this.classList.add('hidden'); var f=document.getElementById('pastorImgFallback'); if(f)f.classList.remove('hidden');"
+                    />
+                    <img
+                      id="pastorMainImgNext"
+                      alt=""
+                      aria-hidden="true"
+                      class="pastor-slide"
+                      onerror="this.classList.add('hidden'); var f=document.getElementById('pastorImgFallback'); if(f)f.classList.remove('hidden');"
+                    />
+                  </div>
+                  <div id="pastorImgFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-gradient-to-b from-duranno-50 to-duranno-100">
                     <div class="w-16 h-16 rounded-full bg-duranno-600 text-white flex items-center justify-center text-2xl font-black mb-3 shadow-sm">이</div>
                     <p class="font-display font-black text-duranno-800 text-base">담임 이상문 목사</p>
                     <p id="pastorFallbackFilename" class="text-sm text-duranno-600 font-bold mt-1 break-all">assets/pastor-01-main.jpg</p>
                     <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">같은 폴더에 사진 파일을 두시면<br>자동으로 표시됩니다</p>
                   </div>
-                  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-duranno-950/85 via-duranno-950/45 to-transparent p-3.5 text-white">
-                    <p id="pastorPhotoTitle" class="text-sm font-extrabold">담임 이상문 목사 공식 프로필</p>
-                    <p id="pastorPhotoCaption" class="text-sm text-duranno-100">두란노교회 담임 · 예수교대한성결교회</p>
+                  <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-duranno-950/85 via-duranno-950/45 to-transparent p-3.5 text-white">
+                    <div class="flex items-end justify-between gap-2">
+                      <div class="min-w-0">
+                        <p id="pastorPhotoTitle" class="text-sm font-extrabold">담임 이상문 목사 공식 프로필</p>
+                        <p id="pastorPhotoCaption" class="text-sm text-duranno-100">두란노교회 담임 · 예수교대한성결교회</p>
+                      </div>
+                      <div id="pastorSlideDots" class="pointer-events-auto flex items-center gap-0.5 pb-0.5 shrink-0" role="group" aria-label="담임목사님 사진 선택"></div>
+                    </div>
                   </div>
                 </div>
 
                 <div id="pastorThumbsGrid" class="grid grid-cols-4 gap-2"></div>
+                </div>
               </div>
 
-              <div class="lg:col-span-8 space-y-4">
+              <div class="lg:col-span-7 space-y-4">
                 <div class="bg-duranno-50 rounded-2xl p-5 border border-duranno-100">
                   <p class="text-sm sm:text-base font-extrabold text-duranno-600 mb-2.5">✦ 학력 및 교단·교계 섬김</p>
-                  <ul class="md:columns-2 md:gap-x-8 space-y-1 text-sm sm:text-[15px] text-slate-700 leading-relaxed break-keep">
-                    <li class="break-inside-avoid">• 성결대학교 및 동 대학원 졸업</li>
-                    <li class="break-inside-avoid">• 한영대학교 대학원 졸업</li>
-                    <li class="break-inside-avoid">• 연세대학교 연합신학대학원 졸업</li>
-                    <li class="break-inside-avoid">• 총회성결교신학교 이사장(전)</li>
-                    <li class="break-inside-avoid">• 예성 부흥사회 총재(19대/20대/27대)(현)</li>
-                    <li class="break-inside-avoid">• 아프리카 가나신학대학교 이사(현)</li>
-                    <li class="break-inside-avoid">• 예성총회 전 총회장(100회기), 105회기 부총회장(현)</li>
-                    <li class="break-inside-avoid">• 한교총 공동대표회장 및 법인이사(전)</li>
-                    <li class="break-inside-avoid">• 2022 한국교회 부활절 연합예배 대회장</li>
-                    <li class="break-inside-avoid">• 김포시 기독교연합회 대표회장(현), 다리연 대표(현)</li>
-                    <li class="break-inside-avoid">• (사)민족복음화운동본부 대표회장(현) / <span class="whitespace-nowrap">성목협 회장(현)</span></li>
-                    <li class="break-inside-avoid">• CTS 내가매일기쁘게 / C채널 회복플러스 출연</li>
+                  <ul class="space-y-1.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed break-keep">
+                    <li>• 성결대학교 및 동 대학원 졸업</li>
+                    <li>• 한영대학교 대학원 졸업</li>
+                    <li>• 연세대학교 연합신학대학원 졸업</li>
+                    <li>• 총회성결교신학교 이사장(전)</li>
+                    <li>• 예성 부흥사회 총재(19대/20대/27대)(현)</li>
+                    <li>• 아프리카 가나신학대학교 이사(현)</li>
+                    <li>• 예성총회 전 총회장(100회기), 105회기 부총회장(현)</li>
+                    <li>• 한교총 공동대표회장 및 법인이사(전)</li>
+                    <li>• 2022 한국교회 부활절 연합예배 대회장</li>
+                    <li>• 김포시 기독교연합회 대표회장(현), 다리연 대표(현)</li>
+                    <li>• (사)민족복음화운동본부 대표회장(현) / <span class="whitespace-nowrap">성목협 회장(현)</span></li>
+                    <li>• CTS 내가매일기쁘게 / C채널 회복플러스 출연</li>
                   </ul>
                 </div>
 
@@ -2195,6 +2243,61 @@ const EVENT_PHOTO_UPCOMING = [];
                 </div>
               </div>
             </div>
+
+            <!-- 담임목사 인사말 · 목회 비전 (2026-12-30 추가) -->
+            <section id="pastor-greeting" class="mt-7 pt-7 border-t border-duranno-100 scroll-mt-28 lg:scroll-mt-40" aria-labelledby="pastorGreetingTitle">
+              <div class="bg-duranno-50 rounded-2xl p-5 sm:p-7 border border-duranno-100">
+                <div class="flex items-start gap-2.5">
+                  <span class="text-star-orange text-base leading-none mt-1.5" aria-hidden="true">✦</span>
+                  <div class="min-w-0">
+                    <h2 id="pastorGreetingTitle" class="font-display text-xl sm:text-2xl font-black text-duranno-800 break-keep">담임목사 인사말 · 목회 비전</h2>
+                    <p class="mt-2 text-base sm:text-lg font-bold text-duranno-700 leading-relaxed break-keep">할렐루야! 두란노교회를 찾아주신 여러분을 주님의 이름으로 진심으로 환영합니다.</p>
+                  </div>
+                </div>
+
+                <div class="mt-4 space-y-3 text-[15px] sm:text-base text-slate-700 leading-[1.85] break-keep">
+                  <p>인생의 방황은 주님을 만나면 해결되고, 신앙의 방황은 두란노교회에 오시면 해결됩니다.</p>
+                  <p>1995년 서울 강서구에서 첫 발걸음을 뗀 두란노교회는 한 영혼을 잊지 않으시고 기억하시는 하나님(창 8:1)을 붙들고, 18년의 기도와 성령의 역사 속에서 여기까지 걸어왔습니다. 2019년에는 더 많은 가정과 아이들을 품기 위해 김포 운양예배당을 세워, 지금도 서울과 김포에서 사도행전 19장의 두란노 서원처럼 말씀의 역사·기도의 능력·찬양의 기쁨이 살아 있는 교회를 세워 가고 있습니다.</p>
+                </div>
+
+                <blockquote class="mt-5 space-y-2 border-l-4 border-star-orange bg-white rounded-r-xl px-4 py-4 sm:px-5 text-[15px] sm:text-base font-semibold text-duranno-800 leading-relaxed break-keep">
+                  <p>“복음과 사명은 바뀌지 않아야 하지만, 복음을 전하는 방법은 시대에 맞게 과감히 바꿔야 합니다.”</p>
+                  <p>“교회가 건물을 남기지 않고 사람을 남기려면 다음 세대에 아낌없이 투자해야 합니다.”</p>
+                </blockquote>
+
+                <h3 class="mt-6 mb-3 font-display text-lg sm:text-xl font-black text-duranno-800 break-keep">우리 두란노교회가 꿈꾸는 비전</h3>
+                <ol class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <li class="bg-white rounded-xl border border-duranno-100 p-4 shadow-sm">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-duranno-600 text-white text-sm font-black mb-2" aria-hidden="true">1</span>
+                    <p class="font-display text-base sm:text-lg font-black text-duranno-800 break-keep">사도행전을 이어가는 교회</p>
+                    <p class="mt-1.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed break-keep">날마다 말씀과 성령의 능력을 경험하고, 배운 말씀을 삶으로 살아내는 교회</p>
+                  </li>
+                  <li class="bg-white rounded-xl border border-duranno-100 p-4 shadow-sm">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-duranno-600 text-white text-sm font-black mb-2" aria-hidden="true">2</span>
+                    <p class="font-display text-base sm:text-lg font-black text-duranno-800 break-keep">다음 세대를 세우는 교회</p>
+                    <p class="mt-1.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed break-keep">낳는 것은 부모가 해도 돌보는 것은 교회가 함께하며, 어린이와 청소년·청년들이 믿음의 거목으로 자라가는 교회</p>
+                  </li>
+                  <li class="bg-white rounded-xl border border-duranno-100 p-4 shadow-sm">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-duranno-600 text-white text-sm font-black mb-2" aria-hidden="true">3</span>
+                    <p class="font-display text-base sm:text-lg font-black text-duranno-800 break-keep">지역을 품고 세상을 밝히는 교회</p>
+                    <p class="mt-1.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed break-keep">아이부터 어르신까지 돌봄이 필요한 이웃 곁을 지키고, 일만 비전(일만 성도·만방 선교의 꿈)을 향해 한 걸음씩 나아가는 교회</p>
+                  </li>
+                </ol>
+
+                <p class="mt-5 text-[15px] sm:text-base text-slate-700 leading-[1.85] break-keep">여러분의 걸음이 예배의 자리에서 회복으로 이어지고, 말씀과 기도로 다시 일어서는 축복이 있기를 소망합니다. 오늘도 하나님 앞에서(코람데오) 함께 걸어가기를 축복합니다.</p>
+
+                <div class="mt-5 flex items-center justify-end gap-2 sm:gap-3">
+                  <p class="font-bold text-duranno-800 text-[15px] sm:text-base whitespace-nowrap">두란노교회 담임목사 이상문</p>
+                  <img
+                    src="assets/pastor-signature.png"
+                    alt="담임목사 이상문 친필 서명"
+                    class="h-12 sm:h-14 w-auto object-contain shrink-0"
+                    loading="lazy"
+                    onerror="this.classList.add('hidden')"
+                  />
+                </div>
+              </div>
+            </section>
           </div>
         </div>
 
@@ -4526,6 +4629,8 @@ const EVENT_PHOTO_UPCOMING = [];
 
       /* 홈으로 돌아오면 슬라이드쇼를 이어서, 다른 페이지에서는 타이머를 멈춥니다. */
       syncHeroSlideshow(targetPage);
+      /* 담임목사님 사진 슬라이드쇼는 담임목사 탭이 화면에 보일 때만 돕니다. */
+      if (typeof syncPastorSlideshow === 'function') syncPastorSlideshow(true);
 
       /* 게시판은 이 화면에 처음 들어올 때 목록을 불러옵니다(첫 로드 전송량 절약). */
       if (targetPage === 'board' && typeof ensureBoardInit === 'function') ensureBoardInit();
@@ -4668,6 +4773,8 @@ const EVENT_PHOTO_UPCOMING = [];
         modal.classList.add('hidden');
         modal.classList.remove('flex', 'modal-enter', 'modal-leave');
         syncBodyScrollLock();
+        /* 사진 크게 보기를 닫으면 담임목사님 사진 자동 전환을 다시 시작합니다. */
+        if (modalId === 'photoLightboxModal' && typeof syncPastorSlideshow === 'function') syncPastorSlideshow(true);
       };
 
       /* 이미 닫히는 중이거나 애니메이션을 끈 설정이면 바로 숨깁니다. */
@@ -4958,17 +5065,137 @@ const EVENT_PHOTO_UPCOMING = [];
       openLightbox(data.photos, index, data.badge);
     }
 
-    function renderPastorPhotos() {
+    /* ==================== 담임목사님 사진 슬라이드쇼 (2026-12-30) ====================
+       - 4초마다 4장이 자동으로 순환합니다. 두 레이어(#pastorMainImg / #pastorMainImgNext)를
+         겹쳐 두고 opacity .7s 크로스페이드 + 아주 은은한 스케일(1.0→1.03, 4.4s)을 줍니다.
+       - 썸네일·도트 클릭 → 즉시 해당 사진으로 전환하고 타이머를 4초부터 다시 셉니다.
+       - 사진 영역 호버·키보드 포커스, 라이트박스가 열렸을 때, 담임목사 탭/페이지가 숨겨졌을 때,
+         브라우저 탭이 백그라운드일 때, '동작 줄이기' 설정일 때는 자동 전환을 멈춥니다.
+       - 전환이 끝나면 화면에 보이는 레이어가 늘 #pastorMainImg 가 되도록 id를 맞바꿉니다. */
+    const PASTOR_SLIDE_INTERVAL = 4000;
+    const PASTOR_SLIDE_SWAP_MS = 760;   /* 크로스페이드(.7s)가 끝난 뒤 레이어 정리 */
+    let pastorSlideTimer = null;
+    let pastorSlideSwapTimer = null;
+    let pastorSlideHoverPaused = false;
+
+    function getPastorPhotos() {
+      return MEDIA_CONFIG.pastorPhotos || [];
+    }
+
+    /* 화면에 보이는(활성) 레이어 한 장만 is-active 를 갖습니다. */
+    function getActivePastorSlideImg() {
+      const stage = document.getElementById('pastorSlideStage');
+      if (!stage) return null;
+      return stage.querySelector('.pastor-slide.is-active');
+    }
+
+    /* 사진을 못 불러왔을 때만 대체 카드(#pastorImgFallback)를 보여 줍니다(null 안전). */
+    function syncPastorFallback() {
+      const front = document.getElementById('pastorMainImg');
+      const fallback = document.getElementById('pastorImgFallback');
+      if (!front || !fallback) return;
+      if (front.complete && front.naturalWidth > 0) {
+        front.classList.remove('hidden');
+        fallback.classList.add('hidden');
+      } else if (front.complete && front.naturalWidth === 0) {
+        front.classList.add('hidden');
+        fallback.classList.remove('hidden');
+      }
+    }
+
+    /* 크로스페이드가 끝난 레이어를 정리하고, 보이는 레이어에 #pastorMainImg id를 돌려줍니다. */
+    function settlePastorSlideLayers() {
+      const stage = document.getElementById('pastorSlideStage');
+      if (!stage) return;
+      const layers = Array.from(stage.querySelectorAll('.pastor-slide'));
+      const active = layers.find(el => el.classList.contains('is-active'));
+      layers.forEach(el => {
+        if (el === active) return;
+        el.classList.remove('is-active');
+        el.setAttribute('aria-hidden', 'true');
+      });
+      if (!active) return;
+      const other = layers.find(el => el !== active);
+      active.removeAttribute('aria-hidden');
+      if (other && other.id !== 'pastorMainImgNext') other.id = 'pastorMainImgNext';
+      if (active.id !== 'pastorMainImg') active.id = 'pastorMainImg';
+      syncPastorFallback();
+    }
+
+    function swapPastorSlideTo(item) {
+      const stage = document.getElementById('pastorSlideStage');
+      if (!stage) return;
+      const layers = Array.from(stage.querySelectorAll('.pastor-slide'));
+      if (layers.length < 2) {
+        const only = document.getElementById('pastorMainImg');
+        if (only) { only.src = item.src; only.alt = item.title || '담임 이상문 목사'; }
+        return;
+      }
+      const current = layers.find(el => el.classList.contains('is-active')) || layers.find(el => el.id === 'pastorMainImg');
+      const incoming = layers.find(el => el !== current);
+      if (!current || !incoming) return;
+      if (pastorSlideSwapTimer) { window.clearTimeout(pastorSlideSwapTimer); pastorSlideSwapTimer = null; }
+      incoming.classList.remove('hidden', 'is-active');
+      incoming.setAttribute('aria-hidden', 'true');
+      incoming.src = item.src;
+      incoming.alt = item.title || '담임 이상문 목사';
+      void incoming.offsetWidth;               /* opacity 0 → 1 전환이 처음부터 보이도록 강제 리플로우 */
+      incoming.classList.add('is-active');
+      incoming.removeAttribute('aria-hidden');
+      current.classList.remove('is-active');
+      current.setAttribute('aria-hidden', 'true');
+      if (prefersReducedMotion()) { settlePastorSlideLayers(); return; }
+      pastorSlideSwapTimer = window.setTimeout(() => { pastorSlideSwapTimer = null; settlePastorSlideLayers(); }, PASTOR_SLIDE_SWAP_MS);
+    }
+
+    function updatePastorPhotoMeta(idx) {
+      const photos = getPastorPhotos();
+      const item = photos[idx];
+      if (!item) return;
+      const titleEl = document.getElementById('pastorPhotoTitle');
+      const captionEl = document.getElementById('pastorPhotoCaption');
+      const fallbackName = document.getElementById('pastorFallbackFilename');
+      if (titleEl) titleEl.textContent = item.title;
+      if (captionEl) captionEl.textContent = item.caption;
+      if (fallbackName) fallbackName.textContent = item.src;
+
       const thumbsGrid = document.getElementById('pastorThumbsGrid');
-      const photos = MEDIA_CONFIG.pastorPhotos || [];
+      if (thumbsGrid) {
+        Array.from(thumbsGrid.children).forEach((btn, i) => {
+          const on = i === idx;
+          btn.classList.toggle('border-star-orange', on);
+          btn.classList.toggle('ring-2', on);
+          btn.classList.toggle('ring-star-gold/40', on);
+          btn.classList.toggle('border-duranno-200', !on);
+          btn.classList.toggle('opacity-75', !on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+
+      const dotsEl = document.getElementById('pastorSlideDots');
+      if (dotsEl) {
+        Array.from(dotsEl.children).forEach((dot, i) => {
+          const on = i === idx;
+          dot.classList.toggle('is-active', on);
+          if (on) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
+        });
+      }
+
+      const stage = document.getElementById('pastorSlideStage');
+      if (stage) stage.dataset.slideIndex = String(idx);
+    }
+
+    function renderPastorPhotos() {
+      const photos = getPastorPhotos();
       if (!photos.length) return;
 
-      selectPastorPhoto(currentPastorPhotoIdx);
-
+      const thumbsGrid = document.getElementById('pastorThumbsGrid');
       if (thumbsGrid) {
         thumbsGrid.innerHTML = photos.map((p, idx) => `
           <button
             type="button"
+            aria-label="${idx + 1}번째 사진 보기: ${escapeHtml(p.title)}"
+            aria-pressed="${idx === currentPastorPhotoIdx ? 'true' : 'false'}"
             onclick="selectPastorPhoto(${idx})"
             class="relative aspect-square rounded-xl overflow-hidden border-2 transition ${idx === currentPastorPhotoIdx ? 'border-star-orange ring-2 ring-star-gold/40' : 'border-duranno-200 opacity-75 hover:opacity-100'}"
           >
@@ -4977,45 +5204,121 @@ const EVENT_PHOTO_UPCOMING = [];
           </button>
         `).join('');
       }
+
+      const dotsEl = document.getElementById('pastorSlideDots');
+      if (dotsEl) {
+        dotsEl.innerHTML = photos.map((p, idx) => `
+          <button type="button" class="pastor-dot" aria-label="${idx + 1}번째 사진 보기: ${escapeHtml(p.title)}" onclick="event.stopPropagation(); selectPastorPhoto(${idx})"></button>
+        `).join('');
+      }
+
+      /* 첫 화면은 #pastorMainImg 에 이미 첫 사진이 들어 있으므로 표시만 맞춥니다. */
+      const front = document.getElementById('pastorMainImg');
+      if (front && currentPastorPhotoIdx === 0 && photos[0]) front.src = photos[0].src;
+      updatePastorPhotoMeta(currentPastorPhotoIdx);
+      syncPastorFallback();
+
+      /* 전환을 부드럽게 하려고 4장을 미리 받아 둡니다(썸네일이 이미 쓰고 있어 캐시에 있음). */
+      photos.forEach(p => { const pre = new Image(); pre.src = p.src; });
+
+      syncPastorSlideshow(true);
     }
 
     function selectPastorPhoto(idx) {
-      const photos = MEDIA_CONFIG.pastorPhotos || [];
+      const photos = getPastorPhotos();
       const item = photos[idx];
       if (!item) return;
+      const changed = idx !== currentPastorPhotoIdx;
       currentPastorPhotoIdx = idx;
+      updatePastorPhotoMeta(idx);
+      if (changed) swapPastorSlideTo(item);
 
-      const mainImg = document.getElementById('pastorMainImg');
       const fallback = document.getElementById('pastorImgFallback');
-      const fallbackName = document.getElementById('pastorFallbackFilename');
-      const titleEl = document.getElementById('pastorPhotoTitle');
-      const captionEl = document.getElementById('pastorPhotoCaption');
+      if (fallback) fallback.classList.add('hidden');
+      const active = getActivePastorSlideImg();
+      if (active) active.classList.remove('hidden');
+      window.setTimeout(syncPastorFallback, 0);
 
-      if (fallbackName) fallbackName.textContent = item.src;
-      if (titleEl) titleEl.textContent = item.title;
-      if (captionEl) captionEl.textContent = item.caption;
-      if (mainImg && fallback) {
-        fallback.classList.add('hidden');
-        mainImg.classList.remove('hidden');
-        mainImg.src = item.src;
-      }
+      /* 썸네일·도트 클릭이면 타이머를 4초부터 다시 셉니다. */
+      syncPastorSlideshow(true);
+    }
 
-      const thumbsGrid = document.getElementById('pastorThumbsGrid');
-      if (thumbsGrid) {
-        Array.from(thumbsGrid.children).forEach((btn, i) => {
-          if (i === idx) {
-            btn.classList.add('border-star-orange', 'ring-2', 'ring-star-gold/40');
-            btn.classList.remove('border-duranno-200', 'opacity-75');
-          } else {
-            btn.classList.remove('border-star-orange', 'ring-2', 'ring-star-gold/40');
-            btn.classList.add('border-duranno-200', 'opacity-75');
-          }
-        });
+    /* ----- 자동 재생 가능 여부 ----- */
+    function isPastorSlideshowScreenVisible() {
+      const page = document.getElementById('page-pastor');
+      if (!page || page.classList.contains('hidden')) return false;
+      const panel = document.getElementById('pastorPanel-senior');
+      if (!panel || panel.classList.contains('hidden')) return false;
+      const lb = document.getElementById('photoLightboxModal');
+      if (lb && !lb.classList.contains('hidden')) return false;
+      return true;
+    }
+
+    function isPastorSlideFocusPaused() {
+      const col = document.getElementById('pastorPhotoCol');
+      const active = document.activeElement;
+      if (!col || !active || active === document.body) return false;
+      if (!col.contains(active)) return false;
+      try {
+        if (typeof active.matches === 'function' && active.matches(':focus-visible')) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    function canPlayPastorSlideshow() {
+      if (prefersReducedMotion()) return false;   /* '동작 줄이기' 설정이면 자동 전환을 하지 않음 */
+      if (document.hidden) return false;          /* 브라우저 탭이 백그라운드 */
+      if (pastorSlideHoverPaused) return false;   /* 마우스 호버 */
+      if (isPastorSlideFocusPaused()) return false;
+      if (!isPastorSlideshowScreenVisible()) return false;
+      return getPastorPhotos().length > 1;
+    }
+
+    function stopPastorSlideshow() {
+      if (pastorSlideTimer !== null) {
+        window.clearTimeout(pastorSlideTimer);
+        pastorSlideTimer = null;
       }
     }
 
+    /* reset=true 면 남은 시간과 상관없이 4초를 새로 셉니다. */
+    function syncPastorSlideshow(reset) {
+      if (!canPlayPastorSlideshow()) { stopPastorSlideshow(); return; }
+      if (pastorSlideTimer !== null) {
+        if (!reset) return;
+        window.clearTimeout(pastorSlideTimer);
+        pastorSlideTimer = null;
+      }
+      pastorSlideTimer = window.setTimeout(() => {
+        pastorSlideTimer = null;
+        if (!canPlayPastorSlideshow()) return;
+        const photos = getPastorPhotos();
+        if (photos.length < 2) return;
+        const next = (currentPastorPhotoIdx + 1) % photos.length;
+        selectPastorPhoto(next);   /* selectPastorPhoto 안에서 다음 4초 타이머가 걸립니다. */
+      }, PASTOR_SLIDE_INTERVAL);
+    }
+
+    function initPastorSlideshow() {
+      const col = document.getElementById('pastorPhotoCol');
+      if (!col) return;
+      col.addEventListener('pointerenter', (ev) => {
+        if (ev.pointerType === 'touch') return;
+        pastorSlideHoverPaused = true;
+        syncPastorSlideshow(false);
+      });
+      col.addEventListener('pointerleave', (ev) => {
+        if (ev.pointerType === 'touch') return;
+        pastorSlideHoverPaused = false;
+        syncPastorSlideshow(true);
+      });
+      col.addEventListener('focusin', () => syncPastorSlideshow(false));
+      col.addEventListener('focusout', () => { window.setTimeout(() => syncPastorSlideshow(false), 0); });
+      syncPastorSlideshow(true);
+    }
+
     function openPastorLightbox() {
-      const photos = MEDIA_CONFIG.pastorPhotos || [];
+      const photos = getPastorPhotos();
       if (!photos.length) return;
       openLightbox(photos, currentPastorPhotoIdx, '✦ 담임 이상문 목사');
     }
@@ -5034,12 +5337,15 @@ const EVENT_PHOTO_UPCOMING = [];
         if (btn) btn.setAttribute('aria-selected', isOn ? 'true' : 'false');
         if (panel) panel.classList.toggle('hidden', !isOn);
       });
+      if (typeof syncPastorSlideshow === 'function') syncPastorSlideshow(true);
     }
 
     function openLightbox(items, index, badge) {
       lightboxState = { items, index, badge };
       updateLightboxView();
       openModal('photoLightboxModal');
+      /* 사진 크게 보기가 열려 있는 동안에는 담임목사님 사진 자동 전환을 잠시 멈춥니다. */
+      if (typeof syncPastorSlideshow === 'function') syncPastorSlideshow(false);
     }
 
     function stepLightbox(delta) {
@@ -5748,6 +6054,7 @@ const EVENT_PHOTO_UPCOMING = [];
         switchGalleryCampus('unyang');
         renderPastorPhotos();
         switchPastorTab('senior');
+        initPastorSlideshow();
         switchCampusTab('banghwa');
         renderPosters();
         renderNewsSection();
@@ -7184,11 +7491,13 @@ const EVENT_PHOTO_UPCOMING = [];
         stopWorshipLiveWatch();
         stopWorshipLivePolling();
         stopHeroSlideshow();
+        if (typeof stopPastorSlideshow === 'function') stopPastorSlideshow();
         return;
       }
       startWorshipLiveWatch();
       checkWorshipLiveSlot();
       if (currentPage === 'home') startHeroSlideshow();
+      if (typeof syncPastorSlideshow === 'function') syncPastorSlideshow(false);
     });
 
     document.addEventListener('DOMContentLoaded', () => {
