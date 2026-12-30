@@ -909,6 +909,15 @@ const EVENT_PHOTO_UPCOMING = [];
     #desktopNav .nav-item:last-child > .nav-drop { left: auto; right: 0; }
     .nav-item.is-open .nav-chevron { transform: rotate(180deg); }
 
+    /* ===================== 담임목사 · 섬기는 분들 2탭 ===================== */
+    .pastor-tab { background: #F2F7FC; color: #074275; }
+    .pastor-tab:hover { background: #E3EFFB; }
+    .pastor-tab[aria-selected="true"] { background: #0B5FA5; color: #ffffff; box-shadow: 0 1px 2px rgba(3, 30, 56, .18); }
+    .pastor-tab[aria-selected="true"]:hover { background: #0B5FA5; }
+    .pastor-tab:focus-visible { outline: 2px solid #F4B223; outline-offset: 2px; }
+    .pastor-tab-sub { color: #64748b; }
+    .pastor-tab[aria-selected="true"] .pastor-tab-sub { color: #E3EFFB; }
+
     /* ===================== 모바일 전체메뉴 아코디언 ===================== */
     .mob-group-panel {
       max-height: 0; opacity: 0; overflow: hidden;
@@ -1135,24 +1144,26 @@ const EVENT_PHOTO_UPCOMING = [];
           </button>
           <div id="navDrop-pastor" class="nav-drop" role="menu" aria-label="담임목사·섬기는분들 하위 메뉴">
             <div class="nav-drop-panel">
-              <button type="button" role="menuitem" class="nav-drop-link" onclick="navGo('pastor','pastor-main')">
+              <p class="px-3 pt-1.5 pb-0.5 text-sm font-extrabold tracking-wide text-duranno-600" aria-hidden="true">✦ 담임목사 탭</p>
+              <button type="button" role="menuitem" class="nav-drop-link" onclick="navGo('pastor','pastor-main',{pastorTab:'senior'})">
                 <span class="nav-drop-mark" aria-hidden="true"><span class="text-star-orange">✦</span></span>
                 <span class="min-w-0">
                   <span class="block font-extrabold text-duranno-800 leading-snug">담임 이상문 목사</span>
                   <span class="block text-sm font-medium text-slate-500 leading-snug">학력 · 교단·교계 섬김</span>
                 </span>
               </button>
-              <button type="button" role="menuitem" class="nav-drop-link" onclick="navGo('pastor','pastor-tv')">
+              <button type="button" role="menuitem" class="nav-drop-link" onclick="navGo('pastor','pastor-tv',{pastorTab:'senior'})">
                 <span class="nav-drop-mark" aria-hidden="true"><span class="text-star-orange">✦</span></span>
                 <span class="min-w-0">
                   <span class="block font-extrabold text-duranno-800 leading-snug">TV 설교 방송</span>
                   <span class="block text-sm font-medium text-slate-500 leading-snug">CBS · CTS · C채널 방송 안내</span>
                 </span>
               </button>
-              <button type="button" role="menuitem" class="nav-drop-link" onclick="navGo('pastor','pastor-staff')">
+              <p class="px-3 pt-2 pb-0.5 mt-1 border-t border-duranno-100 text-sm font-extrabold tracking-wide text-duranno-600" aria-hidden="true">✦ 섬기는 분들 탭</p>
+              <button type="button" role="menuitem" class="nav-drop-link" onclick="navGo('pastor','pastor-staff',{pastorTab:'staff'})">
                 <span class="nav-drop-mark" aria-hidden="true"><span class="text-star-orange">✦</span></span>
                 <span class="min-w-0">
-                  <span class="block font-extrabold text-duranno-800 leading-snug">교역자·섬기는 분들</span>
+                  <span class="block font-extrabold text-duranno-800 leading-snug">섬기는 분들</span>
                   <span class="block text-sm font-medium text-slate-500 leading-snug">부목사 · 전도사 · 장로 · 사역자</span>
                 </span>
               </button>
@@ -1416,16 +1427,18 @@ const EVENT_PHOTO_UPCOMING = [];
           </button>
           <div id="mobPanel-pastor" class="mob-group-panel">
             <div class="pt-1.5 pl-2 pr-1 pb-1 space-y-1.5">
-            <button type="button" onclick="navGo('pastor','pastor-main')" class="w-full text-left px-3.5 py-2.5 rounded-lg bg-white hover:bg-duranno-50 text-slate-700 border border-duranno-100">
+            <span class="block px-1.5 pt-0.5 text-sm font-extrabold tracking-wide text-duranno-600">✦ 담임목사 탭</span>
+            <button type="button" onclick="navGo('pastor','pastor-main',{pastorTab:'senior'})" class="w-full text-left px-3.5 py-2.5 rounded-lg bg-white hover:bg-duranno-50 text-slate-700 border border-duranno-100">
               <span class="font-extrabold text-duranno-800">· 담임 이상문 목사</span>
               <span class="block text-sm font-medium text-slate-500">학력 · 교단·교계 섬김</span>
             </button>
-            <button type="button" onclick="navGo('pastor','pastor-tv')" class="w-full text-left px-3.5 py-2.5 rounded-lg bg-white hover:bg-duranno-50 text-slate-700 border border-duranno-100">
+            <button type="button" onclick="navGo('pastor','pastor-tv',{pastorTab:'senior'})" class="w-full text-left px-3.5 py-2.5 rounded-lg bg-white hover:bg-duranno-50 text-slate-700 border border-duranno-100">
               <span class="font-extrabold text-duranno-800">· TV 설교 방송</span>
               <span class="block text-sm font-medium text-slate-500">CBS · CTS · C채널 방송 안내</span>
             </button>
-            <button type="button" onclick="navGo('pastor','pastor-staff')" class="w-full text-left px-3.5 py-2.5 rounded-lg bg-white hover:bg-duranno-50 text-slate-700 border border-duranno-100">
-              <span class="font-extrabold text-duranno-800">· 교역자·섬기는 분들</span>
+            <span class="block px-1.5 pt-2 mt-1 border-t border-duranno-100 text-sm font-extrabold tracking-wide text-duranno-600">✦ 섬기는 분들 탭</span>
+            <button type="button" onclick="navGo('pastor','pastor-staff',{pastorTab:'staff'})" class="w-full text-left px-3.5 py-2.5 rounded-lg bg-white hover:bg-duranno-50 text-slate-700 border border-duranno-100">
+              <span class="font-extrabold text-duranno-800">· 섬기는 분들</span>
               <span class="block text-sm font-medium text-slate-500">부목사 · 전도사 · 장로 · 사역자</span>
             </button>
             </div>
@@ -2083,24 +2096,43 @@ const EVENT_PHOTO_UPCOMING = [];
     </section>
 
     <!-- ===================================================================
-         [PAGE 3] 담임목사 · 섬기는 분들 (PASTOR & STAFF)
+         [PAGE 3] 담임목사 · 섬기는 분들 (PASTOR & STAFF) — 2탭 분리 시안
+         탭 1: 담임목사(이상문 목사) · 탭 2: 섬기는 분들(부목사·전도사·장로·사역자)
          =================================================================== -->
-    <section id="page-pastor" class="page-view hidden py-10 md:py-14">
+    <section id="page-pastor" class="page-view hidden py-4">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-9 border border-duranno-100 shadow-sm">
-            <span class="inline-flex items-center gap-1 text-sm font-extrabold tracking-widest uppercase text-duranno-600">
-              <span class="text-star-orange">✦</span> SENIOR PASTOR
-            </span>
-            <div class="flex flex-wrap items-baseline gap-3 mt-1 mb-6">
-              <h1 class="font-display text-2xl sm:text-3xl font-black text-duranno-800">담임 이상문 목사</h1>
-              <span class="text-sm font-semibold text-slate-500">두란노교회 · 예수교대한성결교회</span>
+
+        <!-- 탭 전환 바: 담임목사 / 섬기는 분들 -->
+        <div class="flex justify-center mb-4">
+          <div class="w-full max-w-3xl grid grid-cols-2 gap-2 p-2 rounded-3xl bg-white border border-duranno-100 shadow-sm" role="tablist" aria-label="담임목사 · 섬기는 분들">
+            <button type="button" id="pastorTab-senior" role="tab" aria-selected="true" aria-controls="pastorPanel-senior" onclick="switchPastorTab('senior')" class="pastor-tab flex flex-col items-center justify-center px-4 py-2.5 rounded-2xl transition">
+              <span class="font-display text-lg sm:text-xl font-black leading-snug">담임목사</span>
+              <span class="pastor-tab-sub hidden sm:block text-sm font-bold leading-snug">이상문 목사</span>
+            </button>
+            <button type="button" id="pastorTab-staff" role="tab" aria-selected="false" aria-controls="pastorPanel-staff" onclick="switchPastorTab('staff')" class="pastor-tab flex flex-col items-center justify-center px-4 py-2.5 rounded-2xl transition">
+              <span class="font-display text-lg sm:text-xl font-black leading-snug">섬기는 분들</span>
+              <span class="pastor-tab-sub hidden sm:block text-sm font-bold leading-snug">부목사 · 전도사 · 사역자</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 탭 1: 담임목사 -->
+        <div id="pastorPanel-senior" role="tabpanel" aria-labelledby="pastorTab-senior">
+          <span id="pastor-main" class="block scroll-mt-28 lg:scroll-mt-40"></span>
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-duranno-100 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 pb-3.5 mb-4 border-b border-duranno-100">
+              <div>
+                <span class="inline-flex items-center gap-1 text-sm font-extrabold tracking-widest uppercase text-duranno-600">
+                  <span class="text-star-orange">✦</span> SENIOR PASTOR
+                </span>
+                <h1 class="font-display text-2xl sm:text-3xl font-black text-duranno-800 mt-0.5">담임 이상문 목사</h1>
+              </div>
+              <span class="text-sm sm:text-base font-semibold text-slate-500">두란노교회 · 예수교대한성결교회</span>
             </div>
 
-            <span id="pastor-main" class="block scroll-mt-28 lg:scroll-mt-40"></span>
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mb-6">
-              <div class="md:col-span-5 space-y-2.5">
-                <div onclick="openPastorLightbox()" role="button" tabindex="0" aria-label="담임 이상문 목사 사진 크게 보기" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPastorLightbox();}" class="group relative aspect-[4/4.4] rounded-2xl overflow-hidden bg-duranno-50 border-2 border-duranno-200 shadow-md cursor-pointer">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+              <div class="lg:col-span-4 space-y-2.5">
+                <div onclick="openPastorLightbox()" role="button" tabindex="0" aria-label="담임 이상문 목사 사진 크게 보기" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPastorLightbox();}" class="group relative aspect-[4/4.05] rounded-2xl overflow-hidden bg-duranno-50 border-2 border-duranno-200 shadow-md cursor-pointer">
                   <img
                     id="pastorMainImg"
                     src="assets/pastor-01-main.jpg"
@@ -2121,80 +2153,193 @@ const EVENT_PHOTO_UPCOMING = [];
                   </div>
                 </div>
 
-                <div id="pastorThumbsGrid" class="grid grid-cols-3 gap-2"></div>
+                <div id="pastorThumbsGrid" class="grid grid-cols-4 gap-2"></div>
               </div>
 
-              <div class="md:col-span-7 space-y-4 text-sm text-slate-700">
-                <div class="bg-duranno-50 rounded-2xl p-4 border border-duranno-100">
-                  <p class="text-sm font-extrabold text-duranno-600 mb-2">✦ 학력 및 교단·교계 섬김</p>
-                  <ul class="space-y-1.5 leading-relaxed">
-                    <li>• 성결대학교 및 동 대학원 졸업</li>
-                    <li>• 한영대학교 대학원 졸업</li>
-                    <li>• 연세대학교 연합신학대학원 졸업</li>
-                    <li>• 총회성결교신학교 이사장(전)</li>
-                    <li>• 예성 부흥사회 총재(19대/20대/27대)(현)</li>
-                    <li>• 아프리카 가나신학대학교 이사(현)</li>
-                    <li>• 예성총회 전 총회장(100회기), 105회기 부총회장(현)</li>
-                    <li>• 한교총 공동대표회장 및 법인이사(전)</li>
-                    <li>• 2022 한국교회 부활절 연합예배 대회장</li>
-                    <li>• 김포시 기독교연합회 대표회장(현), 다리연 대표(현)</li>
-                    <li>• (사)민족복음화운동본부 대표회장(현) / 성목협 회장(현)</li>
-                    <li>• CTS 내가매일기쁘게 / C채널 회복플러스 출연</li>
+              <div class="lg:col-span-8 space-y-4">
+                <div class="bg-duranno-50 rounded-2xl p-5 border border-duranno-100">
+                  <p class="text-sm sm:text-base font-extrabold text-duranno-600 mb-2.5">✦ 학력 및 교단·교계 섬김</p>
+                  <ul class="md:columns-2 md:gap-x-8 space-y-1 text-sm sm:text-[15px] text-slate-700 leading-relaxed break-keep">
+                    <li class="break-inside-avoid">• 성결대학교 및 동 대학원 졸업</li>
+                    <li class="break-inside-avoid">• 한영대학교 대학원 졸업</li>
+                    <li class="break-inside-avoid">• 연세대학교 연합신학대학원 졸업</li>
+                    <li class="break-inside-avoid">• 총회성결교신학교 이사장(전)</li>
+                    <li class="break-inside-avoid">• 예성 부흥사회 총재(19대/20대/27대)(현)</li>
+                    <li class="break-inside-avoid">• 아프리카 가나신학대학교 이사(현)</li>
+                    <li class="break-inside-avoid">• 예성총회 전 총회장(100회기), 105회기 부총회장(현)</li>
+                    <li class="break-inside-avoid">• 한교총 공동대표회장 및 법인이사(전)</li>
+                    <li class="break-inside-avoid">• 2022 한국교회 부활절 연합예배 대회장</li>
+                    <li class="break-inside-avoid">• 김포시 기독교연합회 대표회장(현), 다리연 대표(현)</li>
+                    <li class="break-inside-avoid">• (사)민족복음화운동본부 대표회장(현) / <span class="whitespace-nowrap">성목협 회장(현)</span></li>
+                    <li class="break-inside-avoid">• CTS 내가매일기쁘게 / C채널 회복플러스 출연</li>
                   </ul>
                 </div>
-              </div>
-            </div>
 
-            <span id="pastor-tv" class="block scroll-mt-28 lg:scroll-mt-40"></span>
-            <div class="bg-duranno-600 text-white rounded-2xl p-4 sm:p-5 shadow-sm">
-              <p class="text-sm font-extrabold text-star-gold mb-2.5">✦ 담임목사님 TV 설교 방송 안내</p>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-sm">
-                <div class="bg-white/15 rounded-xl p-3 border border-white/15">
-                  <span class="block font-extrabold text-star-gold">CBS-TV “TV 강단”</span>
-                  <span class="text-duranno-50">매주 금요일 오후 7시</span>
-                </div>
-                <div class="bg-white/15 rounded-xl p-3 border border-white/15">
-                  <span class="block font-extrabold text-star-gold">CTS-TV “생명의 말씀”</span>
-                  <span class="text-duranno-50">매주 수요일 오후 4시 30분</span>
-                </div>
-                <div class="bg-white/15 rounded-xl p-3 border border-white/15">
-                  <span class="block font-extrabold text-star-gold">C채널-TV “비전메시지”</span>
-                  <span class="text-duranno-50">매주 금요일 오전 8시 30분</span>
+                <span id="pastor-tv" class="block scroll-mt-28 lg:scroll-mt-40"></span>
+                <div class="bg-duranno-600 text-white rounded-2xl p-5 shadow-sm">
+                  <p class="text-sm sm:text-base font-extrabold text-star-gold mb-3">✦ 담임목사님 TV 설교 방송 안내</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                    <div class="bg-white/15 rounded-xl p-4 border border-white/15">
+                      <span class="block font-extrabold text-star-gold text-base">CBS-TV “TV 강단”</span>
+                      <span class="block text-duranno-50 mt-1">매주 금요일 오후 7시</span>
+                    </div>
+                    <div class="bg-white/15 rounded-xl p-4 border border-white/15">
+                      <span class="block font-extrabold text-star-gold text-base">CTS-TV “생명의 말씀”</span>
+                      <span class="block text-duranno-50 mt-1">매주 수요일 오후 4시 30분</span>
+                    </div>
+                    <div class="bg-white/15 rounded-xl p-4 border border-white/15">
+                      <span class="block font-extrabold text-star-gold text-base">C채널-TV “비전메시지”</span>
+                      <span class="block text-duranno-50 mt-1">매주 금요일 오전 8시 30분</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-duranno-100 shadow-sm">
-            <span id="pastor-staff" class="block scroll-mt-28 lg:scroll-mt-40"></span>
-            <h2 class="font-display text-xl font-black text-duranno-800 mb-4">교회를 섬기는 분들</h2>
-            <div class="space-y-3 text-sm">
-              <div class="p-3.5 rounded-2xl bg-duranno-50 border border-duranno-100">
-                <span class="block text-sm font-extrabold text-duranno-600 mb-1">부목사</span>
-                <p class="text-slate-700 leading-relaxed">
-                  <strong>임동훈</strong>(방화총괄·장년부) · <strong>남기호</strong>(운양총괄·장년부, 청년부)
-                </p>
+        <!-- 탭 2: 섬기는 분들 -->
+        <div id="pastorPanel-staff" role="tabpanel" aria-labelledby="pastorTab-staff" class="hidden space-y-5">
+          <span id="pastor-staff" class="block scroll-mt-28 lg:scroll-mt-40"></span>
+
+          <!-- 부목사 섹션 -->
+          <section class="bg-white rounded-3xl p-5 sm:p-7 border border-duranno-100 shadow-sm">
+            <div class="flex items-end justify-between gap-3 mb-4">
+              <div>
+                <span class="inline-flex items-center gap-1 text-sm font-extrabold tracking-widest uppercase text-duranno-600">
+                  <span class="text-star-orange">✦</span> ASSOCIATE PASTORS
+                </span>
+                <h2 class="font-display text-xl sm:text-2xl font-black text-duranno-800 mt-0.5 break-keep">부목사</h2>
               </div>
-              <div class="p-3.5 rounded-2xl bg-duranno-50 border border-duranno-100">
-                <span class="block text-sm font-extrabold text-duranno-600 mb-1">전도사</span>
-                <p class="text-slate-700 leading-relaxed">
-                  <strong>운양/김혜정</strong>(영아부, 유치부) · <strong>안기표</strong>(청소년부) · <strong>윤 준</strong>(청소년, 청년부)
-                </p>
-              </div>
-              <div class="p-3.5 rounded-2xl bg-duranno-50 border border-duranno-100 text-sm text-slate-600 space-y-2 leading-relaxed">
-                <p><strong class="text-duranno-700">장로:</strong> 송미순, 서옥순, 이택근, 방성자 / (협) 신영철, 목성균 / (은) 최수근, 김연덕, 조용래, 곽명세, 김태곤, 문성진, 최대성, 이윤직, 정귀진, 황기환, 이창선, 윤성용</p>
-                <p><strong class="text-duranno-700">협동전도사:</strong> 서송자, 김영자, 김내숙, 조민현, 이옥자</p>
-                <p><strong class="text-duranno-700">사무간사:</strong> 김지혜(방화), 전혜란(운양)</p>
-                <p><strong class="text-duranno-700">연합남전도회장:</strong> 방화/송인규, 운양/최수근 · <strong class="text-duranno-700">연합여전도회장:</strong> 방화/방성자, 운양/이옥경</p>
-                <p><strong class="text-duranno-700">찬양대장:</strong> 방화/이관원, 운양/장순신 · <strong class="text-duranno-700">지휘:</strong> 방화/송인규, 운양/정수정</p>
-                <p><strong class="text-duranno-700">부서 담당:</strong> 백영관 운양/김미향, 정글짐 방윤진, 아기학교 김슬기</p>
-                <p><strong class="text-duranno-700">방송실:</strong> 최현식, 김준종, 김현복, 이종미, 박중구, 하정현</p>
-                <p><strong class="text-duranno-700">주차 담당:</strong> 성호석, 김준종, 이상호, 김성권, 김대겸, 고범권, 이회창, 김경환, 김창식, 이상용, 이택근, 안호준, 안기진</p>
-                <p><strong class="text-duranno-700">찬양팀:</strong> 드럼 장윤수·장은수·송지후·이영진 / 기타 이연수·장윤수·이성 / 피아노 박숙경·오승희·이주해 / 신디 김진영·신유나·신윤솔·엄지언·이수빈·이예본·채지원·김민주·이예빈·한채은</p>
-                <p><strong class="text-duranno-700">찬양단:</strong> 코람데오 찬양단 / 수요 1부 찬양단 / 부부찬양단 / 새 하늘과 새 땅 / 엘피스 찬양단 / 샬롬 찬양단</p>
-              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-duranno-50 border border-duranno-200 text-sm font-extrabold text-duranno-700">2명</span>
             </div>
-          </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <article class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-duranno-50 border border-duranno-100">
+                <div class="w-14 h-14 shrink-0 rounded-full bg-duranno-600 text-white flex items-center justify-center font-display text-xl font-black shadow-sm" aria-hidden="true">임</div>
+                <div class="min-w-0">
+                  <h3 class="font-display text-lg font-black text-duranno-800 leading-snug">임동훈 목사</h3>
+                  <div class="flex flex-wrap gap-1.5 mt-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-duranno-200 text-sm font-extrabold text-duranno-700">방화총괄</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-duranno-200 text-sm font-bold text-slate-600">장년부</span>
+                  </div>
+                </div>
+              </article>
+              <article class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-duranno-50 border border-duranno-100">
+                <div class="w-14 h-14 shrink-0 rounded-full bg-duranno-600 text-white flex items-center justify-center font-display text-xl font-black shadow-sm" aria-hidden="true">남</div>
+                <div class="min-w-0">
+                  <h3 class="font-display text-lg font-black text-duranno-800 leading-snug">남기호 목사</h3>
+                  <div class="flex flex-wrap gap-1.5 mt-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-duranno-200 text-sm font-extrabold text-duranno-700">운양총괄</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-duranno-200 text-sm font-bold text-slate-600">장년부</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-duranno-200 text-sm font-bold text-slate-600">청년부</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 전도사 섹션 -->
+          <section class="bg-white rounded-3xl p-5 sm:p-7 border border-duranno-100 shadow-sm">
+            <div class="flex items-end justify-between gap-3 mb-4">
+              <div>
+                <span class="inline-flex items-center gap-1 text-sm font-extrabold tracking-widest uppercase text-duranno-600">
+                  <span class="text-star-orange">✦</span> EVANGELISTS
+                </span>
+                <h2 class="font-display text-xl sm:text-2xl font-black text-duranno-800 mt-0.5 break-keep">전도사</h2>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-duranno-50 border border-duranno-200 text-sm font-extrabold text-duranno-700">3명</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <article class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-duranno-50 border border-duranno-100">
+                <div class="w-14 h-14 shrink-0 rounded-full bg-duranno-500 text-white flex items-center justify-center font-display text-xl font-black shadow-sm" aria-hidden="true">김</div>
+                <div class="min-w-0">
+                  <h3 class="font-display text-lg font-black text-duranno-800 leading-snug">김혜정 전도사</h3>
+                  <div class="flex flex-wrap gap-1.5 mt-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-duranno-100 border border-duranno-200 text-sm font-extrabold text-duranno-700">운양</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-duranno-200 text-sm font-bold text-slate-600">영아부</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-duranno-200 text-sm font-bold text-slate-600">유치부</span>
+                  </div>
+                </div>
+              </article>
+              <article class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-duranno-50 border border-duranno-100">
+                <div class="w-14 h-14 shrink-0 rounded-full bg-duranno-500 text-white flex items-center justify-center font-display text-xl font-black shadow-sm" aria-hidden="true">안</div>
+                <div class="min-w-0">
+                  <h3 class="font-display text-lg font-black text-duranno-800 leading-snug">안기표 전도사</h3>
+                  <div class="flex flex-wrap gap-1.5 mt-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-duranno-200 text-sm font-bold text-slate-600">청소년부</span>
+                  </div>
+                </div>
+              </article>
+              <article class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-duranno-50 border border-duranno-100">
+                <div class="w-14 h-14 shrink-0 rounded-full bg-duranno-500 text-white flex items-center justify-center font-display text-xl font-black shadow-sm" aria-hidden="true">윤</div>
+                <div class="min-w-0">
+                  <h3 class="font-display text-lg font-black text-duranno-800 leading-snug">윤 준 전도사</h3>
+                  <div class="flex flex-wrap gap-1.5 mt-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-duranno-200 text-sm font-bold text-slate-600">청소년</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-duranno-200 text-sm font-bold text-slate-600">청년부</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 장로 · 협동전도사 · 사무간사 · 사역자 -->
+          <section class="bg-white rounded-3xl p-5 sm:p-7 border border-duranno-100 shadow-sm">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="text-star-orange text-sm" aria-hidden="true">✦</span>
+              <h2 class="font-display text-xl sm:text-2xl font-black text-duranno-800 break-keep">장로 · 협동전도사 · 사무간사 · 사역자</h2>
+            </div>
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+              <div class="sm:col-span-2 flex flex-col sm:flex-row gap-1 sm:gap-3 px-4 py-3 rounded-xl bg-duranno-50 border border-duranno-100">
+                <dt class="shrink-0 sm:w-28 font-extrabold text-duranno-600 leading-relaxed">장로</dt>
+                <dd class="text-slate-700 leading-relaxed">송미순, 서옥순, 이택근, 방성자 / (협) 신영철, 목성균 / (은) 최수근, 김연덕, 조용래, 곽명세, 김태곤, 문성진, 최대성, 이윤직, 정귀진, 황기환, 이창선, 윤성용</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-1 sm:gap-3 px-4 py-3 rounded-xl bg-duranno-50 border border-duranno-100">
+                <dt class="shrink-0 sm:w-28 font-extrabold text-duranno-600 leading-relaxed">협동전도사</dt>
+                <dd class="text-slate-700 leading-relaxed">서송자, 김영자, 김내숙, 조민현, 이옥자</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-1 sm:gap-3 px-4 py-3 rounded-xl bg-duranno-50 border border-duranno-100">
+                <dt class="shrink-0 sm:w-28 font-extrabold text-duranno-600 leading-relaxed">사무간사</dt>
+                <dd class="text-slate-700 leading-relaxed">김지혜(방화), 전혜란(운양)</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-1 sm:gap-3 px-4 py-3 rounded-xl bg-duranno-50 border border-duranno-100">
+                <dt class="shrink-0 sm:w-28 font-extrabold text-duranno-600 leading-relaxed">연합남전도회장</dt>
+                <dd class="text-slate-700 leading-relaxed">방화/송인규, 운양/최수근</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-1 sm:gap-3 px-4 py-3 rounded-xl bg-duranno-50 border border-duranno-100">
+                <dt class="shrink-0 sm:w-28 font-extrabold text-duranno-600 leading-relaxed">연합여전도회장</dt>
+                <dd class="text-slate-700 leading-relaxed">방화/방성자, 운양/이옥경</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-1 sm:gap-3 px-4 py-3 rounded-xl bg-duranno-50 border border-duranno-100">
+                <dt class="shrink-0 sm:w-28 font-extrabold text-duranno-600 leading-relaxed">찬양대장</dt>
+                <dd class="text-slate-700 leading-relaxed">방화/이관원, 운양/장순신</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-1 sm:gap-3 px-4 py-3 rounded-xl bg-duranno-50 border border-duranno-100">
+                <dt class="shrink-0 sm:w-28 font-extrabold text-duranno-600 leading-relaxed">지휘</dt>
+                <dd class="text-slate-700 leading-relaxed">방화/송인규, 운양/정수정</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-1 sm:gap-3 px-4 py-3 rounded-xl bg-duranno-50 border border-duranno-100">
+                <dt class="shrink-0 sm:w-28 font-extrabold text-duranno-600 leading-relaxed">부서 담당</dt>
+                <dd class="text-slate-700 leading-relaxed">백영관 운양/김미향, 정글짐 방윤진, 아기학교 김슬기</dd>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-1 sm:gap-3 px-4 py-3 rounded-xl bg-duranno-50 border border-duranno-100">
+                <dt class="shrink-0 sm:w-28 font-extrabold text-duranno-600 leading-relaxed">방송실</dt>
+                <dd class="text-slate-700 leading-relaxed">최현식, 김준종, 김현복, 이종미, 박중구, 하정현</dd>
+              </div>
+              <div class="sm:col-span-2 flex flex-col sm:flex-row gap-1 sm:gap-3 px-4 py-3 rounded-xl bg-duranno-50 border border-duranno-100">
+                <dt class="shrink-0 sm:w-28 font-extrabold text-duranno-600 leading-relaxed">주차 담당</dt>
+                <dd class="text-slate-700 leading-relaxed">성호석, 김준종, 이상호, 김성권, 김대겸, 고범권, 이회창, 김경환, 김창식, 이상용, 이택근, 안호준, 안기진</dd>
+              </div>
+              <div class="sm:col-span-2 flex flex-col sm:flex-row gap-1 sm:gap-3 px-4 py-3 rounded-xl bg-duranno-50 border border-duranno-100">
+                <dt class="shrink-0 sm:w-28 font-extrabold text-duranno-600 leading-relaxed">찬양팀</dt>
+                <dd class="text-slate-700 leading-relaxed">드럼 장윤수·장은수·송지후·이영진 / 기타 이연수·장윤수·이성 / 피아노 박숙경·오승희·이주해 / 신디 김진영·신유나·신윤솔·엄지언·이수빈·이예본·채지원·김민주·이예빈·한채은</dd>
+              </div>
+              <div class="sm:col-span-2 flex flex-col sm:flex-row gap-1 sm:gap-3 px-4 py-3 rounded-xl bg-duranno-50 border border-duranno-100">
+                <dt class="shrink-0 sm:w-28 font-extrabold text-duranno-600 leading-relaxed">찬양단</dt>
+                <dd class="text-slate-700 leading-relaxed">코람데오 찬양단 / 수요 1부 찬양단 / 부부찬양단 / 새 하늘과 새 땅 / 엘피스 찬양단 / 샬롬 찬양단</dd>
+              </div>
+            </dl>
+          </section>
         </div>
       </div>
     </section>
@@ -4861,6 +5006,22 @@ const EVENT_PHOTO_UPCOMING = [];
       openLightbox(photos, currentPastorPhotoIdx, '✦ 담임 이상문 목사');
     }
 
+    /* 담임목사 · 섬기는 분들 페이지: 2탭(담임목사 / 섬기는 분들) 전환 */
+    function switchPastorTab(tabKey) {
+      const key = (tabKey === 'staff') ? 'staff' : 'senior';
+      const tabs = [
+        { key: 'senior', tabId: 'pastorTab-senior', panelId: 'pastorPanel-senior' },
+        { key: 'staff', tabId: 'pastorTab-staff', panelId: 'pastorPanel-staff' }
+      ];
+      tabs.forEach(function (item) {
+        const btn = document.getElementById(item.tabId);
+        const panel = document.getElementById(item.panelId);
+        const isOn = item.key === key;
+        if (btn) btn.setAttribute('aria-selected', isOn ? 'true' : 'false');
+        if (panel) panel.classList.toggle('hidden', !isOn);
+      });
+    }
+
     function openLightbox(items, index, badge) {
       lightboxState = { items, index, badge };
       updateLightboxView();
@@ -5572,6 +5733,7 @@ const EVENT_PHOTO_UPCOMING = [];
         renderAcronymsSection();
         switchGalleryCampus('unyang');
         renderPastorPhotos();
+        switchPastorTab('senior');
         switchCampusTab('banghwa');
         renderPosters();
         renderNewsSection();
@@ -5809,6 +5971,7 @@ const EVENT_PHOTO_UPCOMING = [];
       if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
       closeQuickDrawer();
 
+      if (opts.pastorTab && typeof switchPastorTab === 'function') switchPastorTab(opts.pastorTab);
       if (opts.tab && typeof switchBoardTab === 'function') switchBoardTab(opts.tab);
       if (opts.campus && typeof switchBoardCampus === 'function') switchBoardCampus(opts.campus);
       navigateTo(page, true, false);
