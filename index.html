@@ -387,22 +387,27 @@ const ACRONYMS_DATA = [
      부흥성회 포스터를 다시 넣을 때는 category: "부흥성회" 로 추가하면 탭이 자동으로 생깁니다)
    - 2026-12-12: 내년부터 없어지는 5일 새벽 집회 관련 표기·포스터·배너·약어를 모두 삭제했습니다.
    - 2026-12-31: 2027년 1월 오.작.밤 포스터(assets/ojakbam-2027-poster.jpg)와 홈 가로 썸네일
-     (assets/ojakbam-2027-thumb.jpg)을 반영했습니다. 이번 집회는 5일 내내 방화·운양 연합으로 진행되어
-     방화·운양 두 카드가 같은 포스터를 씁니다(union: true).
-   - campus: "banghwa" | "unyang" | "all"  (방화·운양 포스터를 따로 보여 주기 위한 구분)
+     (assets/ojakbam-2027-thumb.jpg)을 반영했습니다.
+   - 2026-12-31 (통합): 이번 집회는 5일 내내 방화·운양 연합으로 진행되어 포스터가 1장뿐입니다.
+     방화·운양 두 카드로 같은 포스터를 두 번 보여 주지 않고, campus: "union" 인 단일 항목으로 통합했습니다.
+     (예배당 필터 '전체'/'서울방화'/'김포운양' 어느 쪽을 눌러도 이 연합 포스터 1장이 보입니다.)
+   - campus: "banghwa" | "unyang" | "union" | "all"  (union = 방화·운양 연합 집회 — 모든 예배당 필터에 표시)
    - imageSrc: 포스터 이미지. assets/ 에 이미지 파일을 넣고 imageSrc에 파일명(또는 Data URI)을
      지정하면 카드·상세 모달에 그대로 표시됩니다. (posterPending: true 를 지우면 '준비 중' 안내가 사라집니다)
      ※ Base64를 넣으면 index.html이 그만큼 무거워지므로 새 포스터는 파일로 넣는 것을 권장합니다.
-   - union: true 이면 예배당 연합 집회 — 상세 모달 제목·시간에 '(방화·운양 연합)'을 붙이고 연합 안내를 표시합니다.
-   - notice: 포스터 아래 공지 한 줄 { union: '…', fast: '…' } — 카드·상세 모달·홈 배너 아래에 강조 박스로 표시됩니다.
+   - union: true 이면 예배당 연합 집회 — 상세 모달 제목·시간에 '(방화·운양 연합)'을 붙이고
+     모달 상단에 '방화 · 운양 5일 내내 연합' 배너(posterModalUnionBanner)를 띄웁니다.
+   - notice: 포스터 아래 연합·금식 강조 배너 { unionLead, union, unionSub, fastLead, fastParen, fastSub }
+     — buildPosterNoticeHtml 이 파란 줄(📢 5일 내내 / 서울방화 · 김포운양 연합 집회)과
+       빨간 줄(🔥 전교인 5일 금식 (한 끼 & 하루 금식))로 큼직하게 그립니다.
    - schedule: 상세 모달의 '5일간 말씀 순서' 표 (day/dow/dept/text/theme)
    ========================================================================= */
 const POSTERS_DATA = [
   {
-    id: "otnight-2027-01-banghwa",
+    id: "otnight-2027-01-union",
     category: "오.작.밤",
-    campus: "banghwa",
-    campusLabel: "서울방화예배당",
+    campus: "union",
+    campusLabel: "방화·운양 연합",
     union: true,
     badge: "오.작.밤 · 5일간의 작정 밤 기도회",
     status: "5일 내내 연합 · 저녁 7시 50분",
@@ -418,39 +423,12 @@ const POSTERS_DATA = [
     imageSrc: "assets/ojakbam-2027-poster.jpg",
     imageAlt: "5일간의 작정 밤기도회 — 2027년 승리를 위한 오작밤 포스터. 주님이면 우린 충분합니다. 2027년 1월 4일(월)~8일(금) 저녁 7시 50분, 2층 그레이스홀, 방화&운양 연합, 전교인 5일 금식",
     notice: {
-      union: "방화·운양 연합으로 진행됩니다",
-      fast: "한 끼 & 하루 금식으로 동참합니다"
-    },
-    description: "2027년을 승리로 여는 5일간의 작정 밤기도회입니다. 이번 집회는 5일 내내 방화·운양 연합으로 드리며, 전교인 5일 금식(한 끼 & 하루 금식)으로 함께합니다.",
-    highlights: [
-      "5일 내내 방화·운양 연합으로 진행됩니다 — 2027년 1월 4일(월)~8일(금) 매일 저녁 7시 50분, 2층 그레이스홀",
-      "전교인 5일 금식에 동참합니다 (한 끼 & 하루 금식)",
-      "주관처에서는 예배순서를 담당합니다 — 대표기도(1분 이내), 성경봉독, 특찬을 준비합니다.",
-      "특찬곡 선정 후 임동훈·남기호 목사님께 전달해 주세요."
-    ]
-  },
-  {
-    id: "otnight-2027-01-unyang",
-    category: "오.작.밤",
-    campus: "unyang",
-    campusLabel: "김포운양예배당",
-    union: true,
-    badge: "오.작.밤 · 5일간의 작정 밤 기도회",
-    status: "5일 내내 연합 · 저녁 7시 50분",
-    title: "5일간의 작정 밤기도회\n2027년 승리를 위한 오작밤",
-    topic: "주님이면 우린 충분합니다",
-    scripture: "“주여! 들으소서 주여! 용서하소서 주여! 행하소서”(단 9:19)",
-    date: "2027년 1월 4일(월) ~ 1월 8일(금)",
-    time: "매일 저녁 7시 50분",
-    speakerLabel: "",
-    speaker: "",
-    location: "2층 그레이스홀",
-    themeStyle: "deep-navy",
-    imageSrc: "assets/ojakbam-2027-poster.jpg",
-    imageAlt: "5일간의 작정 밤기도회 — 2027년 승리를 위한 오작밤 포스터. 주님이면 우린 충분합니다. 2027년 1월 4일(월)~8일(금) 저녁 7시 50분, 2층 그레이스홀, 방화&운양 연합, 전교인 5일 금식",
-    notice: {
-      union: "방화·운양 연합으로 진행됩니다",
-      fast: "한 끼 & 하루 금식으로 동참합니다"
+      unionLead: "5일 내내",
+      union: "서울방화 · 김포운양 연합 집회",
+      unionSub: "이번 집회는 5일 내내 방화·운양 연합으로 진행됩니다",
+      fastLead: "전교인 5일 금식",
+      fastParen: "(한 끼 & 하루 금식)",
+      fastSub: "전 교인이 한 끼 & 하루 금식으로 동참합니다"
     },
     description: "2027년을 승리로 여는 5일간의 작정 밤기도회입니다. 이번 집회는 5일 내내 방화·운양 연합으로 드리며, 전교인 5일 금식(한 끼 & 하루 금식)으로 함께합니다.",
     highlights: [
@@ -1863,7 +1841,7 @@ const EVENT_PHOTO_UPCOMING = [];
           </div>
         </div>
 
-        <!-- 홈 하단 1: 다음 집회 미리보기 — 2027년 1월 오.작.밤 가로 썸네일 배너 + 연합·금식 공지 한 줄 + 방화·운양 포스터 카드 2장 -->
+        <!-- 홈 하단 1: 다음 집회 미리보기 — 2027년 1월 오.작.밤 연합 포스터 1장(가로 썸네일 배너) + 연합·금식 강조 배너 -->
         <div class="bg-white rounded-3xl p-6 sm:p-7 border border-duranno-100 shadow-sm">
           <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
             <div>
@@ -2854,7 +2832,7 @@ const EVENT_PHOTO_UPCOMING = [];
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-sm font-extrabold text-duranno-800 shrink-0">🏫 예배당</span>
               <div id="posterCampusFilters" class="flex flex-wrap gap-1.5"></div>
-              <span class="text-sm text-slate-500 ml-auto">집회 포스터는 방화·운양 예배당별로 따로 확인하실 수 있습니다.</span>
+              <span class="text-sm text-slate-500 ml-auto">방화·운양 연합 집회 포스터는 예배당 선택과 관계없이 함께 표시됩니다.</span>
             </div>
             <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-duranno-100">
               <span class="text-sm font-extrabold text-duranno-800 shrink-0">✦ 집회 구분</span>
@@ -4000,11 +3978,11 @@ const EVENT_PHOTO_UPCOMING = [];
         </button>
       </div>
 
-      <!-- 예배당 전환 바: 같은 집회의 방화·운양 포스터를 모달 안에서 바로 바꿔 보기 -->
-      <div id="posterModalCampusBar" class="hidden items-center flex-wrap gap-2 px-6 py-3 bg-duranno-50 border-b border-duranno-100">
-        <span class="text-sm font-extrabold text-duranno-800">예배당 선택</span>
-        <div id="posterModalCampusSwitch" class="flex flex-wrap gap-1.5"></div>
-        <span id="posterModalCampusNote" class="text-sm font-extrabold text-star-orange"></span>
+      <!-- 연합 집회 배너: 통합 포스터라 예배당 전환 탭 없이 '방화 · 운양 5일 내내 연합'을 크게 표시 -->
+      <div id="posterModalUnionBanner" class="hidden items-center justify-center gap-2 px-5 py-3 sm:py-3.5 bg-duranno-600 border-b-2 border-star-gold">
+        <p class="font-display text-white font-black text-base sm:text-xl leading-tight tracking-tight text-center break-keep">
+          <span aria-hidden="true">📢</span> <span class="text-star-gold">방화 · 운양</span> 5일 내내 연합
+        </p>
       </div>
 
       <div class="p-6 sm:p-8 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
@@ -5423,9 +5401,11 @@ const EVENT_PHOTO_UPCOMING = [];
       { key: 'unyang', label: '김포운양' }
     ];
 
+    /* campus 'union'(방화·운양 연합 집회)과 'all' 포스터는 예배당 필터(전체/서울방화/김포운양)
+       어느 쪽을 눌러도 보입니다 — 연합 포스터 1장이 모든 필터에서 빠지지 않게 합니다. */
     function posterMatchesCampus(poster, campusKey) {
       if (campusKey === '전체') return true;
-      return poster.campus === 'all' || poster.campus === campusKey;
+      return poster.campus === 'all' || poster.campus === 'union' || poster.campus === campusKey;
     }
 
     function buildPosterVisualHtml(poster, isModal = false, compact = false) {
@@ -5469,34 +5449,44 @@ const EVENT_PHOTO_UPCOMING = [];
       `;
     }
 
-    /* 포스터 아래 공지 한 줄 — '5일 내내 연합'과 '전교인 5일 금식'을 한눈에 강조합니다.
-       - variant 'banner': 홈 가로 썸네일 배너 아래(조금 큼) / 'card': 포스터 카드·상세 모달 아래 */
+    /* 포스터 아래 연합·금식 강조 배너 — '5일 내내 서울방화 · 김포운양 연합 집회'와 '전교인 5일 금식'을 큼직하게 보여 줍니다.
+       - variant 'banner': 홈 가로 썸네일 배너 아래(가장 큼) / 'modal': 상세 모달 / 'card': 포스터 탭 카드 */
     function buildPosterNoticeHtml(poster, variant = 'card') {
       const n = poster && poster.notice;
       if (!n) return '';
-      const size = variant === 'banner'
-        ? 'px-3.5 sm:px-4 py-2.5 sm:py-3 text-[13px] sm:text-[15px]'
-        : 'px-3 py-2.5 text-[12.5px] sm:text-[13.5px]';
-      const chip = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-white text-[12px] sm:text-[13px] font-black whitespace-nowrap';
+      const isBanner = variant === 'banner';
+      const isModal = variant === 'modal';
+      const unionPad = isBanner ? 'px-4 sm:px-6 py-3.5 sm:py-4' : 'px-3.5 sm:px-4 py-3';
+      const fastPad = isBanner ? 'px-4 sm:px-6 py-3 sm:py-3.5' : 'px-3.5 sm:px-4 py-2.5 sm:py-3';
+      const unionSize = isBanner ? 'text-[19px] sm:text-[26px]' : (isModal ? 'text-[17px] sm:text-[18px]' : 'text-[17px] sm:text-[20px]');
+      const fastSize = isBanner ? 'text-[17px] sm:text-[22px]' : 'text-[15px] sm:text-[17px]';
+      const subSize = isBanner ? 'text-[13px] sm:text-[15px]' : (isModal ? 'text-[12.5px] sm:text-[13.5px]' : 'text-[12.5px] sm:text-[13px]');
+      /* 좁은 카드·모달에서는 '📢 5일 내내' / '서울방화 · 김포운양 연합 집회' 두 줄로, 넓은 홈 배너에서는 한 줄로.
+         '(한 끼 & 하루 금식)'은 중간에서 끊기지 않도록 nowrap 묶음. */
+      const unionLead = `<span class="whitespace-nowrap"><span aria-hidden="true">📢</span> ${escapeHtml(n.unionLead)}</span>`;
+      const unionMain = `<span class="whitespace-nowrap">${escapeHtml(n.union)}</span>`;
+      const fastLead = `<span class="whitespace-nowrap"><span aria-hidden="true">🔥</span> ${escapeHtml(n.fastLead)}</span>`;
+      const fastParen = `<span class="whitespace-nowrap">${escapeHtml(n.fastParen)}</span>`;
       return `
-        <div data-poster-notice="${escapeHtml(poster.id)}" class="rounded-2xl bg-amber-50 border border-amber-300 ${size} font-extrabold leading-snug break-keep flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1.5 text-amber-950">
-          <span class="inline-flex flex-wrap items-center justify-center gap-1.5">
-            <span class="${chip} bg-duranno-600"><span aria-hidden="true">📢</span> 5일 내내 연합</span>
-            <span>${escapeHtml(n.union)}</span>
-          </span>
-          <span class="inline-flex flex-wrap items-center justify-center gap-1.5 text-red-700">
-            <span class="${chip} bg-red-600"><span aria-hidden="true">🔥</span> 전교인 5일 금식</span>
-            <span>${escapeHtml(n.fast)}</span>
-          </span>
+        <div data-poster-notice="${escapeHtml(poster.id)}" class="rounded-2xl overflow-hidden border-2 border-duranno-800/15 shadow-sm flex flex-col text-center sm:text-left">
+          <div class="bg-gradient-to-r from-duranno-800 to-duranno-600 text-white ${unionPad} flex flex-col items-center sm:items-start gap-0.5">
+            <p class="font-display font-black leading-tight break-keep ${unionSize}">${unionLead}${isBanner ? ' ' : ' <br>'}${unionMain}</p>
+            ${n.unionSub ? `<p class="font-bold text-white/90 leading-snug break-keep ${subSize}">${escapeHtml(n.unionSub)}</p>` : ''}
+          </div>
+          <div class="bg-red-600 text-white ${fastPad} flex flex-col items-center sm:items-start gap-0.5">
+            <p class="font-display font-black leading-tight break-keep ${fastSize}">${fastLead} ${fastParen}</p>
+            ${n.fastSub ? `<p class="font-bold text-white/90 leading-snug break-keep ${subSize}">${escapeHtml(n.fastSub)}</p>` : ''}
+          </div>
         </div>`;
     }
 
     /* 홈 화면 '다음 집회' 미리보기
-       - 2026-12-31: 2027년 1월 오.작.밤은 가로 썸네일(HOME_OJAKBAM_BANNER)을 폭 전체 배너로 크게 보여 주고,
-         그 아래에 '5일 내내 연합 · 전교인 5일 금식' 공지 한 줄을 붙입니다.
-       - 이어서 서울방화·김포운양 예배당 카드 2장(같은 세로 포스터)을 나란히 둡니다. */
+       - 2026-12-31 (통합): 2027년 1월 오.작.밤은 방화·운양 5일 내내 연합 집회라 포스터가 1장입니다.
+         가로 썸네일(HOME_OJAKBAM_BANNER)을 폭 전체 배너로 크게 보여 주고, 바로 아래에
+         '📢 5일 내내 서울방화 · 김포운양 연합 집회 · 🔥 전교인 5일 금식' 강조 배너를 붙입니다.
+         (같은 세로 포스터를 예배당별로 두 번 보여 주던 카드 2장은 두지 않습니다.) */
     const HOME_OJAKBAM_BANNER = {
-      posterId: 'otnight-2027-01-banghwa',
+      posterId: 'otnight-2027-01-union',
       src: 'assets/ojakbam-2027-thumb.jpg',
       alt: '2027년 승리를 위한 오작밤 가로 배너 — 5일간의 작정 밤기도회, 주님이면 우린 충분합니다, 2027년 1월 4일(월)~8일(금) 저녁 7시 50분 2층 그레이스홀, 방화&운양 연합, 전교인 5일 금식'
     };
@@ -5505,7 +5495,7 @@ const EVENT_PHOTO_UPCOMING = [];
       const featured = POSTERS_DATA.find(p => p.id === HOME_OJAKBAM_BANNER.posterId) || POSTERS_DATA[0];
       if (!featured) return '';
 
-      const bannerCard = `
+      return `
         <div onclick="openPosterDetail('${featured.id}')" role="button" tabindex="0"
              aria-label="${escapeHtml(featured.title.replace(/\n/g, ' '))} — 포스터 자세히 보기"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPosterDetail('${featured.id}');}"
@@ -5530,32 +5520,6 @@ const EVENT_PHOTO_UPCOMING = [];
             </div>
           </div>
         </div>`;
-
-      const campusCards = POSTERS_DATA
-        .slice(0, 2)
-        .map(p => {
-          const thumb = p.imageSrc
-            ? `<img src="${escapeHtml(p.imageSrc)}" alt="${escapeHtml(p.imageAlt || (p.title.replace(/\n/g, ' ') + ' ' + (p.campusLabel || '') + ' 포스터'))}" loading="lazy" decoding="async" class="block w-full h-full object-contain">`
-            : buildPosterVisualHtml(p, false, true);
-          return `
-          <div onclick="openPosterDetail('${p.id}')" role="button" tabindex="0" aria-label="${escapeHtml(p.title.replace(/\n/g, ' '))} ${escapeHtml(p.campusLabel)} 포스터 상세 보기" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPosterDetail('${p.id}');}" class="group flex items-stretch gap-3.5 sm:gap-4 rounded-2xl overflow-hidden border border-duranno-100 shadow-sm hover:shadow-md transition cursor-pointer bg-white p-3 sm:p-3.5">
-            <div class="w-20 sm:w-24 shrink-0 aspect-[3/4] rounded-xl overflow-hidden bg-duranno-950 border border-duranno-100">
-              ${thumb}
-            </div>
-            <div class="min-w-0 flex-1 flex flex-col justify-between py-0.5">
-              <div>
-                <span class="text-sm font-extrabold text-star-orange">${escapeHtml(p.category)} · ${escapeHtml(p.campusLabel)}</span>
-                <h4 class="font-display font-black text-duranno-800 text-sm sm:text-base leading-snug mt-0.5">${escapeHtml(p.title.replace(/\n/g, ' '))}</h4>
-                <p class="text-sm text-slate-500 mt-1">${escapeHtml(p.date)}</p>
-                <p class="text-sm text-slate-500">${escapeHtml(p.time)} · ${escapeHtml(p.location)}</p>
-              </div>
-              <span class="mt-2 text-sm font-extrabold text-duranno-600 group-hover:text-star-orange transition">자세히 보기 →</span>
-            </div>
-          </div>
-        `;
-        }).join('');
-
-      return bannerCard + campusCards;
     }
 
     function renderPosters() {
@@ -5608,9 +5572,20 @@ const EVENT_PHOTO_UPCOMING = [];
 
       const gridEl = document.getElementById('postersGalleryGrid');
       if (gridEl) {
-        gridEl.innerHTML = list.length ? list.map(p => {
-          const noticeHtml = buildPosterNoticeHtml(p, 'card');
-          return `
+        gridEl.innerHTML = list.length ? (list.length === 1
+          ? buildPosterFeatureCardHtml(list[0])
+          : list.map(p => buildPosterGridCardHtml(p)).join('')) : `
+          <div class="col-span-full bg-duranno-50 border border-duranno-100 rounded-2xl p-8 text-center text-sm text-slate-600">
+            선택하신 예배당 · 구분의 포스터가 아직 없습니다. 다른 예배당이나 ‘전체’를 선택해 주세요.
+          </div>
+        `;
+      }
+    }
+
+    /* 포스터 탭 기본 카드 (2장 이상일 때) — 포스터 아래에 연합·금식 강조 배너 */
+    function buildPosterGridCardHtml(p) {
+      const noticeHtml = buildPosterNoticeHtml(p, 'card');
+      return `
           <div onclick="openPosterDetail('${p.id}')" role="button" tabindex="0" aria-label="${escapeHtml(p.title.replace(/\n/g, ' '))} 포스터 상세 보기" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPosterDetail('${p.id}');}" class="group bg-white rounded-3xl overflow-hidden border border-duranno-100 shadow-sm hover:shadow-xl transition cursor-pointer flex flex-col">
             <div class="relative aspect-[3/4] overflow-hidden">
               ${buildPosterVisualHtml(p, false)}
@@ -5637,12 +5612,41 @@ const EVENT_PHOTO_UPCOMING = [];
             </div>
           </div>
         `;
-        }).join('') : `
-          <div class="col-span-full bg-duranno-50 border border-duranno-100 rounded-2xl p-8 text-center text-sm text-slate-600">
-            선택하신 예배당 · 구분의 포스터가 아직 없습니다. 다른 예배당이나 ‘전체’를 선택해 주세요.
+    }
+
+    /* 포스터가 1장뿐일 때 — 좁게 왼쪽에 치우치지 않도록 가운데 정렬한 와이드 대표 카드
+       (왼쪽: 세로 포스터 크게 / 오른쪽: 연합·금식 강조 배너 + 집회 정보) */
+    function buildPosterFeatureCardHtml(p) {
+      const noticeHtml = buildPosterNoticeHtml(p, 'card');
+      return `
+        <div onclick="openPosterDetail('${p.id}')" role="button" tabindex="0" aria-label="${escapeHtml(p.title.replace(/\n/g, ' '))} 포스터 상세 보기" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPosterDetail('${p.id}');}" class="sm:col-span-2 mx-auto w-full max-w-4xl group bg-white rounded-3xl overflow-hidden border border-duranno-100 shadow-sm hover:shadow-xl transition cursor-pointer grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-6 relative mx-auto w-full max-w-md lg:max-w-none aspect-[3/4] lg:aspect-auto lg:min-h-[600px] bg-duranno-950 overflow-hidden">
+            <div class="absolute inset-0">
+              ${buildPosterVisualHtml(p, false)}
+            </div>
+            <div class="absolute inset-0 bg-duranno-950/45 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center p-4">
+              <span class="px-5 py-3 rounded-2xl bg-duranno-800 text-white border-2 border-star-gold text-sm font-black shadow-2xl tracking-tight">
+                🔍 포스터 크게 보기
+              </span>
+            </div>
           </div>
-        `;
-      }
+          <div class="lg:col-span-6 p-5 sm:p-7 flex flex-col justify-between gap-4">
+            <div class="space-y-3.5">
+              ${noticeHtml}
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full bg-duranno-50 text-duranno-600 text-sm font-extrabold border border-duranno-100">${escapeHtml(p.category)}${p.campus !== 'all' ? ` · ${escapeHtml(p.campusLabel.replace('예배당', ''))}` : ''}</span>
+                <span class="text-sm font-bold text-star-orange">${escapeHtml(p.status)}</span>
+              </div>
+              <h3 class="font-display font-black text-duranno-800 text-xl sm:text-2xl leading-snug">${escapeHtml(p.title.replace(/\n/g, ' '))}</h3>
+              <p class="text-sm sm:text-base text-slate-600">${escapeHtml(p.date)} · ${escapeHtml(p.time)} · ${escapeHtml(p.location)}</p>
+            </div>
+            <div class="pt-3 border-t border-duranno-100 flex items-center justify-between text-sm font-extrabold text-duranno-600 group-hover:text-star-orange transition">
+              <span>${p.posterPending ? '상세 일정 · 포스터 안내' : '상세 일정 · 포스터 크게 보기'}</span>
+              <span>→</span>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function filterPosters(category) {
@@ -5938,30 +5942,16 @@ const EVENT_PHOTO_UPCOMING = [];
       document.getElementById('posterModalLocation').textContent = poster.location;
       document.getElementById('posterModalDesc').textContent = poster.description;
 
-      // 포스터 바로 아래 공지 한 줄 (5일 내내 연합 · 전교인 5일 금식)
+      // 포스터 바로 아래 연합·금식 강조 배너 (variant 'modal')
       const noticeEl = document.getElementById('posterModalNotice');
-      if (noticeEl) noticeEl.innerHTML = buildPosterNoticeHtml(poster, 'card');
-      const campusNoteEl = document.getElementById('posterModalCampusNote');
-      if (campusNoteEl) campusNoteEl.textContent = poster.union ? '이번 집회는 5일 내내 방화·운양 연합으로 진행되어 두 예배당 포스터가 같습니다' : '';
+      if (noticeEl) noticeEl.innerHTML = buildPosterNoticeHtml(poster, 'modal');
 
-      // 예배당 전환 (같은 집회의 방화·운양 포스터를 모달 안에서 바로 바꿔 보기)
-      const campusBar = document.getElementById('posterModalCampusBar');
-      const campusSwitch = document.getElementById('posterModalCampusSwitch');
-      const siblings = POSTERS_DATA.filter(p => p.category === poster.category && p.campus !== 'all');
-      if (campusBar && campusSwitch) {
-        if (siblings.length > 1) {
-          campusBar.classList.remove('hidden');
-          campusBar.classList.add('flex');
-          campusSwitch.innerHTML = siblings.map(p => `
-            <button type="button" onclick="openPosterDetail('${p.id}')" aria-pressed="${p.id === poster.id}"
-              class="px-3.5 py-1.5 rounded-lg text-sm font-extrabold transition ${p.id === poster.id ? 'bg-duranno-600 text-white shadow-sm' : 'bg-white text-slate-700 border border-duranno-200 hover:bg-duranno-100'}">
-              ${escapeHtml(p.campusLabel)}
-            </button>`).join('');
-        } else {
-          campusBar.classList.add('hidden');
-          campusBar.classList.remove('flex');
-          campusSwitch.innerHTML = '';
-        }
+      // 연합 집회 배너 — 통합 포스터라 예배당 전환 탭 대신 '방화 · 운양 5일 내내 연합'을 크게 띄웁니다.
+      const unionBanner = document.getElementById('posterModalUnionBanner');
+      if (unionBanner) {
+        const isUnion = !!(poster.union || poster.campus === 'union');
+        unionBanner.classList.toggle('hidden', !isUnion);
+        unionBanner.classList.toggle('flex', isUnion);
       }
 
       // 5일간 말씀 순서표

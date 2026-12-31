@@ -11,7 +11,7 @@
 | 기술 | HTML + Tailwind CSS(CDN) + Vanilla JavaScript **단일 파일** (`index.html`) |
 | 빌드 | **없음.** 파일을 그대로 올리면 그대로 서비스됩니다. |
 | 서버 비용 | **0원** (GitHub Pages 무료 + Google Sheets/Apps Script 무료) |
-| 최종 확인 | **2026-12-31** 기준 `index.html` 968,653 bytes(약 946KB) · 2027년 1월 오.작.밤 포스터·홈 가로 썸네일(방화·운양 같은 포스터, 5일 내내 연합·전교인 5일 금식 공지 한 줄) · 푸터 헌금 계좌 2곳(운양 수협 1130-0051-7532 · 예금주 두란노교회 / 방화 수협 1010-0549-8379, 각각 복사 버튼) · 담임목사·섬기는 분들 2탭 분리(2026-12-30: `switchPastorTab`, 탭 1 `담임목사` / 탭 2 `섬기는 분들`, 드롭다운·모바일 메뉴 `navGo(..., {pastorTab})`, 앵커 `pastor-main`·`pastor-tv`·`pastor-staff`) · 교역자 명단 정리(2026-12-30: 유영빈 전도사 표기 3곳 제거, 이옥자 전도사를 협동전도사로 이동) · 2026-12-27 주보 반영(설교 「가는 세월 그 누구가 잡을 수 있나요」·목장 나눔지·교회 소식 11건·다음 주 봉사자·1월 릴레이 기도표·주보 모달·예배별 본문말씀보기 개역개정 갱신) · 성탄 행사 앨범 4개(성탄 감사예배·주일학교 성탄 발표회·청소년·청년부 성탄 발표회·헌아식 및 세례식)·18장 추가 · 행사 앨범 10개(59장) 사진별 caption 제거(앨범 제목·날짜·배지·설명은 유지) · 사진 라이트박스 모바일 좌우 스와이프 · 상단 헤더 스크롤 숨김·로고 투명 PNG 누끼·라이트 모드 고정 · 우측 하단 빠른 이동 메뉴 애니메이션 · 행사 앨범 10개·사진 59장 · 설교 영상 `&t=2560s`(42:40 설교 시작) · 교역자 명단 정리(유영빈 제거·이옥자 협동전도사) · Pages `built` · HTTPS 적용 |
+| 최종 확인 | **2026-12-31** 기준 `index.html` 969,431 bytes(약 947KB) · 2027년 1월 오.작.밤 **연합 포스터 1장 통합**(방화·운양 5일 내내 연합, 홈 가로 썸네일 + 큼직한 연합·금식 강조 배너, 포스터 탭 와이드 대표 카드, 모달 연합 배너) · 푸터 헌금 계좌 2곳(운양 수협 1130-0051-7532 · 예금주 두란노교회 / 방화 수협 1010-0549-8379, 각각 복사 버튼) · 담임목사·섬기는 분들 2탭 분리(2026-12-30: `switchPastorTab`, 탭 1 `담임목사` / 탭 2 `섬기는 분들`, 드롭다운·모바일 메뉴 `navGo(..., {pastorTab})`, 앵커 `pastor-main`·`pastor-tv`·`pastor-staff`) · 교역자 명단 정리(2026-12-30: 유영빈 전도사 표기 3곳 제거, 이옥자 전도사를 협동전도사로 이동) · 2026-12-27 주보 반영(설교 「가는 세월 그 누구가 잡을 수 있나요」·목장 나눔지·교회 소식 11건·다음 주 봉사자·1월 릴레이 기도표·주보 모달·예배별 본문말씀보기 개역개정 갱신) · 성탄 행사 앨범 4개(성탄 감사예배·주일학교 성탄 발표회·청소년·청년부 성탄 발표회·헌아식 및 세례식)·18장 추가 · 행사 앨범 10개(59장) 사진별 caption 제거(앨범 제목·날짜·배지·설명은 유지) · 사진 라이트박스 모바일 좌우 스와이프 · 상단 헤더 스크롤 숨김·로고 투명 PNG 누끼·라이트 모드 고정 · 우측 하단 빠른 이동 메뉴 애니메이션 · 행사 앨범 10개·사진 59장 · 설교 영상 `&t=2560s`(42:40 설교 시작) · 교역자 명단 정리(유영빈 제거·이옥자 협동전도사) · Pages `built` · HTTPS 적용 |
 
 ---
 
@@ -44,24 +44,25 @@
 - `CNAME` 파일 내용은 `durannochurch.com` 한 줄입니다. **지우면 커스텀 도메인이 풀립니다.**
 - HTTPS는 GitHub Pages의 Let's Encrypt 인증서로 자동 갱신됩니다. 인증서 파일을 저장소에 넣지 마세요.
 
-### 1-2. 2026-12-31 현재 상태 (12/27 주보·설교 영상 반영 후 · 교역자 명단 정리 · 담임목사·섬기는 분들 2탭 분리 · 푸터 헌금 계좌 2곳 · 담임목사 사진 슬라이드쇼·인사말·친필 서명 · 2027년 1월 오.작.밤 포스터·홈 가로 썸네일)
+### 1-2. 2026-12-31 현재 상태 (12/27 주보·설교 영상 반영 후 · 교역자 명단 정리 · 담임목사·섬기는 분들 2탭 분리 · 푸터 헌금 계좌 2곳 · 담임목사 사진 슬라이드쇼·인사말·친필 서명 · 2027년 1월 오.작.밤 연합 포스터 1장 통합·홈 가로 썸네일)
 
 | 항목 | 현재 값 |
 | --- | --- |
-| `index.html` | 968,653 bytes · **7,642줄** (단일 파일, 빌드 없음) |
+| `index.html` | 969,431 bytes · **7,632줄** (단일 파일, 빌드 없음) |
 | 최신 주보 | **2026-12-27 주보** 반영 — 주일 설교 「가는 세월 그 누구가 잡을 수 있나요」(창세기 16:15~17:1, 이상문 담임목사), 목장 나눔지(질문 6개·기도제목), 방화·운양 예배별 말씀 카드 10개(개역개정 `scriptureText` 갱신, 운양 주일저녁은 「시므온과 안나」 눅 2:34~40), 교회 소식 11건, 다음 주 봉사자, 1월 릴레이 기도표, 온라인 주보 모달, 오.작.밤 주기(매월 첫 주간·2월 셋째 주간) |
 | 설교 영상 | `WEEKLY_DATA.sermon.youtubeUrl` = `https://www.youtube.com/watch?v=YGo2zA85lpo&t=2560s` (12/27 송년주일 3부 `[두란노교회-두목TV] 26-12-27-주일-송년주일 3부`, `&t=2560s` = 42:40 설교 시작, 2026-12-27 반영) — 매주 주일 15:00 예약 작업이 새 영상으로 교체하고 설교 시작 시각을 `&t={초}s`로 붙임 |
 | 행사 사진 | 앨범 **10개 · 사진 59장** (`assets/events/` 폴더 10개) — 2026-12-25 성탄 앨범 4개·18장 추가, 같은 날 기존 6개 앨범 41장을 포함한 전 앨범의 사진별 `caption` 제거(앨범 `title`·`date`·`campusLabel`·`host`·`place`·`desc`는 유지) |
 | 가족 사업장 | 39곳 표 (검색 UI는 2026-12-06 제거, `693174a`) |
 | 모달 | 12종 (2026-12-11 예배 라이브 팝업 추가) |
 | 온라인 헌금 계좌 | 푸터 `온라인 헌금 안내`에 두 줄: **운양 `수협 1130-0051-7532 (운양)` · 예금주: 두란노교회** / **방화 `수협 1010-0549-8379 (방화)`**(방화 계좌는 예금주 표기 없음 — 확인 전 임의 표기 금지). 줄마다 `복사` 버튼(`copyText('1130-0051-7532'…)` / `copyText('1010-0549-8379'…)`). 온라인 헌금 QR 모달 문구에도 두 계좌 병기(QR 이미지는 1130-0051-7532 계좌용 포스터) |
-| 오.작.밤 포스터 | **2027년 1월 오.작.밤** — 세로 포스터 `assets/ojakbam-2027-poster.jpg`(1447×2048, 430,019 bytes)를 **서울방화·김포운양 두 카드에 같은 이미지로** 표시(`union: true`). 홈 '다음 집회'는 가로 썸네일 `assets/ojakbam-2027-thumb.jpg`(2048×1152, 370,063 bytes) 폭 전체 배너. 포스터 아래 공지 한 줄(`notice` — 📢 5일 내내 연합 · 🔥 전교인 5일 금식)이 홈 배너·포스터 카드·상세 모달에 표시 |
+| 오.작.밤 포스터 | **2027년 1월 오.작.밤 (방화·운양 5일 내내 연합 — 포스터 1장 통합)** — 세로 포스터 `assets/ojakbam-2027-poster.jpg`(1447×2048, 430,019 bytes)를 `POSTERS_DATA`의 단일 항목(`otnight-2027-01-union`, `campus: "union"`, `union: true`)으로 표시. 예배당 필터(전체/서울방화/김포운양) 어느 쪽에서도 이 1장이 보임. 홈 '다음 집회'는 가로 썸네일 `assets/ojakbam-2027-thumb.jpg`(2048×1152, 370,063 bytes) 폭 전체 배너 + 큼직한 연합·금식 강조 배너(`buildPosterNoticeHtml`: 파란 줄 📢 5일 내내 서울방화 · 김포운양 연합 집회 / 빨간 줄 🔥 전교인 5일 금식 (한 끼 & 하루 금식)). 포스터 탭은 가운데 정렬 와이드 대표 카드(`buildPosterFeatureCardHtml`), 상세 모달은 예배당 전환 탭 대신 큰 '방화 · 운양 5일 내내 연합' 배너(`#posterModalUnionBanner`) |
 | 배포 상태 | `gh-pages`·`main` 같은 커밋 · Pages `built` · `https_enforced: true` |
 
 #### 2026-12-05 ~ 12-31 최근 반영 이력 (최신순)
 
 | 커밋 | 내용 |
 | --- | --- |
+| (2026-12-31 통합) | **오.작.밤 포스터 1장 통합 + 연합·금식 강조 확대**: "포스터 그냥 하나로 통일하는게 낫겠다 대신 연합이라고 좀 더 크게 강조하자" 요청으로 방화·운양 두 카드(`otnight-2027-01-banghwa` / `-unyang`)를 `otnight-2027-01-union`(`campus: "union"`, `campusLabel: "방화·운양 연합"`) 1장으로 통합. `posterMatchesCampus`가 `union`·`all` 포스터를 모든 예배당 필터(전체·서울방화·김포운양)에 표시. **홈 '다음 집회'**(`buildHomePosterPreviewHtml`): 가로 썸네일 배너 + 강조 배너만 두고, 같은 세로 포스터를 두 번 보여 주던 예배당 카드 2장 제거(자식 1개, `sm:col-span-2`). **`buildPosterNoticeHtml`**: amber 한 줄 공지 → 파란 줄 「📢 5일 내내 서울방화 · 김포운양 연합 집회」(홈 26px / 모달 18px / 카드 20px) + 「이번 집회는 5일 내내 방화·운양 연합으로 진행됩니다」, 빨간 줄 「🔥 전교인 5일 금식 (한 끼 & 하루 금식)」 두 줄 강조 배너(`variant` `banner`/`modal`/`card`). `notice` 필드 `{ unionLead, union, unionSub, fastLead, fastParen, fastSub }`. **포스터 탭**(`renderPosters`): 1장이면 `buildPosterFeatureCardHtml`(가운데 정렬 `max-w-4xl` 와이드 대표 카드 — 왼쪽 세로 포스터·오른쪽 강조 배너와 정보), 2장 이상이면 `buildPosterGridCardHtml`. 예배당 안내 문구 「방화·운양 연합 집회 포스터는 예배당 선택과 관계없이 함께 표시됩니다.」 **상세 모달**: `posterModalCampusBar`·`posterModalCampusSwitch`·`posterModalCampusNote` 제거, 그 자리에 `#posterModalUnionBanner` 「📢 방화 · 운양 5일 내내 연합」(파란 바·금색 구분선), 포스터 아래 `#posterModalNotice`는 `'modal'` 크기. 라이트박스·YouTube 버튼·닫기·말씀 인도 줄 조건부는 그대로 |
 | (2026-12-31) | **2027년 1월 오.작.밤 포스터·홈 가로 썸네일 + 5일 연합·금식 공지**: 첨부 원본 그대로 `assets/ojakbam-2027-poster.jpg`(세로 1447×2048) · `assets/ojakbam-2027-thumb.jpg`(가로 2048×1152) 추가. `POSTERS_DATA` 두 카드(서울방화·김포운양)에 **같은 세로 포스터** 연결·`posterPending` 제거, `union: true`·`notice`·`imageAlt` 필드 추가. 제목 「5일간의 작정 밤기도회 2027년 승리를 위한 오작밤」·주제 「주님이면 우린 충분합니다」·구절 「주여! 들으소서 주여! 용서하소서 주여! 행하소서」(단 9:19)·일시 2027년 1월 4일(월)~8일(금) 매일 저녁 7시 50분·장소 2층 그레이스홀. **홈 '다음 집회' 미리보기**(`buildHomePosterPreviewHtml`): 가로 썸네일(`HOME_OJAKBAM_BANNER`)을 `sm:col-span-2` 폭 전체 16:9 배너로 크게, 바로 아래 공지 한 줄(`buildPosterNoticeHtml(featured, 'banner')`, `data-poster-notice`), 이어서 방화·운양 카드 2장(같은 포스터 썸네일 + 날짜·시간·장소). **포스터 탭 카드**(`renderPosters`)와 **상세 모달**(`#posterModalNotice`, 포스터 아래)·홈 배너에 공지 한 줄: 「📢 5일 내내 연합 — 방화·운양 연합으로 진행됩니다 · 🔥 전교인 5일 금식 — 한 끼 & 하루 금식으로 동참합니다」(amber 박스 + 파랑/빨강 칩). 모달은 연합 표시(제목·시간 `· 방화·운양 연합`, `#posterModalCampusNote` 「이번 집회는 5일 내내 방화·운양 연합으로 진행되어 두 예배당 포스터가 같습니다」), 말씀 인도 줄(`#posterModalSpeakerRow`)은 `speaker` 값이 있을 때만 표시(이번 포스터에 없어 숨김 — 기존 「이상문 담임목사」 삭제). `openPosterZoom` 라이트박스 제목도 연합 표기. 포스터 탭 안내문의 「5일간 말씀 순서」 문구 정리 |
 | (2026-12-30) | **담임목사 사진 확대·자동 슬라이드쇼**: 탭 1 상단 2열을 좌 `lg:col-span-5`(사진) / 우 `lg:col-span-7`(학력·TV)로 넓히고 메인 사진을 `aspect-[4/4.5]`(모바일·태블릿은 가운데 정렬 `max-w-md sm:max-w-lg`)로 키움. 사진은 두 레이어(`#pastorMainImg`·`#pastorMainImgNext`, `.pastor-slide`) 교차 페이드(opacity `.7s ease-in-out`) + 은은한 스케일(`1.0 → 1.03`, 4.4s)로 **4초마다** 4장이 자동 순환(`PASTOR_SLIDE_INTERVAL = 4000`, `selectPastorPhoto`·`syncPastorSlideshow`·`initPastorSlideshow`). 썸네일·하단 도트(`#pastorSlideDots`) 클릭 시 즉시 전환 후 4초 리셋, 캡션(`#pastorPhotoTitle`·`#pastorPhotoCaption`)·썸네일 테두리·도트 동기화. 호버(`pointerenter/leave`)·키보드 포커스(`:focus-visible`)·라이트박스 열림·`섬기는 분들` 탭/다른 페이지·브라우저 백그라운드·`prefers-reduced-motion`에서는 자동 전환 정지. 전환이 끝나면 보이는 레이어가 늘 `#pastorMainImg`가 되도록 id를 맞바꾸고 `#pastorSlideStage.dataset.slideIndex` 갱신. 학력 목록은 우측 열이 좁아져 2단 → 1단(`space-y-1.5`)으로 정돈 |
 | (2026-12-30) | **담임목사 인사말 · 목회 비전 + 친필 서명**: 탭 1의 상단 2열 **바로 아래 전체 폭**에 `#pastor-greeting` 섹션(카드 `bg-duranno-50`, `#pastorGreetingTitle`) 추가 — 부제 `할렐루야! …환영합니다.`, 본문 2문단, 인용 박스 2개(`border-l-4 border-star-orange`), `우리 두란노교회가 꿈꾸는 비전` 3항목(`md:grid-cols-3` 번호 카드), 맺음말, 서명 줄(`두란노교회 담임목사 이상문`) 오른쪽에 친필 서명 이미지 `assets/pastor-signature.png`(526×209 투명 PNG, 먹색 `#2C2428` 단색 + 알파, `h-12 sm:h-14`). 서명은 2027년 축복의 말씀 카드 사진(`attachments/2026-12-30/photo-77fd7f4134374ad485f2bf9b7ee9f3f0.jpg`) 오른쪽 아래 `이상문` 손글씨만 꺼낸 것(앞의 손글씨 `담임목사` 제외) |
@@ -217,7 +218,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 | 1 | 문서 머리 | `<head>` | 문자셋, 뷰포트, robots, 네이버 소유확인, canonical, JSON-LD, description, 파비콘, og/twitter, `<title>` |
 | 2 | ★ 매주 수정 구역 시작 | `★ [매주 수정 구역]` | `WEEKLY_DATA` (주보 데이터 전체) |
 | 3 | 약어 데이터 | `ACRONYMS_DATA` | 두란노 약어 해설 11가지 |
-| 4 | 포스터 데이터 | `POSTERS_DATA` | 집회 포스터 (2026-12-31 현재 오.작.밤 2장 — 방화·운양 같은 포스터) |
+| 4 | 포스터 데이터 | `POSTERS_DATA` | 집회 포스터 (2026-12-31 현재 오.작.밤 1장 — 방화·운양 연합 통합 포스터) |
 | 5 | 사진 경로 설정 | `MEDIA_CONFIG` | 담임목사님 사진 4종, 예배당별 성전 사진 |
 | 6 | 행사 사진 데이터 | `EVENT_PHOTOS_DATA` | 행사 앨범 배열 |
 | 7 | ★ 매주 수정 구역 끝 | `★ [매주 수정 구역 끝]` | 여기까지가 "데이터 구역" |
@@ -389,17 +390,17 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 | 필드 | 설명 |
 | --- | --- |
 | `category` | `"오.작.밤"` — **데이터에 있는 값만 탭으로 자동 생성** (`"부흥성회"`를 추가하면 탭도 생김) |
-| `campus` | `"banghwa"` / `"unyang"` / `"all"` |
+| `campus` | `"banghwa"` / `"unyang"` / `"union"` / `"all"` (`union` = 방화·운양 연합 집회 — 예배당 필터 전체·서울방화·김포운양 어느 쪽에서도 표시) |
 | `imageSrc` | 파일 경로(`assets/...`) 또는 Base64 Data URI |
 | `imageAlt` | 포스터 이미지 대체 텍스트(없으면 제목+예배당명으로 자동 생성) |
 | `posterPending` | `true`면 "준비 중" 안내, 이미지를 넣으면 이 줄을 삭제 |
-| `union` | `true`면 예배당 연합 집회 — 상세 모달 제목·시간에 `· 방화·운양 연합`을 붙이고 `#posterModalCampusNote` 안내를 표시 |
-| `notice` | 포스터 아래 공지 한 줄 `{ union, fast }` — `buildPosterNoticeHtml`이 amber 강조 박스(📢 5일 내내 연합 · 🔥 전교인 5일 금식)로 그립니다. 홈 배너(`variant 'banner'`)·포스터 카드·상세 모달(`'card'`)에 표시 |
+| `union` | `true`면 예배당 연합 집회 — 상세 모달 제목·시간에 `· 방화·운양 연합`을 붙이고 모달 상단에 `#posterModalUnionBanner` 「📢 방화 · 운양 5일 내내 연합」 배너를 띄움 (예배당 전환 탭 없음) |
+| `notice` | 포스터 아래 연합·금식 강조 배너 `{ unionLead, union, unionSub, fastLead, fastParen, fastSub }` — `buildPosterNoticeHtml`이 파란 줄(📢 5일 내내 / 서울방화 · 김포운양 연합 집회)과 빨간 줄(🔥 전교인 5일 금식 (한 끼 & 하루 금식)) 두 줄로 큼직하게 그립니다. 홈 배너(`variant 'banner'` — 한 줄, 26px)·포스터 카드(`'card'`)·상세 모달(`'modal'`)에 표시 |
 | `schedule[]` | 상세 모달의 "5일간 말씀 순서" 표 `{day,dow,dept,text,theme}` |
 | `themeStyle` | 카드 배경 테마 클래스 접미사 (`sky-blue`, `deep-navy` 등 `.poster-theme-*`) |
 
-- **2026-12-31 현재**: **2027년 1월 오.작.밤**(방화·운양, `otnight-2027-01-banghwa` / `otnight-2027-01-unyang`) 2장뿐이며, 5일 내내 방화·운양 연합으로 진행되어 **두 카드가 같은 세로 포스터**(`assets/ojakbam-2027-poster.jpg`)를 씁니다(`union: true`, `posterPending` 없음). 홈 하단 미리보기(`HOME_OJAKBAM_BANNER` — `assets/ojakbam-2027-thumb.jpg`)는 가로 썸네일 전체 폭 배너 + 공지 한 줄 + 방화·운양 카드 2장이고, 정규 새벽예배 안내(`CAMPUS_INFO.schedules`)는 그대로입니다.
-- **포스터를 새로 받으면**: 원본 이미지를 `assets/`에 그대로 복사하고 `imageSrc`만 바꿉니다. 홈 가로 배너는 `HOME_OJAKBAM_BANNER.src`(가로형이 없으면 `POSTERS_DATA[0].imageSrc`를 쓰도록 바꾸면 됨), 공지는 `notice`, 연합 집회 표시는 `union: true`로 조정합니다.
+- **2026-12-31 현재**: **2027년 1월 오.작.밤** 연합 포스터 **1장**(`otnight-2027-01-union`, `campus: "union"`, `union: true`, `posterPending` 없음)뿐입니다. 5일 내내 방화·운양 연합으로 진행되어 포스터를 하나로 통합했습니다 — 예배당 필터(전체/서울방화/김포운양) 어느 쪽을 눌러도 이 1장이 보입니다. 홈 하단 미리보기(`HOME_OJAKBAM_BANNER` — `assets/ojakbam-2027-thumb.jpg`)는 가로 썸네일 전체 폭 배너 + 큼직한 연합·금식 강조 배너이고(예배당 카드 2장 없음), 포스터 탭은 1장일 때 가운데 정렬 와이드 대표 카드(`buildPosterFeatureCardHtml`), 상세 모달은 큰 '방화 · 운양 5일 내내 연합' 배너(`#posterModalUnionBanner`)를 띄웁니다. 정규 새벽예배 안내(`CAMPUS_INFO.schedules`)는 그대로입니다.
+- **포스터를 새로 받으면**: 원본 이미지를 `assets/`에 그대로 복사하고 `imageSrc`만 바꿉니다. 홈 가로 배너는 `HOME_OJAKBAM_BANNER.src`(가로형이 없으면 `POSTERS_DATA[0].imageSrc`를 쓰도록 바꾸면 됨), 공지는 `notice`, 연합 집회 표시는 `union: true`로 조정합니다. 데이터가 1장이면 포스터 탭은 와이드 대표 카드(`buildPosterFeatureCardHtml`), 2장 이상이면 기본 그리드 카드(`buildPosterGridCardHtml`)로 그려집니다. 연합 집회는 `campus: "union"`으로 두면 예배당 필터 어느 쪽에서도 보입니다.
 
 - **Base64를 넣지 않는 것을 권장합니다.** 포스터 원본이 없어 임시로 넣어 둔 것이며, 파일 하나가 수백 KB씩 `index.html`을 불립니다. 새 포스터는 `assets/`에 파일로 넣고 경로만 적으세요.
 - 포스터를 내릴 때는 배열에서 해당 객체를 **삭제**하면 카드·탭·모달이 함께 사라집니다. (홈 배너를 함께 내려야 하는 경우가 많습니다 — 아래 참고)
