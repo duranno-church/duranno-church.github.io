@@ -11,7 +11,7 @@
 | 기술 | HTML + Tailwind CSS(CDN) + Vanilla JavaScript **단일 파일** (`index.html`) |
 | 빌드 | **없음.** 파일을 그대로 올리면 그대로 서비스됩니다. |
 | 서버 비용 | **0원** (GitHub Pages 무료 + Google Sheets/Apps Script 무료) |
-| 최종 확인 | **2026-12-31** 기준 `index.html` 969,431 bytes(약 947KB) · 2027년 1월 오.작.밤 **연합 포스터 1장 통합**(방화·운양 5일 내내 연합, 홈 가로 썸네일 + 큼직한 연합·금식 강조 배너, 포스터 탭 와이드 대표 카드, 모달 연합 배너) · 푸터 헌금 계좌 2곳(운양 수협 1130-0051-7532 · 예금주 두란노교회 / 방화 수협 1010-0549-8379, 각각 복사 버튼) · 담임목사·섬기는 분들 2탭 분리(2026-12-30: `switchPastorTab`, 탭 1 `담임목사` / 탭 2 `섬기는 분들`, 드롭다운·모바일 메뉴 `navGo(..., {pastorTab})`, 앵커 `pastor-main`·`pastor-tv`·`pastor-staff`) · 교역자 명단 정리(2026-12-30: 유영빈 전도사 표기 3곳 제거, 이옥자 전도사를 협동전도사로 이동) · 2026-12-27 주보 반영(설교 「가는 세월 그 누구가 잡을 수 있나요」·목장 나눔지·교회 소식 11건·다음 주 봉사자·1월 릴레이 기도표·주보 모달·예배별 본문말씀보기 개역개정 갱신) · 성탄 행사 앨범 4개(성탄 감사예배·주일학교 성탄 발표회·청소년·청년부 성탄 발표회·헌아식 및 세례식)·18장 추가 · 행사 앨범 10개(59장) 사진별 caption 제거(앨범 제목·날짜·배지·설명은 유지) · 사진 라이트박스 모바일 좌우 스와이프 · 상단 헤더 스크롤 숨김·로고 투명 PNG 누끼·라이트 모드 고정 · 우측 하단 빠른 이동 메뉴 애니메이션 · 행사 앨범 10개·사진 59장 · 설교 영상 `&t=2560s`(42:40 설교 시작) · 교역자 명단 정리(유영빈 제거·이옥자 협동전도사) · Pages `built` · HTTPS 적용 |
+| 최종 확인 | **2026-12-31** 기준 `index.html` 1,026,880 bytes(약 1.00MB) · 2026~2027 **송구영신예배 탭·메인 안내 팝업**(2027-01-01 02:00 KST 자동 만료 `SONGGU_EXPIRE_AT`) · **사진 크게 보기 확대·이동**(휠·핀치 줌 1.0x~4.0x, 확대 후 드래그 이동, −/+/초기화, 더블클릭 1x↔2x) · 2027년 1월 오.작.밤 **연합 포스터 1장 통합**(방화·운양 5일 내내 연합, 홈 가로 썸네일 + 큼직한 연합·금식 강조 배너, 포스터 탭 와이드 대표 카드, 모달 연합 배너) · 푸터 헌금 계좌 2곳(운양 수협 1130-0051-7532 · 예금주 두란노교회 / 방화 수협 1010-0549-8379, 각각 복사 버튼) · 담임목사·섬기는 분들 2탭 분리(2026-12-30: `switchPastorTab`, 탭 1 `담임목사` / 탭 2 `섬기는 분들`, 드롭다운·모바일 메뉴 `navGo(..., {pastorTab})`, 앵커 `pastor-main`·`pastor-tv`·`pastor-staff`) · 교역자 명단 정리(2026-12-30: 유영빈 전도사 표기 3곳 제거, 이옥자 전도사를 협동전도사로 이동) · 2026-12-27 주보 반영(설교 「가는 세월 그 누구가 잡을 수 있나요」·목장 나눔지·교회 소식 11건·다음 주 봉사자·1월 릴레이 기도표·주보 모달·예배별 본문말씀보기 개역개정 갱신) · 성탄 행사 앨범 4개(성탄 감사예배·주일학교 성탄 발표회·청소년·청년부 성탄 발표회·헌아식 및 세례식)·18장 추가 · 행사 앨범 10개(59장) 사진별 caption 제거(앨범 제목·날짜·배지·설명은 유지) · 사진 라이트박스 모바일 좌우 스와이프 · 상단 헤더 스크롤 숨김·로고 투명 PNG 누끼·라이트 모드 고정 · 우측 하단 빠른 이동 메뉴 애니메이션 · 행사 앨범 10개·사진 59장 · 설교 영상 `&t=2560s`(42:40 설교 시작) · 교역자 명단 정리(유영빈 제거·이옥자 협동전도사) · Pages `built` · HTTPS 적용 |
 
 ---
 
@@ -44,24 +44,28 @@
 - `CNAME` 파일 내용은 `durannochurch.com` 한 줄입니다. **지우면 커스텀 도메인이 풀립니다.**
 - HTTPS는 GitHub Pages의 Let's Encrypt 인증서로 자동 갱신됩니다. 인증서 파일을 저장소에 넣지 마세요.
 
-### 1-2. 2026-12-31 현재 상태 (12/27 주보·설교 영상 반영 후 · 교역자 명단 정리 · 담임목사·섬기는 분들 2탭 분리 · 푸터 헌금 계좌 2곳 · 담임목사 사진 슬라이드쇼·인사말·친필 서명 · 2027년 1월 오.작.밤 연합 포스터 1장 통합·홈 가로 썸네일)
+### 1-2. 2026-12-31 현재 상태 (12/27 주보·설교 영상 반영 후 · 교역자 명단 정리 · 담임목사·섬기는 분들 2탭 분리 · 푸터 헌금 계좌 2곳 · 담임목사 사진 슬라이드쇼·인사말·친필 서명 · 2027년 1월 오.작.밤 연합 포스터 1장 통합·홈 가로 썸네일 · 송구영신예배 탭·안내 팝업(02:00 KST 자동 만료) · 사진 라이트박스 확대·이동)
 
 | 항목 | 현재 값 |
 | --- | --- |
-| `index.html` | 969,431 bytes · **7,632줄** (단일 파일, 빌드 없음) |
+| `index.html` | 1,026,880 bytes · **8,493줄** (단일 파일, 빌드 없음) |
 | 최신 주보 | **2026-12-27 주보** 반영 — 주일 설교 「가는 세월 그 누구가 잡을 수 있나요」(창세기 16:15~17:1, 이상문 담임목사), 목장 나눔지(질문 6개·기도제목), 방화·운양 예배별 말씀 카드 10개(개역개정 `scriptureText` 갱신, 운양 주일저녁은 「시므온과 안나」 눅 2:34~40), 교회 소식 11건, 다음 주 봉사자, 1월 릴레이 기도표, 온라인 주보 모달, 오.작.밤 주기(매월 첫 주간·2월 셋째 주간) |
 | 설교 영상 | `WEEKLY_DATA.sermon.youtubeUrl` = `https://www.youtube.com/watch?v=YGo2zA85lpo&t=2560s` (12/27 송년주일 3부 `[두란노교회-두목TV] 26-12-27-주일-송년주일 3부`, `&t=2560s` = 42:40 설교 시작, 2026-12-27 반영) — 매주 주일 15:00 예약 작업이 새 영상으로 교체하고 설교 시작 시각을 `&t={초}s`로 붙임 |
 | 행사 사진 | 앨범 **10개 · 사진 59장** (`assets/events/` 폴더 10개) — 2026-12-25 성탄 앨범 4개·18장 추가, 같은 날 기존 6개 앨범 41장을 포함한 전 앨범의 사진별 `caption` 제거(앨범 `title`·`date`·`campusLabel`·`host`·`place`·`desc`는 유지) |
 | 가족 사업장 | 39곳 표 (검색 UI는 2026-12-06 제거, `693174a`) |
-| 모달 | 12종 (2026-12-11 예배 라이브 팝업 추가) |
+| 모달 | 13종 (2026-12-11 예배 라이브 팝업 · 2026-12-31 송구영신예배 안내 팝업 `#songguWelcomeModal` 추가) |
 | 온라인 헌금 계좌 | 푸터 `온라인 헌금 안내`에 두 줄: **운양 `수협 1130-0051-7532 (운양)` · 예금주: 두란노교회** / **방화 `수협 1010-0549-8379 (방화)`**(방화 계좌는 예금주 표기 없음 — 확인 전 임의 표기 금지). 줄마다 `복사` 버튼(`copyText('1130-0051-7532'…)` / `copyText('1010-0549-8379'…)`). 온라인 헌금 QR 모달 문구에도 두 계좌 병기(QR 이미지는 1130-0051-7532 계좌용 포스터) |
 | 오.작.밤 포스터 | **2027년 1월 오.작.밤 (방화·운양 5일 내내 연합 — 포스터 1장 통합)** — 세로 포스터 `assets/ojakbam-2027-poster.jpg`(1447×2048, 430,019 bytes)를 `POSTERS_DATA`의 단일 항목(`otnight-2027-01-union`, `campus: "union"`, `union: true`)으로 표시. 예배당 필터(전체/서울방화/김포운양) 어느 쪽에서도 이 1장이 보임. 홈 '다음 집회'는 가로 썸네일 `assets/ojakbam-2027-thumb.jpg`(2048×1152, 370,063 bytes) 폭 전체 배너 + 큼직한 연합·금식 강조 배너(`buildPosterNoticeHtml`: 파란 줄 📢 5일 내내 서울방화 · 김포운양 연합 집회 / 빨간 줄 🔥 전교인 5일 금식 (한 끼 & 하루 금식)). 포스터 탭은 가운데 정렬 와이드 대표 카드(`buildPosterFeatureCardHtml`), 상세 모달은 예배당 전환 탭 대신 큰 '방화 · 운양 5일 내내 연합' 배너(`#posterModalUnionBanner`) |
+| 송구영신예배 | **2026~2027 송구영신예배 탭 · 메인 안내 팝업** (2026-12-31 추가 · **2027-01-01 02:00 KST 자동 만료** `SONGGU_EXPIRE_AT`) — `#page-posters` 집회 구분에 `송구영신예배` 추가(`전체`·`오.작.밤` 유지). `SONGGU_WORSHIP` 데이터에 방화 1부(21:00)·운양 2부(23:00) 1~5부 전체 순서·교회 소식 5건, 16:9 썸네일 `assets/songgu-2027-thumb.jpg`(2048×1152, 460,935 bytes, 클릭 → 라이트박스), 1부/2부 전환 탭(예배당 필터 서울방화↔1부·김포운양↔2부 연동), `전체` 보기에서는 송구영신예배 대표 카드 + 오.작.밤 대표 카드. 홈 최초 접속 팝업 `#songguWelcomeModal`(썸네일·CTA 클릭 → 팝업 닫고 송구영신예배 탭 이동, `오늘 하루 보지 않기` → `localStorage.durannoSongguWelcomeHideUntil`에 만료 시각 저장, 예배 라이브 팝업과 충돌 방지). **02:00 KST 이후에는 팝업·필터 탭·대표 카드·순서가 모두 자동으로 사라지고 오.작.밤 포스터만 남음** (수동 열기·URL 해시 `#songgu`도 `전체`로 폴백) |
+| 사진 크게 보기 확대·이동 | 공용 라이트박스 `#photoLightboxModal`(2026-12-31 추가) — 마우스 휠·두 손가락 핀치로 **1.0x~4.0x** 확대(커서·가운데 지점 기준), 확대 상태(`scale > 1.01`)에서 마우스·한 손가락 드래그로 이동, `#lightboxZoomBar`(`−` / 배율 `100%` / `+` / `초기화`), 더블클릭 1x↔2x, 닫기·사진 전환 시 자동 리셋. 1.0x 모바일 좌우 스와이프(이전/다음)는 그대로 |
 | 배포 상태 | `gh-pages`·`main` 같은 커밋 · Pages `built` · `https_enforced: true` |
 
 #### 2026-12-05 ~ 12-31 최근 반영 이력 (최신순)
 
 | 커밋 | 내용 |
 | --- | --- |
+| (2026-12-31 송구영신) | **2026~2027 송구영신예배 탭·메인 안내 팝업 + 2027-01-01 02:00 KST 자동 만료**: 원본 순서지 `(방화)송구영신순서지2025-2026 (1).hwp`·`(운양)송구영신순서지2026-2027 (2).hwp`와 썸네일 `attachments/2026-12-31/photo-a6e1469a…jpg`(2048×1152)에서 `assets/songgu-2027-thumb.jpg` 원본 그대로 추가(460,935 bytes, md5 `5c92cf205108bab2795420f2225f6655`). `SONGGU_EXPIRE_AT = Date.parse('2027-01-01T02:00:00+09:00')` 한 곳에서 만료 관리. `SONGGU_WORSHIP` — 방화 1부(서울방화예배당 21:00~22:10, 안수기도 22:10~22:40)·운양 2부(김포운양예배당 22:50~00:30, 안수기도 2027-01-01 00:20~01:00), 1부 경배와 찬양 ~ 5부 신년 축복 안수기도 전 순서(교독·성경봉독 이사야 32장 5~8절 본문·특별찬송·말씀 「존귀한 자는?」 이상문 목사·새벽의 말씀 대상 26:1~19)·교회 소식 및 안내 5건. 오탈자 교정(`각 부서에[서`→`각 부서에서`, `뒷쪽`→`뒤쪽`, `됩니다..`→`됩니다.`, `돋음같이`→`돋음 같이`, `목초파성회`→`목요초교파성회`, `22시 40분까지 입니다`→`22시 40분까지입니다`, `한번씩`→`한 번씩`)과 방화 4부 `찬양=담임목사·축도=다 같이` → `찬양=다 같이·축도=이상문 목사`(운양 순서지 대조 교정). `#page-posters`에 `#songguWorshipSection` 추가, `renderPosters()`가 집회 구분 `송구영신예배`에서 `buildSongguWorshipSectionHtml()`(16:9 썸네일→라이트박스, 요약 바, 1부/2부 탭 `#songguTab-banghwa`·`#songguTab-unyang`, `setSongguCampus`·`setPosterCampus` 연동, `buildSongguSectionCardHtml`·`buildSongguItemHtml`·`buildSongguReadoutHtml`·`buildSongguStepsHtml`), `전체` 보기에서 `buildSongguTeaserCardHtml()` 대표 카드 + 오.작.밤 포스터. 홈 팝업 `#songguWelcomeModal`(MODAL_IDS 등록, `maybeShowSongguWelcome`·`openSongguWorshipFromPopup`·`dismissSongguWelcomeToday`·`closeSongguWelcomeModal`, `openSongguTab`이 송구영신예배 탭으로 이동·상단 스크롤, `showWorshipLive`가 라이브 팝업 열 때 송구영신 팝업 닫음, `startSongguExpiryWatch` 30초 감시로 02:00 KST에 열린 팝업·탭 즉시 내림). URL 해시 `#songgu` 딥링크(만료 후 `전체` 폴백). 만료 후 `송구영신예배` 필터 버튼·대표 카드·순서·팝업 0건, 오.작.밤 포스터·기존 기능 그대로 |
+| (2026-12-31 줌) | **사진 크게 보기 확대·이동(줌/팬)**: 공용 라이트박스 `#photoLightboxModal`의 무대에 id `lightboxStage`, 이미지에 `draggable="false"`·`transform-origin: center`, 하단 `#lightboxZoomBar`(`#lightboxZoomOut` − / `#lightboxZoomLabel` 배율 / `#lightboxZoomIn` + / `#lightboxZoomReset` 초기화)와 안내 `#lightboxZoomHint`. `lightboxZoomState`·`zoomLightboxAt`(커서 기준, 1.0x~4.0x)·`adjustLightboxZoom`(±0.25)·`resetLightboxZoom`·`clampLightboxPan`(무대 밖 이탈 방지)·`applyLightboxZoom`(라벨 %·`dataset.zoom`·`.lb-zoomed`), `window.getLightboxZoom()` 상태 조회. 데스크톱 `wheel`(`passive:false`, `preventDefault`)·`dblclick` 1x↔2x·확대 후 `mousedown/mousemove` 드래그 이동, 모바일 `touchstart/touchmove/touchend` 핀치(두 손가락 거리 비율)·확대 후 한 손가락 이동(1.0x에서는 기존 좌우 스와이프 넘김 유지). `openLightbox`·`updateLightboxView`(사진 전환)·`closeModal('photoLightboxModal')`에서 자동 리셋 |
 | (2026-12-31 통합) | **오.작.밤 포스터 1장 통합 + 연합·금식 강조 확대**: "포스터 그냥 하나로 통일하는게 낫겠다 대신 연합이라고 좀 더 크게 강조하자" 요청으로 방화·운양 두 카드(`otnight-2027-01-banghwa` / `-unyang`)를 `otnight-2027-01-union`(`campus: "union"`, `campusLabel: "방화·운양 연합"`) 1장으로 통합. `posterMatchesCampus`가 `union`·`all` 포스터를 모든 예배당 필터(전체·서울방화·김포운양)에 표시. **홈 '다음 집회'**(`buildHomePosterPreviewHtml`): 가로 썸네일 배너 + 강조 배너만 두고, 같은 세로 포스터를 두 번 보여 주던 예배당 카드 2장 제거(자식 1개, `sm:col-span-2`). **`buildPosterNoticeHtml`**: amber 한 줄 공지 → 파란 줄 「📢 5일 내내 서울방화 · 김포운양 연합 집회」(홈 26px / 모달 18px / 카드 20px) + 「이번 집회는 5일 내내 방화·운양 연합으로 진행됩니다」, 빨간 줄 「🔥 전교인 5일 금식 (한 끼 & 하루 금식)」 두 줄 강조 배너(`variant` `banner`/`modal`/`card`). `notice` 필드 `{ unionLead, union, unionSub, fastLead, fastParen, fastSub }`. **포스터 탭**(`renderPosters`): 1장이면 `buildPosterFeatureCardHtml`(가운데 정렬 `max-w-4xl` 와이드 대표 카드 — 왼쪽 세로 포스터·오른쪽 강조 배너와 정보), 2장 이상이면 `buildPosterGridCardHtml`. 예배당 안내 문구 「방화·운양 연합 집회 포스터는 예배당 선택과 관계없이 함께 표시됩니다.」 **상세 모달**: `posterModalCampusBar`·`posterModalCampusSwitch`·`posterModalCampusNote` 제거, 그 자리에 `#posterModalUnionBanner` 「📢 방화 · 운양 5일 내내 연합」(파란 바·금색 구분선), 포스터 아래 `#posterModalNotice`는 `'modal'` 크기. 라이트박스·YouTube 버튼·닫기·말씀 인도 줄 조건부는 그대로 |
 | (2026-12-31) | **2027년 1월 오.작.밤 포스터·홈 가로 썸네일 + 5일 연합·금식 공지**: 첨부 원본 그대로 `assets/ojakbam-2027-poster.jpg`(세로 1447×2048) · `assets/ojakbam-2027-thumb.jpg`(가로 2048×1152) 추가. `POSTERS_DATA` 두 카드(서울방화·김포운양)에 **같은 세로 포스터** 연결·`posterPending` 제거, `union: true`·`notice`·`imageAlt` 필드 추가. 제목 「5일간의 작정 밤기도회 2027년 승리를 위한 오작밤」·주제 「주님이면 우린 충분합니다」·구절 「주여! 들으소서 주여! 용서하소서 주여! 행하소서」(단 9:19)·일시 2027년 1월 4일(월)~8일(금) 매일 저녁 7시 50분·장소 2층 그레이스홀. **홈 '다음 집회' 미리보기**(`buildHomePosterPreviewHtml`): 가로 썸네일(`HOME_OJAKBAM_BANNER`)을 `sm:col-span-2` 폭 전체 16:9 배너로 크게, 바로 아래 공지 한 줄(`buildPosterNoticeHtml(featured, 'banner')`, `data-poster-notice`), 이어서 방화·운양 카드 2장(같은 포스터 썸네일 + 날짜·시간·장소). **포스터 탭 카드**(`renderPosters`)와 **상세 모달**(`#posterModalNotice`, 포스터 아래)·홈 배너에 공지 한 줄: 「📢 5일 내내 연합 — 방화·운양 연합으로 진행됩니다 · 🔥 전교인 5일 금식 — 한 끼 & 하루 금식으로 동참합니다」(amber 박스 + 파랑/빨강 칩). 모달은 연합 표시(제목·시간 `· 방화·운양 연합`, `#posterModalCampusNote` 「이번 집회는 5일 내내 방화·운양 연합으로 진행되어 두 예배당 포스터가 같습니다」), 말씀 인도 줄(`#posterModalSpeakerRow`)은 `speaker` 값이 있을 때만 표시(이번 포스터에 없어 숨김 — 기존 「이상문 담임목사」 삭제). `openPosterZoom` 라이트박스 제목도 연합 표기. 포스터 탭 안내문의 「5일간 말씀 순서」 문구 정리 |
 | (2026-12-30) | **담임목사 사진 확대·자동 슬라이드쇼**: 탭 1 상단 2열을 좌 `lg:col-span-5`(사진) / 우 `lg:col-span-7`(학력·TV)로 넓히고 메인 사진을 `aspect-[4/4.5]`(모바일·태블릿은 가운데 정렬 `max-w-md sm:max-w-lg`)로 키움. 사진은 두 레이어(`#pastorMainImg`·`#pastorMainImgNext`, `.pastor-slide`) 교차 페이드(opacity `.7s ease-in-out`) + 은은한 스케일(`1.0 → 1.03`, 4.4s)로 **4초마다** 4장이 자동 순환(`PASTOR_SLIDE_INTERVAL = 4000`, `selectPastorPhoto`·`syncPastorSlideshow`·`initPastorSlideshow`). 썸네일·하단 도트(`#pastorSlideDots`) 클릭 시 즉시 전환 후 4초 리셋, 캡션(`#pastorPhotoTitle`·`#pastorPhotoCaption`)·썸네일 테두리·도트 동기화. 호버(`pointerenter/leave`)·키보드 포커스(`:focus-visible`)·라이트박스 열림·`섬기는 분들` 탭/다른 페이지·브라우저 백그라운드·`prefers-reduced-motion`에서는 자동 전환 정지. 전환이 끝나면 보이는 레이어가 늘 `#pastorMainImg`가 되도록 id를 맞바꾸고 `#pastorSlideStage.dataset.slideIndex` 갱신. 학력 목록은 우측 열이 좁아져 2단 → 1단(`space-y-1.5`)으로 정돈 |
@@ -96,7 +100,7 @@
 | `2e94c15` | 부흥성회 종료 정리(광고 팝업·홈 배너·포스터 카드 내림) |
 | `c999dc7` · `ab05da9` · `55f5664` · `9980c4d` | 12월 6일 주보 반영(설교·소식·봉사자·주보 모달·영어주일학교·백영관대학·안내 문구) |
 
-> 이 문서(2026-12-06 최초 작성) 이후 바뀐 것은 **12/6 설교 영상 반영**, **개화산역 성탄트리 앨범**, **행사 사진 문체 통일**, **예배별 본문 말씀 보기(6.9)**, **상단 헤더 숨김·로고 누끼·라이트 모드 고정(2026-12-20)**, **12/20 설교 영상 반영**, **성탄 행사 앨범 4개 추가(2026-12-25)**, **성탄 앨범 사진별 설명 제거·모바일 스와이프(2026-12-25)**, **기존 앨범 6개 사진별 설명 제거(2026-12-25)**, **12/27 주보 반영(2026-12-26)**, **예배 라이브 팝업 썸네일(2026-12-27)**, **12/27 설교 영상 반영**, **설교 시작 시각(`&t=2560s`) 추가(2026-12-27)**, **교역자 명단 정리(2026-12-30)**, **담임목사·섬기는 분들 2탭 분리(2026-12-30)**, **푸터 헌금 계좌 2곳(2026-12-30)**, **담임목사 사진 확대·자동 슬라이드쇼(2026-12-30)**, **담임목사 인사말·목회 비전·친필 서명(2026-12-30)** 열여덟 건이며, 이 문서에 함께 반영했습니다.
+> 이 문서(2026-12-06 최초 작성) 이후 바뀐 것은 **12/6 설교 영상 반영**, **개화산역 성탄트리 앨범**, **행사 사진 문체 통일**, **예배별 본문 말씀 보기(6.9)**, **상단 헤더 숨김·로고 누끼·라이트 모드 고정(2026-12-20)**, **12/20 설교 영상 반영**, **성탄 행사 앨범 4개 추가(2026-12-25)**, **성탄 앨범 사진별 설명 제거·모바일 스와이프(2026-12-25)**, **기존 앨범 6개 사진별 설명 제거(2026-12-25)**, **12/27 주보 반영(2026-12-26)**, **예배 라이브 팝업 썸네일(2026-12-27)**, **12/27 설교 영상 반영**, **설교 시작 시각(`&t=2560s`) 추가(2026-12-27)**, **교역자 명단 정리(2026-12-30)**, **담임목사·섬기는 분들 2탭 분리(2026-12-30)**, **푸터 헌금 계좌 2곳(2026-12-30)**, **담임목사 사진 확대·자동 슬라이드쇼(2026-12-30)**, **담임목사 인사말·목회 비전·친필 서명(2026-12-30)**, **송구영신예배 탭·안내 팝업·02:00 KST 자동 만료(2026-12-31)**, **사진 라이트박스 확대·이동(2026-12-31)** 스무 건이며, 이 문서에 함께 반영했습니다.
 
 ---
 
@@ -168,6 +172,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
     ├── pastor-01-main.jpg ...     담임목사님 사진 4종
     ├── pastor-signature.png       담임목사님 친필 서명 `이상문` (526×209 투명 PNG, 분홍 꽃배경 제거)
     ├── youtube-dumok-banner.jpg   유튜브 두목TV 배너
+    ├── songgu-2027-thumb.jpg      2026~2027 송구영신예배 16:9 썸네일 (2048×1152, 460,935 bytes · 2027-01-01 02:00 KST 자동 만료되는 탭·팝업에만 사용)
     ├── qr-youtube.jpg / qr-bulletin.jpg / qr-offering.jpg   QR 이미지 3종
     └── events/                    ★ 행사 사진 앨범 (2026-12-25 기준 10개 폴더 · 59장)
         ├── 2026-12-25-banghwa-christmas-worship/01.jpg ~ 04.jpg     성탄 감사예배 (서울방화)
@@ -226,7 +231,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 | 9 | 헤더 | `id="main-header"` | 로고(누끼 투명 PNG `#headerLogoImg`), 데스크톱 드롭다운 9개, 모바일 메뉴, 방문자 수 · 스크롤 방향에 따라 숨김/복귀(`initHeaderScrollHide`) |
 | 10 | 페이지 섹션 | `id="page-home"` … `id="page-location"` | 10개 페이지 본문 |
 | 11 | 푸터 | `교회 공식 채널 바로가기` | 유튜브·인스타·카카오톡 버튼, 주소 |
-| 12 | 모달 | `id="...Modal"` 12종 | 목장 나눔지, 온라인 주보, 포스터 상세, 목사님 사진, 주보 QR, 헌금 QR, 라이트박스, 예배 라이브 팝업, 게시판 4종 |
+| 12 | 모달 | `id="...Modal"` 13종 | 목장 나눔지, 온라인 주보, 포스터 상세, 목사님 사진, 주보 QR, 헌금 QR, 라이트박스, 예배 라이브 팝업, 송구영신예배 안내 팝업(`#songguWelcomeModal`, 2027-01-01 02:00 KST 자동 만료), 게시판 4종 |
 | 13 | 메인 스크립트 | `const VALID_PAGES` | 라우팅(`navigateTo`), 데이터 바인딩, 렌더러, 배너 슬라이드, 게시판 API |
 | 14 | 게시판 운영 안내 | `[게시판 운영 안내]` | 시트·Apps Script 구조 주석 (파일 끝) |
 
@@ -251,6 +256,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
   (`switchHubTab('news'|'volunteers'|'relay'|'clubs'|'business'|'events')`, 패널 id `hubPanel-*`)
 - `pastor` 페이지 안의 2개 탭: **담임목사** / **섬기는 분들** (2026-12-30 추가)
   (`switchPastorTab('senior'|'staff')`, 탭 버튼 `#pastorTab-senior`·`#pastorTab-staff`, 패널 `#pastorPanel-senior`·`#pastorPanel-staff`, 앵커 `#pastor-main`·`#pastor-tv`(탭 1 안) / `#pastor-staff`(탭 2 안))
+- `posters` 페이지의 **집회 구분** 필터: `전체` / `오.작.밤` / `송구영신예배`(2026-12-31 추가, `SONGGU_EXPIRE_AT`=2027-01-01 02:00 KST 이후에는 `송구영신예배` 버튼과 해당 영역이 사라지고 `전체`로 폴백). **예배당** 필터 `서울방화`↔1부, `김포운양`↔2부 자동 연동. URL 해시 `#songgu`는 송구영신예배 탭 딥링크(만료 후 `전체`).
 - `navGo(page, anchorId, opts)`는 `opts.pastorTab`(`'senior'|'staff'`)이 있으면 `switchPastorTab(opts.pastorTab)`으로 탭을 연 뒤 `navigateTo(page, true, false)`로 이동·스크롤합니다(드롭다운 `navDrop-pastor`·모바일 `mobPanel-pastor` 항목 모두 이 방식). `navigateTo('pastor')` 등으로 페이지에 다시 들어오면 마지막으로 본 탭이 그대로 보이고, 첫 진입은 `DOMContentLoaded`의 `switchPastorTab('senior')`로 `담임목사` 탭입니다.
 
 ### 5-2. 데이터가 화면에 붙는 방식 (중요)
@@ -400,6 +406,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 | `themeStyle` | 카드 배경 테마 클래스 접미사 (`sky-blue`, `deep-navy` 등 `.poster-theme-*`) |
 
 - **2026-12-31 현재**: **2027년 1월 오.작.밤** 연합 포스터 **1장**(`otnight-2027-01-union`, `campus: "union"`, `union: true`, `posterPending` 없음)뿐입니다. 5일 내내 방화·운양 연합으로 진행되어 포스터를 하나로 통합했습니다 — 예배당 필터(전체/서울방화/김포운양) 어느 쪽을 눌러도 이 1장이 보입니다. 홈 하단 미리보기(`HOME_OJAKBAM_BANNER` — `assets/ojakbam-2027-thumb.jpg`)는 가로 썸네일 전체 폭 배너 + 큼직한 연합·금식 강조 배너이고(예배당 카드 2장 없음), 포스터 탭은 1장일 때 가운데 정렬 와이드 대표 카드(`buildPosterFeatureCardHtml`), 상세 모달은 큰 '방화 · 운양 5일 내내 연합' 배너(`#posterModalUnionBanner`)를 띄웁니다. 정규 새벽예배 안내(`CAMPUS_INFO.schedules`)는 그대로입니다.
+- **송구영신예배 (2026-12-31 추가 · 6.12 참고)**: `POSTERS_DATA`와 별도로 데이터 구역의 `SONGGU_WORSHIP`·`SONGGU_EXPIRE_AT`(2027-01-01 02:00 KST)이 `#page-posters`의 집회 구분 `송구영신예배` 탭·대표 카드·메인 팝업(`#songguWelcomeModal`)을 그립니다. 만료 후에는 이 탭·카드·팝업이 모두 자동으로 사라지고 `POSTERS_DATA`의 오.작.밤 포스터만 남습니다.
 - **포스터를 새로 받으면**: 원본 이미지를 `assets/`에 그대로 복사하고 `imageSrc`만 바꿉니다. 홈 가로 배너는 `HOME_OJAKBAM_BANNER.src`(가로형이 없으면 `POSTERS_DATA[0].imageSrc`를 쓰도록 바꾸면 됨), 공지는 `notice`, 연합 집회 표시는 `union: true`로 조정합니다. 데이터가 1장이면 포스터 탭은 와이드 대표 카드(`buildPosterFeatureCardHtml`), 2장 이상이면 기본 그리드 카드(`buildPosterGridCardHtml`)로 그려집니다. 연합 집회는 `campus: "union"`으로 두면 예배당 필터 어느 쪽에서도 보입니다.
 
 - **Base64를 넣지 않는 것을 권장합니다.** 포스터 원본이 없어 임시로 넣어 둔 것이며, 파일 하나가 수백 KB씩 `index.html`을 불립니다. 새 포스터는 `assets/`에 파일로 넣고 경로만 적으세요.
@@ -533,6 +540,52 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 - **방화 계좌**: 라벨 `수협`, 번호 `1010-0549-8379 (방화)`, 버튼 `copyText('1010-0549-8379', '방화 수협 헌금 계좌번호가 복사되었습니다.')`. **방화 계좌의 예금주는 확인되지 않아 표기하지 않았습니다.** 확인되면 라벨 `수협`을 `수협 · 예금주: ○○○`로 고치세요.
 - **온라인 헌금 QR 모달(`#offeringQrModal`)**: 이미지 `assets/qr-offering.jpg`는 1130-0051-7532 계좌용 포스터(그림 안에 계좌·예금주 인쇄)이므로 이미지는 그대로 두고, 아래 문구에 두 계좌를 병기합니다: `계좌: 수협 1130-0051-7532 (운양 · 예금주: 두란노교회)` / `수협 1010-0549-8379 (방화)`.
 - 계좌를 바꿀 때는 이 절의 네 곳(푸터 번호 표시·푸터 `copyText` 인자·버튼 `aria-label`·모달 문구)을 함께 고치세요.
+
+---
+
+### 6.12 송구영신예배 탭 · 메인 안내 팝업 · 2027-01-01 02:00 KST 자동 만료 (2026-12-31 추가)
+
+2026~2027 송구영신예배(2026-12-31 목) 안내를 `부흥회 · 포스터` 페이지의 **`송구영신예배` 탭**과 **메인 안내 팝업**으로 보여 주고, **2027-01-01 새벽 2시(KST)**가 지나면 사용자 화면에서 자동으로 사라지게 한 기능입니다.
+
+- **데이터 (데이터 구역, `POSTERS_DATA` 바로 아래)**
+  - `const SONGGU_EXPIRE_AT = Date.parse('2027-01-01T02:00:00+09:00');` — 만료 기준 시각(ms) **한 곳** 정의. `isSongguActive(now)`가 `Date.now() < SONGGU_EXPIRE_AT`로 판단합니다.
+  - `SONGGU_WORSHIP` — `thumbSrc: 'assets/songgu-2027-thumb.jpg'`(2048×1152, 원본 그대로), `scriptureRef: '이사야 32:8'`·`scriptureText`, `dateLabel: '2026년 12월 31일(목)'`, `summaryTime: '1부 방화 저녁 9시 · 2부 운양 저녁 11시'`, `campuses.banghwa`(1부·서울방화예배당 21:00)·`campuses.unyang`(2부·김포운양예배당 23:00). 각 예배당: `dateTime`·`ansuTime`·`intro`·`sections[]`(1부~5부: `part`·`title`·`time`·`leader`·`subtitle`·`place`·`readout`(교독)·`items[]`(찬양·찬송·성경봉독 `verses`·특별찬송·말씀·축도·새벽의 말씀)·`steps[]`(5부 안수기도 참여 순서))·`notices[]`(교회 소식 및 안내 5건).
+  - 원본은 `(방화)송구영신순서지2025-2026 (1).hwp`·`(운양)송구영신순서지2026-2027 (2).hwp`. **교회 소식 및 안내(2쪽)는 HWP 본문이 아니라 그림**이라 렌더링 화면에서 옮겨 적었습니다.
+- **포스터 탭 (`#page-posters`)**
+  - 집회 구분 필터: `전체` / `오.작.밤` / `송구영신예배`. `송구영신예배` 탭 → `#songguWorshipSection`에 `buildSongguWorshipSectionHtml()`: 16:9 썸네일(`#songguThumbBtn`, 클릭 시 `openSongguZoom()` → 라이트박스 원본) → 요약 바(일시·1부/2부·이사야 32:8) → 1부/2부 전환 탭(`#songguTab-banghwa`·`#songguTab-unyang`, `setSongguCampus`) → 선택한 예배당의 1~5부 순서 → 교회 소식 및 안내 → `YouTube 두목TV 라이브 참여`·`썸네일 크게 보기` 버튼.
+  - **예배당 필터 연동**: `setPosterCampus('banghwa'|'unyang')` → `activeSongguCampus`도 함께 변경(서울방화=1부, 김포운양=2부). `setSongguCampus`는 반대로 `activePosterCampus`를 맞춥니다. `전체` 예배당 필터에서는 마지막으로 본 1부/2부가 유지됩니다.
+  - `전체` 집회 구분 → 송구영신예배 **대표 카드**(`buildSongguTeaserCardHtml`, CTA → `openSongguTab()`) + 오.작.밤 통합 포스터 대표 카드(`buildPosterFeatureCardHtml`). `오.작.밤` 탭 → 송구영신 영역 숨김.
+  - 요약 문구: 송구영신 탭 `송구영신예배 · 1부 서울방화예배당`, 전체(만료 전) `${예배당} · 전체 2개 (송구영신예배 · 오.작.밤)`.
+- **메인 안내 팝업 (`#songguWelcomeModal`, `MODAL_IDS` 등록 → 배경 클릭·Escape 닫기 공통 처리)**
+  - 홈 최초 접속 시 `maybeShowSongguWelcome()`이 **1회** 자동 표시(`songguWelcomeShownThisVisit`). 조건: 만료 전 · `currentPage === 'home'` · 오늘 하루 보지 않기 아님 · 예배 라이브 팝업/다른 모달이 떠 있지 않음.
+  - 구성: 썸네일(`#songguWelcomeThumbBtn`) + `2026~2027 송구영신예배 안내` + `1부 · 서울방화 저녁 9시` / `2부 · 김포운양 저녁 11시` + 이사야 32:8 한 줄 + `예배 정보 · 순서 보기 →`(`#songguWelcomeCta`) + `오늘 하루 보지 않기`(`#songguWelcomeTodayBtn`) + `닫기`. 카드 `max-h-[90vh] overflow-y-auto`.
+  - **썸네일 또는 CTA 클릭 → `openSongguWorshipFromPopup()`**: 팝업을 닫고 `openSongguTab()`이 `activePosterCategory='송구영신예배'`로 `renderPosters()` → `navigateTo('posters', true, false)` → `window.scrollTo(0, 0)`.
+  - **`오늘 하루 보지 않기`**: `localStorage['durannoSongguWelcomeHideUntil'] = String(SONGGU_EXPIRE_AT)` 저장 후 닫음(팝업 만료까지 다시 안 뜸). 지우면 다시 표시.
+  - **충돌 방지**: `showWorshipLive()`가 `#worshipLiveModal`을 열기 전에 `closeSongguWelcomeModal()` 호출, 송구영신 팝업은 라이브 팝업이 떠 있으면 뜨지 않음.
+- **자동 만료 (`Date.now() >= SONGGU_EXPIRE_AT`, 2027-01-01 02:00 KST)**
+  - 팝업: 자동 표시 안 함, `maybeShowSongguWelcome()`·`openSongguWorshipFromPopup()`·`openSongguTab()` 모두 차단(수동 열기 불가).
+  - 탭: 집회 구분 필터에서 `송구영신예배` 버튼 미생성, `#songguWorshipSection` 숨김·`innerHTML=''`, `activePosterCategory`가 `송구영신예배`면 `전체`로 폴백. `filterPosters('송구영신예배')`도 `전체`로 폴백.
+  - `전체` 보기: 송구영신 대표 카드 없음, 오.작.밤 통합 포스터는 그대로 표시. `#songgu` 해시 딥링크도 `전체`로 폴백.
+  - 페이지를 열어 둔 경우: `startSongguExpiryWatch()`가 30초마다 확인해 만료 시 열린 팝업을 닫고 `renderPosters()`로 화면을 내립니다.
+  - 만료 후 `송구영신예배` 관련은 아무것도 건드리지 않습니다 — 다시 쓰려면 `SONGGU_WORSHIP`·`SONGGU_EXPIRE_AT`만 새 일정으로 바꾸면 됩니다.
+- **교회 확인 필요 (순서지 원본 대조)**: 운양 머리말 `22:50~00:30`과 4부 `00:00~00:20`·5부 안수기도 `00:20~01:00`이 10분 겹칩니다(홈페이지는 원본 표기 그대로). 방화 4부에는 `말씀`이 3부에 있고, 운양은 `말씀`이 4부 `새해를 여는 기도` 뒤에 있습니다(원본 그대로).
+
+---
+
+### 6.13 사진 크게 보기 확대·이동(줌/팬) (2026-12-31 추가)
+
+공용 사진 라이트박스 `#photoLightboxModal`에서 작은 글씨를 확대해 읽을 수 있도록 **휠·핀치 줌과 드래그 이동**을 넣었습니다. 행사 앨범·성전 사진·포스터·송구영신 썸네일 모두 같은 라이트박스를 씁니다.
+
+- **상태**: `lightboxZoomState = { scale, tx, ty }` (1.0x~4.0x, 이동 px). `window.getLightboxZoom()`로 현재 값을 읽습니다.
+- **조작**
+  - 마우스 휠: `#lightboxStage`의 `wheel`(`passive:false`, `preventDefault`) → `zoomLightboxAt(scale × e^(-deltaY×0.002), clientX, clientY)` — **커서 아래 지점을 고정**한 채 확대·축소. `deltaMode===1`이면 ×33.
+  - 두 손가락 핀치(모바일): `touchstart`(2손가락)에서 거리 기록 → `touchmove`에서 거리 비율로 확대(가운데 지점 기준).
+  - 드래그 이동: `scale > 1.01`일 때만 마우스 `mousedown`→`mousemove`(window)→`mouseup`, 모바일은 한 손가락 `touchmove`(preventDefault). `clampLightboxPan()`이 무대 밖으로 완전히 벗어나지 않게 제한.
+  - 1.0x 모바일 좌우 스와이프(이전/다음 사진, 45px)는 **그대로** 동작합니다(`initLightboxSwipe`). 확대 상태에서는 넘기지 않고 이동만 합니다.
+  - 보조 컨트롤 `#lightboxZoomBar`: `#lightboxZoomOut`(`−`, `adjustLightboxZoom(-0.25)`), `#lightboxZoomLabel`(현재 배율 `100%`, `aria-live`), `#lightboxZoomIn`(`+`, `+0.25`), `#lightboxZoomReset`(`초기화`). 더블클릭은 1x↔2x 토글. 안내 `#lightboxZoomHint`.
+  - CSS: `#lightboxStage` `overflow:hidden`, `.lb-zoomed` `touch-action:none`, `#lightboxImg` `transform-origin:center`·`is-animating`(transition .18s), `.lb-dragging` 커서.
+- **자동 초기화**: `openLightbox`·`updateLightboxView`(다음/이전 사진으로 넘길 때)·`closeModal('photoLightboxModal')`(닫기·Escape)에서 `resetLightboxZoom(false)` → 배율 1.0x·위치 (0, 0)·라벨 100%.
+- **기존 기능**: 화살표(`stepLightbox`), 키보드 좌우 화살표, 모바일 스와이프, 캡션/카운터, 담임목사 사진 슬라이드쇼 정지 훅은 변경 없습니다.
 
 ---
 
@@ -688,6 +741,8 @@ curl -sI https://durannochurch.com/AI_GUIDE.md | head -3
 - [ ] 소식·나눔 6개 탭: 교회 소식 / 봉사자 / 릴레이 기도 / 동아리 / 가족 사업장 / 행사 사진이 모두 보인다
 - [ ] 행사 사진: 새 앨범이 **맨 앞**에 오고, 썸네일 클릭 → 라이트박스 → 좌우 넘기기/닫기가 된다
 - [ ] 모바일에서 사진을 좌우로 밀어(스와이프) 이전·다음 사진으로 넘어가고, 세로로 그은 손가락에는 넘어가지 않는다
+- [ ] 사진 크게 보기에서 마우스 휠·핀치로 확대(1.0x~4.0x)되고, 확대 상태에서 드래그로 이동하며, `−`/`+`/`초기화`·더블클릭 1x↔2x·Escape 리셋이 동작한다
+- [ ] 홈 최초 접속 시 송구영신예배 안내 팝업이 1회 뜨고(2027-01-01 02:00 KST 전), 썸네일·CTA로 송구영신예배 탭으로 이동하며, `오늘 하루 보지 않기` 후에는 다시 뜨지 않는다 — 02:00 KST 이후에는 팝업·탭·카드가 모두 사라지고 오.작.밤 포스터만 보인다
 - [ ] 주보 QR 페이지와 온라인 주보 모달이 열린다
 - [ ] 모바일 390px에서 가로 스크롤이 없다
 - [ ] 콘솔(F12)에 빨간 오류가 없다 (`SyntaxError`, `Unexpected token`이 있으면 JS 문법 오류)

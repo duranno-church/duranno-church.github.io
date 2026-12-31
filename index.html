@@ -439,6 +439,245 @@ const POSTERS_DATA = [
     ]
   }
 ];
+
+/* =========================================================================
+   ★ [2026~2027 송구영신예배 데이터 구역] ★  (2026-12-31 추가)
+   - 원본: (방화)송구영신순서지2025-2026 (1).hwp · (운양)송구영신순서지2026-2027 (2).hwp
+   - 자동 만료: SONGGU_EXPIRE_AT (2027-01-01 02:00 KST, ms) — Date.now() >= SONGGU_EXPIRE_AT 이면
+     메인 안내 팝업 · '송구영신예배' 집회 구분 탭 · 대표 카드 · 예배 순서가 모두 자동으로 사라지고
+     오.작.밤 통합 포스터만 그대로 남습니다. (수동 열기·URL 해시 #songgu 도 '전체' 보기로 폴백)
+   - 순서지 오탈자는 웹 표기에서 교정: '각 부서에[서'→'각 부서에서', '뒷쪽'→'뒤쪽',
+     '됩니다..'→'됩니다.', '돋음같이'→'돋음 같이', '한번씩'→'한 번씩',
+     '목초파성회'→'목요초교파성회', '22시 40분까지 입니다'→'22시 40분까지입니다'.
+   - 방화 순서지 4부의 '찬양=담임목사, 축도=다 같이'는 운양 순서지(찬양=다 같이,
+     축도=이상문 목사)와 대조해 '찬양=다 같이, 축도=이상문 목사'로 바로잡았습니다.
+   ========================================================================= */
+const SONGGU_EXPIRE_AT = Date.parse('2027-01-01T02:00:00+09:00'); // 2027-01-01 새벽 2시(KST) — 이후 송구영신예배 관련 노출 자동 숨김
+const SONGGU_WORSHIP = {
+  id: "songgu-2027",
+  category: "송구영신예배",
+  title: "2026~2027 송구영신예배",
+  dateLabel: "2026년 12월 31일(목)",
+  scriptureRef: "이사야 32:8",
+  scriptureText: "존귀한 자는 존귀한 일을 계획하나니 그는 항상 존귀한 일에 서리라",
+  summaryTime: "1부 방화 저녁 9시 · 2부 운양 저녁 11시",
+  thumbSrc: "assets/songgu-2027-thumb.jpg",
+  thumbAlt: "2026~2027 송구영신예배 — 2026년 12월 31일(목) 1부 서울방화 저녁 9시, 2부 김포운양 저녁 11시, 주제 말씀 이사야 32:8",
+  tabOrder: ["banghwa", "unyang"],
+  campuses: {
+    banghwa: {
+      key: "banghwa",
+      part: "1부",
+      name: "서울방화예배당",
+      shortName: "방화",
+      tabTime: "21:00",
+      startTimeLabel: "저녁 9시",
+      dateTime: "2026년 12월 31일(목) 21:00~22:10",
+      ansuTime: "2026년 12월 31일(목) 22:10~22:40",
+      intro: [
+        "예배 시작 10분 전부터 찬양으로 함께 준비합니다.",
+        "유튜브 라이브 송출도 10분 전부터 시작합니다."
+      ],
+      sections: [
+        {
+          part: "1부",
+          title: "경배와 찬양의 시간",
+          time: "20:50~21:20",
+          leader: "사회 · 윤 준 전도사",
+          items: [
+            { tag: "찬양", title: "한 해 동안 지금까지 지켜주신 하나님께 감사", main: "“은혜” (내가 누려왔던 모든 것들이)", desc: "한 해를 돌아보며 하나님께 감사의 기도를 드립니다." },
+            { tag: "찬양", title: "인도해 주신 하나님께 감사", main: "“오 신실 하신 주” (하나님 한 번도 나를)", desc: "어려움 속에서도 인도하여 주신 하나님께 감사의 기도를 드립니다." },
+            { tag: "찬양", title: "우리를 사랑으로 용서해 주시는 하나님께 감사", main: "“천부여 의지 없어서” (찬송가 280장)", desc: "우리의 부족한 모습들을 고백하며 회개의 기도를 드립니다." }
+          ]
+        },
+        {
+          part: "2부",
+          title: "송구(送舊)의 시간",
+          time: "21:20~21:25",
+          leader: "사회 · 이옥자 전도사",
+          readout: {
+            title: "나눔의 시간",
+            lines: [
+              { who: "사회자", text: "여기까지 인도하신 하나님께 모든 영광 돌립니다." },
+              { who: "성도", text: "우리는 하나님의 은혜로 살아왔습니다." },
+              { who: "사회자", text: "함께 해주신 성도들에게 감사드립니다." },
+              { who: "함께", text: "2026년 수고하셨습니다. 우리는 이겼습니다. (가족이 서로 격려하며)" }
+            ]
+          },
+          items: [
+            { tag: "기도", title: "함께 기도", desc: "새해를 맞는 결단과 주시는 말씀을 위해서", who: "다 같이" }
+          ]
+        },
+        {
+          part: "3부",
+          title: "말씀의 시간",
+          time: "21:25~21:55",
+          leader: "사회 · 임동훈 목사",
+          items: [
+            { tag: "찬송", title: "시온의 영광이 빛나는 아침", sub: "찬송가 550장", who: "다 같이" },
+            { tag: "성경봉독", title: "이사야 32장 5~8절", who: "다 같이", verses: "5 어리석은 자를 다시 존귀하다 부르지 아니하겠고 우둔한 자를 다시 존귀한 자라 말하지 아니하리니 6 이는 어리석은 자는 어리석은 것을 말하며 그 마음에 불의를 품어 간사를 행하며 패역한 말로 여호와를 거스르며 주린 자의 속을 비게 하며 목마른 자에게서 마실 것을 없어지게 함이며 7 악한 자는 그 그릇이 악하여 악한 계획을 세워 거짓말로 가련한 자를 멸하며 가난한 자가 말을 바르게 할지라도 그리함이거니와 8 존귀한 자는 존귀한 일을 계획하나니 그는 항상 존귀한 일에 서리라. 아멘" },
+            { tag: "특별찬송", title: "“날 이끄신 하나님”", who: "할렐루야 찬양대 · 지휘 송인규 집사" },
+            { tag: "말씀", title: "존귀한 자는?", who: "이상문 목사", highlight: true },
+            { tag: "침묵기도", title: "다 같이 일어나 새로운 2027년을 향해 걸어갑시다", who: "다 같이", desc: "2026년을 역사의 자락 속에 묻으며 · 사랑하는 성도 여러분 만감이 교차하는 이 시간 자리에서 일어나 2026년을 어둠 속으로 보내고 밝아오는 새 아침을 맞이합시다. 조용히 새해를 맞이할 기도를 드립시다. (소등 – 카운트 다운)" }
+          ]
+        },
+        {
+          part: "4부",
+          title: "영신(迎新)의 시간 : 영광의 아침",
+          subtitle: "“2027년이여 오라!”",
+          time: "22:00~22:10",
+          leader: "사회 · 이상문 목사",
+          readout: {
+            title: "나눔의 시간",
+            lines: [
+              { who: "목사", text: "새해가 밝아왔습니다. 해가 힘차게 돋음 같이 2027년을 맞이합시다. 할렐루야!" },
+              { who: "성도", text: "아멘. 2027년을 주신 하나님께 감사합니다." },
+              { who: "목사", text: "하나님이 주신 꿈과 비전이 이루어지는 해를 만듭시다." },
+              { who: "성도", text: "꿈과 비전이 이루어지는 축복의 통로가 되겠습니다." },
+              { who: "목사", text: "교회와 가정에, 생업에 하나님이 복을 주실 것입니다." },
+              { who: "성도", text: "아멘! 이루어지길 소원합니다." }
+            ]
+          },
+          items: [
+            { tag: "기도", title: "새해를 여는 기도", who: "담임목사" },
+            { tag: "찬양", title: "최후까지", sub: "화면에 가사", who: "다 같이" },
+            { tag: "인사", title: "새해 인사", desc: "가족들과 함께 서로 축복의 인사" },
+            { tag: "축도", title: "축도", who: "이상문 목사" },
+            { tag: "새벽의 말씀", title: "대상 26:1~19", sub: "샘가 p16", who: "담임목사", desc: "각자 샘가 가지고 가셔서 묵상하시기 바랍니다. · 오늘의 성경읽기와 샘가는 매일 매일 각 톡방에 올려드립니다." }
+          ]
+        },
+        {
+          part: "5부",
+          title: "신년 축복 안수기도",
+          time: "22:10~22:40",
+          place: "대예배실(2층)",
+          leader: "아래 순서에 맞게 참여하세요",
+          steps: [
+            { title: "질서 있게 안수받기", desc: "사고가 일어나지 않도록 질서 있게 해 주시기 바랍니다. (안수 시 – 외국 나가시는 분, 멀리에서 오신 분, 아기가 있는 가정 순으로)" },
+            { title: "신년 첫 예물 드리기", desc: "강단에 비치된 헌금 바구니가 준비되어 있습니다. 신년 첫 예물은 예배 전에 미리 준비하세요. (입구에 봉투 준비됨)" },
+            { title: "담임목사님께 축복 안수기도 받기", desc: "부모님과 자녀들 순서로 목사님 앞에 서세요. 우측 통로로 입장해서 축복 안수기도 후 좌측 통로를 이용하셔서 이동하시면 됩니다." },
+            { title: "축복의 말씀 받기", desc: "축복의 말씀은 나가실 때 개인별로 드립니다. 성경구절은 다 똑같습니다. 청년부와 장년부는 장년부용으로(앞쪽), 주일학교와 청소년부는 각 부서에서 준비한 것을 뽑습니다.(뒤쪽)" },
+            { title: "집으로 Go~", desc: "하나님께서 함께 하실 2027년을 기대하며 집으로 GO!" },
+            { title: "신년 5일간의 작정 밤 기도회에 가족과 함께 참여하기", desc: "2027년을 새해 기도를 통해 은혜롭게 시작할 수 있기를 바랍니다. 〈1/4(월)~1/8(금), 매일 저녁 8시〉 한 끼 금식, 하루 금식, 5일 금식" }
+          ]
+        }
+      ],
+      notices: [
+        "신년 축복 안수기도는 22시 10분~22시 40분까지입니다.",
+        "오늘 목요초교파성회는 송구영신예배로 드립니다.",
+        "축복의 말씀은 가정에서 가장 잘 보이는 곳에 부착하시고, 매일 한 번씩 묵상하시기 바랍니다.",
+        "신년 주일 예배는 1월 3일에 있습니다.",
+        "신년 5일간의 작정 밤 기도회가 있습니다. 〈1/4(월)~1/8(금), 매일 저녁 8시〉"
+      ]
+    },
+    unyang: {
+      key: "unyang",
+      part: "2부",
+      name: "김포운양예배당",
+      shortName: "운양",
+      tabTime: "23:00",
+      startTimeLabel: "저녁 11시",
+      dateTime: "2026년 12월 31일(목) 22:50 ~ 2027년 1월 1일(금) 00:30",
+      ansuTime: "2027년 1월 1일(금) 00:20~01:00",
+      intro: [
+        "예배 시작 10분 전부터 찬양으로 함께 준비합니다.",
+        "유튜브 라이브 송출도 10분 전부터 시작합니다."
+      ],
+      sections: [
+        {
+          part: "1부",
+          title: "경배와 찬양의 시간",
+          time: "22:50~23:40",
+          leader: "사회 · 송란영 권사",
+          items: [
+            { tag: "찬양", title: "한 해 동안 지금까지 지켜주신 하나님께 감사", main: "“은혜” (내가 누려왔던 모든 것들이)", desc: "한 해를 돌아보며 하나님께 감사의 기도를 드립니다." },
+            { tag: "찬양", title: "인도해 주신 하나님께 감사", main: "“오 신실 하신 주” (하나님 한 번도 나를)", desc: "어려움 속에서도 인도하여 주신 하나님께 감사의 기도를 드립니다." },
+            { tag: "찬양", title: "우리를 사랑으로 용서해 주시는 하나님께 감사", main: "“천부여 의지 없어서” (찬송가 280장)", desc: "우리의 부족한 모습들을 고백하며 회개의 기도를 드립니다." }
+          ]
+        },
+        {
+          part: "2부",
+          title: "송구(送舊)의 시간",
+          time: "23:40~23:45",
+          leader: "사회 · 안기표 전도사",
+          readout: {
+            title: "나눔의 시간",
+            lines: [
+              { who: "사회자", text: "여기까지 인도하신 하나님께 모든 영광 돌립니다." },
+              { who: "성도", text: "우리는 하나님의 은혜로 살아왔습니다." },
+              { who: "사회자", text: "함께 해주신 성도들에게 감사드립니다." },
+              { who: "함께", text: "2026년 수고하셨습니다. 우리는 이겼습니다. (가족이 서로 격려하며)" }
+            ]
+          },
+          items: [
+            { tag: "기도", title: "함께 기도", desc: "새해를 맞는 결단과 주시는 말씀을 위해서", who: "다 같이" }
+          ]
+        },
+        {
+          part: "3부",
+          title: "말씀의 시간",
+          time: "23:45~23:59",
+          leader: "사회 · 남기호 목사",
+          items: [
+            { tag: "찬송", title: "시온의 영광이 빛나는 아침", sub: "찬송가 550장", who: "다 같이" },
+            { tag: "성경봉독", title: "이사야 32장 5~8절", who: "다 같이", verses: "5 어리석은 자를 다시 존귀하다 부르지 아니하겠고 우둔한 자를 다시 존귀한 자라 말하지 아니하리니 6 이는 어리석은 자는 어리석은 것을 말하며 그 마음에 불의를 품어 간사를 행하며 패역한 말로 여호와를 거스르며 주린 자의 속을 비게 하며 목마른 자에게서 마실 것을 없어지게 함이며 7 악한 자는 그 그릇이 악하여 악한 계획을 세워 거짓말로 가련한 자를 멸하며 가난한 자가 말을 바르게 할지라도 그리함이거니와 8 존귀한 자는 존귀한 일을 계획하나니 그는 항상 존귀한 일에 서리라. 아멘" },
+            { tag: "특별찬송", title: "“We Give Thanks”", who: "호산나찬양대 · 지휘 정수정 집사" },
+            { tag: "침묵기도", title: "다 같이 일어나 새로운 2027년을 향해 걸어갑시다", who: "다 같이", desc: "2026년을 역사의 자락 속에 묻으며 · 사랑하는 성도 여러분 만감이 교차하는 이 시간 자리에서 일어나 2026년을 어둠 속으로 보내고 밝아오는 새 아침을 맞이합시다. 조용히 새해를 맞이할 기도를 드립시다. (소등 – 카운트 다운)" }
+          ]
+        },
+        {
+          part: "4부",
+          title: "영신(迎新)의 시간 : 영광의 아침",
+          subtitle: "“2027년이여 오라!”",
+          time: "2027년 1월 1일 00:00~00:20",
+          leader: "사회 · 이상문 목사",
+          readout: {
+            title: "나눔의 시간",
+            lines: [
+              { who: "목사", text: "새해가 밝아왔습니다. 해가 힘차게 돋음 같이 2027년을 맞이합시다. 할렐루야!" },
+              { who: "성도", text: "아멘. 2027년을 주신 하나님께 감사합니다." },
+              { who: "목사", text: "하나님이 주신 꿈과 비전이 이루어지는 해를 만듭시다." },
+              { who: "성도", text: "꿈과 비전이 이루어지는 축복의 통로가 되겠습니다." },
+              { who: "목사", text: "교회와 가정에, 생업에 하나님이 복을 주실 것입니다." },
+              { who: "성도", text: "아멘! 이루어지길 소원합니다." }
+            ]
+          },
+          items: [
+            { tag: "기도", title: "새해를 여는 기도", who: "이상문 목사" },
+            { tag: "말씀", title: "존귀한 자는?", who: "이상문 목사", highlight: true },
+            { tag: "찬양", title: "최후까지", sub: "화면에 가사", who: "다 같이" },
+            { tag: "인사", title: "새해 인사", desc: "가족들과 함께 서로 축복의 인사", who: "다 같이" },
+            { tag: "축도", title: "축도", who: "이상문 목사" },
+            { tag: "새벽의 말씀", title: "대상 26:1~19", sub: "샘가 p16", who: "이상문 목사", desc: "각자 샘가 가지고 가셔서 묵상하시기 바랍니다. · 오늘의 성경읽기와 샘가는 매일 매일 각 톡방에 올려드립니다." }
+          ]
+        },
+        {
+          part: "5부",
+          title: "신년 축복 안수기도",
+          time: "2027년 1월 1일 00:20~01:00",
+          place: "2층 그레이스홀",
+          leader: "아래 순서에 맞게 참여하세요",
+          steps: [
+            { title: "인증샷 촬영 〈1층 로비〉", desc: "입장하면서 가족별로 사진을 촬영합니다. 스텝이 촬영을 해드립니다." },
+            { title: "질서 있게 안수받기", desc: "사고가 일어나지 않도록 질서 있게 해주시기 바랍니다. (안수 시 – 외국 나가시는 분, 멀리에서 오신 분, 아기가 있는 가정 순으로)" },
+            { title: "축복의 말씀 받기", desc: "축복의 말씀은 나가실 때 개인별로 드립니다. 성경구절은 다 똑같습니다. 청년부/청소년부/주일학교는 각 기관 것을 뽑습니다. (2층 로비)" },
+            { title: "신년 첫 예물 드리기", desc: "2층 그레이스홀 앞쪽에 헌금함이 준비되어 있습니다. 신년 첫 예물은 예배 전에 미리 준비하세요. (입구에 봉투 준비됨)" },
+            { title: "담임목사님께 축복 안수기도 받기", desc: "부모님과 자녀들 순서로 목사님 앞에 서세요." },
+            { title: "집으로 Go~", desc: "하나님께서 함께 하실 2027년을 기대하며 집으로 GO!" },
+            { title: "신년 5일간의 작정 밤 기도회에 가족과 함께 참여하기", desc: "2027년을 새해 기도를 통해 은혜롭게 시작할 수 있기를 바랍니다. 〈1/4(월)~1/8(금), 매일 저녁 8시〉 한 끼 금식, 하루 금식, 5일 금식" }
+          ]
+        }
+      ],
+      notices: [
+        "신년 축복 안수기도는 1월 1일 0시 20분~새벽 1시까지입니다.",
+        "오늘 목요초교파성회는 송구영신예배로 드립니다.",
+        "축복의 말씀은 가정에서 가장 잘 보이는 곳에 부착하시고, 매일 한 번씩 묵상하시기 바랍니다.",
+        "신년 주일 예배는 1월 3일에 있습니다.",
+        "신년 5일간의 작정 밤 기도회가 있습니다. 〈1/4(월)~1/8(금), 매일 저녁 8시〉"
+      ]
+    }
+  }
+};
 /* =========================================================================
    ★ [교회 소개 성전 사진 & 담임목사님 사진 경로 설정] ★
    ========================================================================= */
@@ -1009,6 +1248,21 @@ const EVENT_PHOTO_UPCOMING = [];
     /* 모바일 사진 라이트박스: 세로 동작은 그대로 두고 좌우 스와이프로 사진을 넘깁니다. */
     #photoLightboxModal { touch-action: pan-y; overscroll-behavior: contain; }
     #photoLightboxModal .lightbox-stage, #photoLightboxModal #lightboxImg { touch-action: pan-y; }
+    /* [2026-12-31 추가] 사진 크게 보기 확대·이동(휠·핀치 줌 / 확대 후 드래그 이동) */
+    #photoLightboxModal .lightbox-stage { overflow: hidden; }
+    #photoLightboxModal .lightbox-stage.lb-zoomed { touch-action: none; }
+    #photoLightboxModal #lightboxImg {
+      transform-origin: center center;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+    }
+    #photoLightboxModal .lightbox-stage.lb-zoomed #lightboxImg { cursor: grab; }
+    #photoLightboxModal .lightbox-stage.lb-dragging #lightboxImg { cursor: grabbing; }
+    #photoLightboxModal #lightboxImg.is-animating { transition: transform .18s cubic-bezier(.22, 1, .36, 1); }
+    #photoLightboxModal .lightbox-stage.lb-zoomed #lightboxImg.lb-next,
+    #photoLightboxModal .lightbox-stage.lb-zoomed #lightboxImg.lb-prev { animation: none; }
 
     /* 움직임 줄이기 설정을 쓰는 분에게는 애니메이션 없이 바로 엽니다. */
     @media (prefers-reduced-motion: reduce) {
@@ -2840,6 +3094,9 @@ const EVENT_PHOTO_UPCOMING = [];
             </div>
           </div>
           <p id="posterResultSummary" class="text-sm font-extrabold text-duranno-600 mb-3"></p>
+          <!-- [2026-12-31 추가] 송구영신예배 탭 — 16:9 썸네일 + 요약 + 1부/2부 전환 + 전체 순서.
+               SONGGU_EXPIRE_AT(2027-01-01 02:00 KST) 이후에는 renderPosters()가 이 영역을 비우고 숨깁니다. -->
+          <div id="songguWorshipSection" class="hidden mb-6"></div>
           <!-- 포스터가 1~2장일 때 한쪽이 크게 비지 않도록 2열(최대 1024px)로 가운데 정렬. 장수가 늘면 2열로 계속 내려갑니다. -->
           <div id="postersGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-5xl mx-auto"></div>
         </div>
@@ -4046,10 +4303,18 @@ const EVENT_PHOTO_UPCOMING = [];
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <div class="lightbox-stage relative bg-black flex items-center justify-center min-h-[280px] sm:min-h-[460px] max-h-[70vh]">
-        <img id="lightboxImg" alt="" class="max-h-[70vh] w-auto object-contain">
-        <button type="button" onclick="stepLightbox(-1)" aria-label="이전 사진" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 hover:bg-white/35 text-white font-black flex items-center justify-center transition">‹</button>
-        <button type="button" onclick="stepLightbox(1)" aria-label="다음 사진" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 hover:bg-white/35 text-white font-black flex items-center justify-center transition">›</button>
+      <div id="lightboxStage" class="lightbox-stage relative bg-black flex items-center justify-center min-h-[280px] sm:min-h-[460px] max-h-[70vh]">
+        <img id="lightboxImg" alt="" draggable="false" class="max-h-[70vh] w-auto object-contain">
+        <button type="button" onclick="stepLightbox(-1)" aria-label="이전 사진" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/20 hover:bg-white/35 text-white font-black flex items-center justify-center transition">‹</button>
+        <button type="button" onclick="stepLightbox(1)" aria-label="다음 사진" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/20 hover:bg-white/35 text-white font-black flex items-center justify-center transition">›</button>
+        <!-- [2026-12-31 추가] 확대·이동 안내 + 보조 컨트롤(− / 배율 / + / 초기화) -->
+        <span id="lightboxZoomHint" class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 hidden sm:block px-3 py-1 rounded-full bg-black/55 text-white/85 text-[11px] font-bold whitespace-nowrap">휠·핀치 확대 · 확대 후 드래그 이동 · 더블클릭 1x↔2x</span>
+        <div id="lightboxZoomBar" class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 px-1.5 py-1.5 rounded-full bg-black/65 border border-white/20 text-white shadow-lg select-none">
+          <button type="button" id="lightboxZoomOut" onclick="adjustLightboxZoom(-0.25)" aria-label="축소" class="w-9 h-9 rounded-full hover:bg-white/15 active:bg-white/25 font-black text-xl leading-none flex items-center justify-center transition">−</button>
+          <span id="lightboxZoomLabel" class="min-w-[3.4rem] text-center text-xs sm:text-sm font-extrabold tabular-nums" aria-live="polite">100%</span>
+          <button type="button" id="lightboxZoomIn" onclick="adjustLightboxZoom(0.25)" aria-label="확대" class="w-9 h-9 rounded-full hover:bg-white/15 active:bg-white/25 font-black text-xl leading-none flex items-center justify-center transition">+</button>
+          <button type="button" id="lightboxZoomReset" onclick="resetLightboxZoom(true)" aria-label="배율 초기화" class="ml-0.5 px-3 h-9 rounded-full bg-white/15 hover:bg-white/25 active:bg-white/30 text-xs font-extrabold transition">초기화</button>
+        </div>
       </div>
       <div id="lightboxCaptionBar" class="px-5 py-4 bg-duranno-900/90 text-duranno-100 text-sm flex flex-wrap items-center justify-between gap-2">
         <p id="lightboxCaption">사진 설명</p>
@@ -4354,6 +4619,45 @@ const EVENT_PHOTO_UPCOMING = [];
     </div>
   </div>
 
+
+  <!-- ==================== 2026~2027 송구영신예배 메인 안내 팝업 (2026-12-31 추가 · 2027-01-01 02:00 KST 자동 만료) ==================== -->
+  <!-- 홈 최초 접속 시 1회 자동 표시. 썸네일이나 '예배 정보 · 순서 보기 →' 버튼을 누르면 닫히고
+       부흥회·포스터 페이지의 송구영신예배 탭으로 바로 이동합니다. (maybeShowSongguWelcome / openSongguWorshipFromPopup) -->
+  <div id="songguWelcomeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="songguWelcomeTitle">
+    <div class="relative bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-duranno-100">
+      <button type="button" onclick="closeSongguWelcomeModal()" aria-label="송구영신예배 안내 팝업 닫기" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-black/75 text-white flex items-center justify-center transition shadow-md">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <button type="button" id="songguWelcomeThumbBtn" onclick="openSongguWorshipFromPopup()" class="group block w-full aspect-video bg-duranno-950 overflow-hidden rounded-t-3xl cursor-pointer" aria-label="2026~2027 송구영신예배 — 예배 정보와 순서 보기">
+        <img src="assets/songgu-2027-thumb.jpg" alt="2026~2027 송구영신예배 — 2026년 12월 31일(목) 1부 서울방화 저녁 9시, 2부 김포운양 저녁 11시" width="2048" height="1152" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300">
+      </button>
+      <div class="p-5 sm:p-6">
+        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-star-orange/10 text-star-orange text-xs font-extrabold border border-star-orange/25">✦ 2026~2027 송구영신예배 안내</span>
+        <h3 id="songguWelcomeTitle" class="font-display text-xl sm:text-2xl font-black text-duranno-800 mt-2 leading-snug">2026~2027 송구영신예배 안내</h3>
+        <div class="mt-3 grid grid-cols-2 gap-2 text-center">
+          <div class="rounded-2xl bg-duranno-50 border border-duranno-100 px-2 py-2.5">
+            <p class="text-[11px] sm:text-xs font-extrabold text-star-orange">1부 · 서울방화</p>
+            <p class="font-display font-black text-duranno-800 text-base sm:text-lg leading-tight mt-0.5">저녁 9시</p>
+          </div>
+          <div class="rounded-2xl bg-duranno-50 border border-duranno-100 px-2 py-2.5">
+            <p class="text-[11px] sm:text-xs font-extrabold text-star-orange">2부 · 김포운양</p>
+            <p class="font-display font-black text-duranno-800 text-base sm:text-lg leading-tight mt-0.5">저녁 11시</p>
+          </div>
+        </div>
+        <p class="mt-3 text-[13px] sm:text-sm text-slate-700 leading-relaxed break-keep">
+          <strong class="text-duranno-700">이사야 32:8</strong> “존귀한 자는 존귀한 일을 계획하나니 그는 항상 존귀한 일에 서리라”
+        </p>
+        <button type="button" id="songguWelcomeCta" onclick="openSongguWorshipFromPopup()" class="mt-4 w-full py-3.5 rounded-2xl bg-duranno-600 hover:bg-duranno-700 text-white text-base font-extrabold shadow-sm transition">
+          예배 정보 · 순서 보기 →
+        </button>
+        <div class="mt-3 flex items-center justify-between gap-2">
+          <button type="button" id="songguWelcomeTodayBtn" onclick="dismissSongguWelcomeToday()" class="px-2 py-2 text-xs font-bold text-slate-400 hover:text-slate-600 transition">오늘 하루 보지 않기</button>
+          <button type="button" onclick="closeSongguWelcomeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 토스트 알림창 -->
 
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-duranno-800 text-white text-sm font-bold shadow-2xl border border-star-gold/50">
@@ -4368,6 +4672,7 @@ const EVENT_PHOTO_UPCOMING = [];
     let navHistoryStarted = false;
     let activePosterCategory = '전체';
     let activePosterCampus = '전체';
+    let activeSongguCampus = 'banghwa';   /* 송구영신예배 1부(방화)·2부(운양) 전환 상태 — 예배당 필터와 연동 */
     let currentPosterId = null;
 
     const CAMPUS_INFO = {
@@ -4772,8 +5077,11 @@ const EVENT_PHOTO_UPCOMING = [];
         modal.classList.add('hidden');
         modal.classList.remove('flex', 'modal-enter', 'modal-leave');
         syncBodyScrollLock();
-        /* 사진 크게 보기를 닫으면 담임목사님 사진 자동 전환을 다시 시작합니다. */
-        if (modalId === 'photoLightboxModal' && typeof syncPastorSlideshow === 'function') syncPastorSlideshow(true);
+        /* 사진 크게 보기를 닫으면 배율을 초기화하고 담임목사님 사진 자동 전환을 다시 시작합니다. */
+        if (modalId === 'photoLightboxModal') {
+          if (typeof resetLightboxZoom === 'function') resetLightboxZoom(false);
+          if (typeof syncPastorSlideshow === 'function') syncPastorSlideshow(true);
+        }
       };
 
       /* 이미 닫히는 중이거나 애니메이션을 끈 설정이면 바로 숨깁니다. */
@@ -5341,10 +5649,98 @@ const EVENT_PHOTO_UPCOMING = [];
 
     function openLightbox(items, index, badge) {
       lightboxState = { items, index, badge };
+      if (typeof resetLightboxZoom === 'function') resetLightboxZoom(false);
       updateLightboxView();
       openModal('photoLightboxModal');
       /* 사진 크게 보기가 열려 있는 동안에는 담임목사님 사진 자동 전환을 잠시 멈춥니다. */
       if (typeof syncPastorSlideshow === 'function') syncPastorSlideshow(false);
+    }
+
+    // ==================== [2026-12-31 추가] 사진 크게 보기 확대·이동(줌/팬) ====================
+    /* 공용 라이트박스(#photoLightboxModal)에서 마우스 휠·핀치·버튼으로 1.0x~4.0x 확대하고,
+       확대된 상태(scale > 1.01)에서는 드래그로 상하좌우 이동합니다.
+       1.0x 상태의 모바일 좌우 스와이프(이전/다음 사진)는 그대로 동작합니다.
+       사진을 닫거나 다른 사진으로 넘기면 배율 1.0x·위치 (0, 0)으로 자동 초기화합니다. */
+    const LIGHTBOX_ZOOM_MIN = 1;
+    const LIGHTBOX_ZOOM_MAX = 4;
+    const LIGHTBOX_ZOOM_STEP = 0.25;
+    let lightboxZoomState = { scale: 1, tx: 0, ty: 0 };
+    window.getLightboxZoom = function () {
+      return { scale: lightboxZoomState.scale, tx: lightboxZoomState.tx, ty: lightboxZoomState.ty };
+    };
+
+    function lightboxStageEl() {
+      return document.getElementById('lightboxStage') || document.querySelector('#photoLightboxModal .lightbox-stage');
+    }
+
+    /* 확대된 이미지가 무대 밖으로 완전히 벗어나지 않도록 이동 범위를 제한합니다. */
+    function clampLightboxPan() {
+      const stage = lightboxStageEl();
+      const img = document.getElementById('lightboxImg');
+      const z = lightboxZoomState;
+      if (!stage || !img) return;
+      const sw = stage.clientWidth || 0;
+      const sh = stage.clientHeight || 0;
+      const iw = img.offsetWidth || 0;
+      const ih = img.offsetHeight || 0;
+      const maxX = Math.max(0, (iw * z.scale - sw) / 2);
+      const maxY = Math.max(0, (ih * z.scale - sh) / 2);
+      z.tx = Math.min(maxX, Math.max(-maxX, z.tx));
+      z.ty = Math.min(maxY, Math.max(-maxY, z.ty));
+    }
+
+    function applyLightboxZoom(animate) {
+      const img = document.getElementById('lightboxImg');
+      const stage = lightboxStageEl();
+      const label = document.getElementById('lightboxZoomLabel');
+      const z = lightboxZoomState;
+      if (img) {
+        img.classList.toggle('is-animating', !!animate && !prefersReducedMotion());
+        img.style.transform = `translate(${z.tx.toFixed(1)}px, ${z.ty.toFixed(1)}px) scale(${z.scale.toFixed(3)})`;
+        img.dataset.zoom = z.scale.toFixed(2);
+        img.dataset.zoomTx = z.tx.toFixed(1);
+        img.dataset.zoomTy = z.ty.toFixed(1);
+      }
+      if (stage) stage.classList.toggle('lb-zoomed', z.scale > 1.01);
+      if (label) label.textContent = Math.round(z.scale * 100) + '%';
+    }
+
+    /* (clientX, clientY) 지점을 화면에 고정한 채 nextScale로 확대·축소합니다. */
+    function zoomLightboxAt(nextScale, clientX, clientY, animate) {
+      const stage = lightboxStageEl();
+      const z = lightboxZoomState;
+      if (!stage) return;
+      const s0 = z.scale;
+      const s1 = Math.min(LIGHTBOX_ZOOM_MAX, Math.max(LIGHTBOX_ZOOM_MIN, nextScale));
+      if (Math.abs(s1 - s0) < 0.0005) return;
+      if (s1 <= 1.001) {
+        lightboxZoomState = { scale: 1, tx: 0, ty: 0 };
+        applyLightboxZoom(animate);
+        return;
+      }
+      const rect = stage.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const px = (typeof clientX === 'number') ? clientX : cx;
+      const py = (typeof clientY === 'number') ? clientY : cy;
+      const dx = px - cx;
+      const dy = py - cy;
+      z.tx = dx - (dx - z.tx) * (s1 / s0);
+      z.ty = dy - (dy - z.ty) * (s1 / s0);
+      z.scale = s1;
+      clampLightboxPan();
+      applyLightboxZoom(animate);
+    }
+
+    function adjustLightboxZoom(delta) {
+      zoomLightboxAt(lightboxZoomState.scale + delta, undefined, undefined, true);
+    }
+
+    function resetLightboxZoom(animate) {
+      lightboxZoomState = { scale: 1, tx: 0, ty: 0 };
+      const stage = lightboxStageEl();
+      if (stage) stage.classList.remove('lb-dragging');
+      applyLightboxZoom(!!animate);
     }
 
     function stepLightbox(delta) {
@@ -5358,6 +5754,9 @@ const EVENT_PHOTO_UPCOMING = [];
       const { items, index, badge } = lightboxState;
       const current = items[index];
       if (!current) return;
+
+      /* [2026-12-31] 사진을 열거나 다른 사진으로 넘길 때 배율 1.0x · 위치 (0, 0)으로 초기화 */
+      if (typeof resetLightboxZoom === 'function') resetLightboxZoom(false);
 
       const badgeEl = document.getElementById('lightboxBadge');
       const titleEl = document.getElementById('lightboxTitle');
@@ -5530,6 +5929,12 @@ const EVENT_PHOTO_UPCOMING = [];
         homePreview.innerHTML = buildHomePosterPreviewHtml();
       }
 
+      /* [2026-12-31] 송구영신예배는 SONGGU_EXPIRE_AT(2027-01-01 02:00 KST) 전까지만 노출합니다.
+         만료 후에는 '송구영신예배' 탭·대표 카드·순서가 모두 사라지고 '전체'(오.작.밤)로 폴백합니다. */
+      const songguOn = (typeof isSongguActive === 'function') && isSongguActive();
+      if (!songguOn && activePosterCategory === '송구영신예배') activePosterCategory = '전체';
+      if (songguOn && typeof syncSongguCampusWithFilter === 'function') syncSongguCampusWithFilter();
+
       const campusEl = document.getElementById('posterCampusFilters');
       if (campusEl) {
         campusEl.innerHTML = POSTER_CAMPUS_FILTERS.map(c => `
@@ -5546,10 +5951,12 @@ const EVENT_PHOTO_UPCOMING = [];
 
       const filtersEl = document.getElementById('posterCategoryFilters');
       const categories = ['전체', ...new Set(POSTERS_DATA.map(p => p.category))];
+      if (songguOn && categories.indexOf('송구영신예배') < 0) categories.push('송구영신예배');
       if (filtersEl) {
         filtersEl.innerHTML = categories.map(cat => `
           <button
             type="button"
+            data-poster-category="${escapeHtml(cat)}"
             onclick="filterPosters('${cat}')"
             aria-pressed="${activePosterCategory === cat}"
             class="px-4 py-2 rounded-xl text-sm font-extrabold transition ${activePosterCategory === cat ? 'bg-duranno-600 text-white shadow-sm' : 'bg-duranno-50 text-slate-700 hover:bg-duranno-100'}"
@@ -5564,21 +5971,47 @@ const EVENT_PHOTO_UPCOMING = [];
         posterMatchesCampus(p, activePosterCampus)
       );
 
+      /* 송구영신예배 영역: '송구영신예배' 탭이면 전체 순서, '전체' 탭이면 대표 카드 1장. 만료 후에는 비웁니다. */
+      const showSonggu = songguOn && (activePosterCategory === '전체' || activePosterCategory === '송구영신예배');
+      const songguEl = document.getElementById('songguWorshipSection');
+      if (songguEl) {
+        if (showSonggu) {
+          songguEl.classList.remove('hidden');
+          songguEl.innerHTML = (activePosterCategory === '송구영신예배')
+            ? buildSongguWorshipSectionHtml()
+            : buildSongguTeaserCardHtml();
+        } else {
+          songguEl.classList.add('hidden');
+          songguEl.innerHTML = '';
+        }
+      }
+
       const summaryEl = document.getElementById('posterResultSummary');
       if (summaryEl) {
         const campusName = (POSTER_CAMPUS_FILTERS.find(c => c.key === activePosterCampus) || {}).label || '예배당 전체';
-        summaryEl.textContent = `${campusName} · ${activePosterCategory} 포스터 ${list.length}개`;
+        if (activePosterCategory === '송구영신예배' && songguOn) {
+          const sc = SONGGU_WORSHIP.campuses[activeSongguCampus] || SONGGU_WORSHIP.campuses.banghwa;
+          summaryEl.textContent = `송구영신예배 · ${sc.part} ${sc.name}`;
+        } else if (activePosterCategory === '전체' && songguOn) {
+          summaryEl.textContent = `${campusName} · 전체 ${list.length + 1}개 (송구영신예배 · 오.작.밤)`;
+        } else {
+          summaryEl.textContent = `${campusName} · ${activePosterCategory} 포스터 ${list.length}개`;
+        }
       }
 
       const gridEl = document.getElementById('postersGalleryGrid');
       if (gridEl) {
-        gridEl.innerHTML = list.length ? (list.length === 1
-          ? buildPosterFeatureCardHtml(list[0])
-          : list.map(p => buildPosterGridCardHtml(p)).join('')) : `
-          <div class="col-span-full bg-duranno-50 border border-duranno-100 rounded-2xl p-8 text-center text-sm text-slate-600">
-            선택하신 예배당 · 구분의 포스터가 아직 없습니다. 다른 예배당이나 ‘전체’를 선택해 주세요.
-          </div>
-        `;
+        if (activePosterCategory === '송구영신예배' && songguOn) {
+          gridEl.innerHTML = '';
+        } else {
+          gridEl.innerHTML = list.length ? (list.length === 1
+            ? buildPosterFeatureCardHtml(list[0])
+            : list.map(p => buildPosterGridCardHtml(p)).join('')) : `
+            <div class="col-span-full bg-duranno-50 border border-duranno-100 rounded-2xl p-8 text-center text-sm text-slate-600">
+              선택하신 예배당 · 구분의 포스터가 아직 없습니다. 다른 예배당이나 ‘전체’를 선택해 주세요.
+            </div>
+          `;
+        }
       }
     }
 
@@ -5650,13 +6083,317 @@ const EVENT_PHOTO_UPCOMING = [];
     }
 
     function filterPosters(category) {
-      activePosterCategory = category;
+      if (category === '송구영신예배' && !isSongguActive()) {
+        activePosterCategory = '전체';   /* 만료 후에는 송구영신예배 탭을 열지 않고 '전체'로 폴백 */
+      } else {
+        activePosterCategory = category;
+      }
+      if (isSongguActive()) syncSongguCampusWithFilter();
       renderPosters();
     }
 
     function setPosterCampus(campusKey) {
       activePosterCampus = campusKey;
+      /* 예배당 필터와 송구영신예배 1부(방화)·2부(운양) 탭 연동 */
+      if (campusKey === 'banghwa' || campusKey === 'unyang') activeSongguCampus = campusKey;
       renderPosters();
+    }
+
+    // ==================== [2026-12-31] 송구영신예배 탭 · 메인 안내 팝업 (2027-01-01 02:00 KST 자동 만료) ====================
+    const SONGGU_WELCOME_HIDE_KEY = 'durannoSongguWelcomeHideUntil';   /* '오늘 하루 보지 않기' → 만료 시각(ms)까지 저장 */
+    let songguWelcomeShownThisVisit = false;
+    let songguExpiryTimer = null;
+
+    /* Date.now() 기준으로 만료 전인지 확인합니다. (테스트에서 Date.now를 모의할 수 있게 인자로 시각을 받음) */
+    function isSongguActive(now) {
+      const t = (typeof now === 'number') ? now : Date.now();
+      return (typeof SONGGU_EXPIRE_AT !== 'undefined') && t < SONGGU_EXPIRE_AT;
+    }
+
+    /* 예배당 필터(서울방화/김포운양)가 선택되어 있으면 송구영신예배 탭도 1부/2부로 맞춥니다. */
+    function syncSongguCampusWithFilter() {
+      if (activePosterCampus === 'banghwa' || activePosterCampus === 'unyang') activeSongguCampus = activePosterCampus;
+      if (activeSongguCampus !== 'banghwa' && activeSongguCampus !== 'unyang') activeSongguCampus = 'banghwa';
+    }
+
+    function setSongguCampus(campusKey) {
+      if (campusKey !== 'banghwa' && campusKey !== 'unyang') return;
+      activeSongguCampus = campusKey;
+      activePosterCampus = campusKey;   /* 예배당 필터도 함께 연동 */
+      renderPosters();
+    }
+
+    function openSongguZoom() {
+      if (!isSongguActive()) return;
+      const d = SONGGU_WORSHIP;
+      openLightbox(
+        [{ src: d.thumbSrc, title: d.title, caption: d.dateLabel + ' · ' + d.summaryTime }],
+        0,
+        '✦ 송구영신예배'
+      );
+    }
+
+    /* '송구영신예배' 탭으로 바로 이동 (만료 후에는 기본 '전체' 보기로 폴백) */
+    function openSongguTab() {
+      if (!isSongguActive()) {
+        activePosterCategory = '전체';
+        renderPosters();
+        navigateTo('posters', true, false);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
+      activePosterCategory = '송구영신예배';
+      syncSongguCampusWithFilter();
+      renderPosters();
+      navigateTo('posters', true, false);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    /* URL 해시 #songgu 등으로 송구영신예배 탭을 직접 열 때 — 만료 후에는 '전체'로 폴백 */
+    function applyPosterCategoryDeepLink(category) {
+      if (category === '송구영신예배' && isSongguActive()) {
+        activePosterCategory = '송구영신예배';
+        syncSongguCampusWithFilter();
+      } else if (category === '송구영신예배') {
+        activePosterCategory = '전체';
+      }
+      renderPosters();
+    }
+
+    function isSongguWelcomeHiddenToday() {
+      try {
+        const until = Number(localStorage.getItem(SONGGU_WELCOME_HIDE_KEY) || 0);
+        return until > Date.now();
+      } catch (e) { return false; }
+    }
+
+    /* 홈 최초 접속 시 1회 자동 표시. 만료 후·오늘 하루 보지 않기·라이브 팝업이 떠 있을 때는 띄우지 않습니다. */
+    function maybeShowSongguWelcome() {
+      if (!isSongguActive()) return false;
+      if (currentPage !== 'home') return false;
+      if (songguWelcomeShownThisVisit) return false;
+      if (isSongguWelcomeHiddenToday()) return false;
+      /* 충돌 방지: 예배 라이브 팝업(#worshipLiveModal)이나 다른 모달이 이미 떠 있으면 덮지 않습니다. */
+      const liveModal = document.getElementById('worshipLiveModal');
+      if (liveModal && !liveModal.classList.contains('hidden')) return false;
+      const anyOpen = Array.from(document.querySelectorAll('.fixed.inset-0.z-50')).some(el => !el.classList.contains('hidden'));
+      if (anyOpen) return false;
+      songguWelcomeShownThisVisit = true;
+      openModal('songguWelcomeModal');
+      return true;
+    }
+
+    function closeSongguWelcomeModal() {
+      closeModal('songguWelcomeModal');
+    }
+
+    function dismissSongguWelcomeToday() {
+      try { localStorage.setItem(SONGGU_WELCOME_HIDE_KEY, String(SONGGU_EXPIRE_AT)); } catch (e) {}
+      closeSongguWelcomeModal();
+      showToast('오늘은 송구영신예배 안내 팝업을 다시 띄우지 않습니다.');
+    }
+
+    /* 팝업의 썸네일·CTA → 팝업을 닫고 부흥회·포스터 페이지의 송구영신예배 탭으로 바로 이동 */
+    function openSongguWorshipFromPopup() {
+      closeSongguWelcomeModal();
+      openSongguTab();
+    }
+
+    /* 페이지를 열어 둔 채 2027-01-01 02:00 KST를 지나면 열려 있는 팝업을 닫고 송구영신예배 화면을 즉시 내립니다. */
+    function startSongguExpiryWatch() {
+      if (songguExpiryTimer || !isSongguActive()) return;
+      songguExpiryTimer = window.setInterval(() => {
+        if (isSongguActive()) return;
+        const modal = document.getElementById('songguWelcomeModal');
+        if (modal && !modal.classList.contains('hidden')) closeModal('songguWelcomeModal');
+        if (activePosterCategory === '송구영신예배') activePosterCategory = '전체';
+        const sec = document.getElementById('songguWorshipSection');
+        if (sec && (sec.innerHTML || !sec.classList.contains('hidden'))) renderPosters();
+        window.clearInterval(songguExpiryTimer);
+        songguExpiryTimer = null;
+      }, 30000);
+    }
+
+    /* ---- 포스터 탭 상단: 송구영신예배 '전체' 보기 대표 카드 ---- */
+    function buildSongguTeaserCardHtml() {
+      const d = SONGGU_WORSHIP;
+      return `
+        <div id="songguTeaserCard" data-songgu="teaser" class="rounded-3xl overflow-hidden border-2 border-star-orange/40 shadow-md bg-white">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <button type="button" onclick="openSongguTab()" class="lg:col-span-7 relative block aspect-video lg:aspect-auto lg:min-h-[300px] bg-duranno-950 overflow-hidden group" aria-label="${escapeHtml(d.title)} — 예배 정보와 순서 보기">
+              <img src="${escapeHtml(d.thumbSrc)}" alt="${escapeHtml(d.thumbAlt)}" width="2048" height="1152" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300">
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/60 text-white text-xs font-bold">예배 정보 · 순서 보기 →</span>
+            </button>
+            <div class="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-center gap-3">
+              <div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-star-orange/10 text-star-orange text-xs font-extrabold border border-star-orange/25">✦ 송구영신예배 · 12월 31일(목)</span>
+                <h3 class="font-display text-xl sm:text-2xl font-black text-duranno-800 mt-2 leading-snug">${escapeHtml(d.title)}</h3>
+                <p class="text-sm sm:text-base font-extrabold text-duranno-600 mt-2">1부 방화 저녁 9시 · 2부 운양 저녁 11시</p>
+                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed break-keep"><strong class="text-duranno-700">${escapeHtml(d.scriptureRef)}</strong> “${escapeHtml(d.scriptureText)}”</p>
+              </div>
+              <button type="button" onclick="openSongguTab()" class="w-full py-3 rounded-2xl bg-duranno-600 hover:bg-duranno-700 text-white text-sm font-extrabold transition">예배 정보 · 순서 보기 →</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    /* ---- 송구영신예배 탭: 16:9 썸네일 + 핵심 안내 요약 바 + 1부/2부 전환 탭 + 전체 순서 ---- */
+    function buildSongguItemHtml(item) {
+      const isHighlight = !!item.highlight;
+      const tagClass = isHighlight ? 'bg-duranno-600 text-white' : 'bg-duranno-50 text-duranno-700 border border-duranno-100';
+      const subHtml = item.sub ? `<span class="text-slate-500 font-bold"> · ${escapeHtml(item.sub)}</span>` : '';
+      const mainHtml = item.main ? `<p class="text-[13.5px] sm:text-[15px] font-bold text-duranno-700 mt-1 break-keep">${escapeHtml(item.main)}</p>` : '';
+      const whoHtml = item.who ? `<p class="text-xs sm:text-sm font-extrabold text-star-orange mt-1">${escapeHtml(item.who)}</p>` : '';
+      const descHtml = item.desc ? `<p class="text-[13px] sm:text-sm text-slate-600 leading-relaxed mt-1 break-keep">${escapeHtml(item.desc)}</p>` : '';
+      const versesHtml = item.verses
+        ? `<div class="mt-2 rounded-xl bg-white border border-duranno-100 p-3 text-[13px] sm:text-[14px] text-slate-700 leading-relaxed">${renderScriptureVersesHtml(item.verses, 'font-extrabold text-duranno-600', 'space-y-1.5')}</div>`
+        : '';
+      return `
+        <li class="rounded-xl ${isHighlight ? 'bg-star-orange/5 border border-star-orange/30' : 'bg-slate-50 border border-slate-100'} p-3 sm:p-3.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md ${tagClass} text-[11px] sm:text-xs font-extrabold shrink-0">${escapeHtml(item.tag)}</span>
+            <p class="font-extrabold text-duranno-800 text-[15px] sm:text-base leading-snug break-keep">${escapeHtml(item.title)}${subHtml}</p>
+          </div>
+          ${mainHtml}
+          ${whoHtml}
+          ${descHtml}
+          ${versesHtml}
+        </li>`;
+    }
+
+    function buildSongguReadoutHtml(readout) {
+      if (!readout) return '';
+      const lines = (readout.lines || []).map(l => {
+        const isLeader = (l.who === '목사' || l.who === '사회자');
+        const isAll = (l.who === '성도' || l.who === '함께');
+        const whoClass = isLeader ? 'bg-duranno-600 text-white' : (isAll ? 'bg-star-orange text-white' : 'bg-slate-200 text-slate-700');
+        return `
+          <div class="flex items-start gap-2.5">
+            <span class="shrink-0 min-w-[3.4rem] text-center px-1.5 py-0.5 rounded-md ${whoClass} text-[11px] sm:text-xs font-extrabold mt-0.5">${escapeHtml(l.who)}</span>
+            <p class="flex-1 text-[14px] sm:text-[15px] leading-relaxed text-slate-700 break-keep">${escapeHtml(l.text)}</p>
+          </div>`;
+      }).join('');
+      return `
+        <div class="mt-3 rounded-2xl bg-duranno-50/70 border border-duranno-100 p-3.5 sm:p-4">
+          <p class="text-sm font-extrabold text-duranno-700 mb-2">🙏 ${escapeHtml(readout.title)} <span class="font-bold text-slate-500">(교독)</span></p>
+          <div class="space-y-1.5">${lines}</div>
+        </div>`;
+    }
+
+    function buildSongguStepsHtml(steps) {
+      return `<ol class="mt-3 space-y-2.5">` + steps.map((s, i) => `
+        <li class="flex items-start gap-3 rounded-xl bg-slate-50 border border-slate-100 p-3 sm:p-3.5">
+          <span class="shrink-0 w-6 h-6 rounded-full bg-duranno-600 text-white text-xs font-black flex items-center justify-center mt-0.5">${i + 1}</span>
+          <div class="min-w-0">
+            <p class="font-extrabold text-duranno-800 text-[15px] sm:text-base leading-snug break-keep">${escapeHtml(s.title)}</p>
+            ${s.desc ? `<p class="text-[13px] sm:text-sm text-slate-600 leading-relaxed mt-1 break-keep">${escapeHtml(s.desc)}</p>` : ''}
+          </div>
+        </li>`).join('') + `</ol>`;
+    }
+
+    function buildSongguSectionCardHtml(sec) {
+      const itemsHtml = (sec.items || []).length
+        ? `<ul class="mt-3 space-y-2">${sec.items.map(buildSongguItemHtml).join('')}</ul>` : '';
+      const readoutHtml = buildSongguReadoutHtml(sec.readout);
+      const stepsHtml = (sec.steps || []).length ? buildSongguStepsHtml(sec.steps) : '';
+      const metaHtml = [sec.subtitle ? `<span class="text-star-orange font-extrabold">${escapeHtml(sec.subtitle)}</span>` : '',
+        sec.leader ? `<span>${escapeHtml(sec.leader)}</span>` : '',
+        sec.place ? `<span>📍 ${escapeHtml(sec.place)}</span>` : ''].filter(Boolean).join('');
+      return `
+        <section class="rounded-2xl border border-duranno-100 bg-white overflow-hidden">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 px-4 py-3 bg-duranno-800 text-white">
+            <span class="px-2 py-0.5 rounded-md bg-star-gold text-duranno-900 text-xs sm:text-sm font-black shrink-0">${escapeHtml(sec.part)}</span>
+            <h4 class="font-display font-black text-[15px] sm:text-lg leading-snug">${escapeHtml(sec.title)}</h4>
+            ${sec.time ? `<span class="ml-auto text-[12px] sm:text-sm font-bold text-duranno-100 tabular-nums">${escapeHtml(sec.time)}</span>` : ''}
+          </div>
+          <div class="p-3.5 sm:p-4">
+            ${metaHtml ? `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-bold text-slate-600">${metaHtml}</div>` : ''}
+            ${readoutHtml}
+            ${itemsHtml}
+            ${stepsHtml}
+          </div>
+        </section>`;
+    }
+
+    function buildSongguWorshipSectionHtml() {
+      const d = SONGGU_WORSHIP;
+      const campusKey = (activeSongguCampus === 'unyang') ? 'unyang' : 'banghwa';
+      const c = d.campuses[campusKey];
+      const tabs = d.tabOrder.map(k => {
+        const camp = d.campuses[k];
+        const on = (k === campusKey);
+        return `
+          <button type="button" id="songguTab-${k}" role="tab" aria-selected="${on ? 'true' : 'false'}"
+                  onclick="setSongguCampus('${k}')"
+                  class="rounded-2xl px-3 py-3 text-left transition border-2 ${on ? 'bg-duranno-600 border-duranno-600 text-white shadow-md' : 'bg-white border-duranno-200 text-slate-700 hover:bg-duranno-50'}">
+            <span class="block text-[11px] sm:text-xs font-extrabold ${on ? 'text-star-gold' : 'text-star-orange'}">${escapeHtml(camp.part)}</span>
+            <span class="block font-display font-black text-[15px] sm:text-lg leading-tight">${escapeHtml(camp.name)}</span>
+            <span class="block text-xs sm:text-sm font-bold ${on ? 'text-duranno-100' : 'text-slate-500'}">${escapeHtml(camp.tabTime)}</span>
+          </button>`;
+      }).join('');
+      const sectionsHtml = (c.sections || []).map(buildSongguSectionCardHtml).join('');
+      const noticesHtml = (c.notices || []).map((n, i) => `
+        <li class="flex items-start gap-2.5">
+          <span class="shrink-0 w-5 h-5 rounded-full bg-star-orange text-white text-[11px] font-black flex items-center justify-center mt-0.5">${i + 1}</span>
+          <p class="text-[13.5px] sm:text-[15px] text-slate-700 leading-relaxed break-keep">${escapeHtml(n)}</p>
+        </li>`).join('');
+      const youtubeUrl = (typeof WEEKLY_DATA !== 'undefined' && WEEKLY_DATA.youtubeChannelUrl) ? WEEKLY_DATA.youtubeChannelUrl : 'https://www.youtube.com/@durannotv/featured';
+      return `
+        <section id="songguWorshipCard" data-songgu="active" class="rounded-3xl border-2 border-duranno-100 shadow-sm bg-white overflow-hidden">
+          <!-- 16:9 와이드 썸네일 — 누르면 라이트박스로 원본 크게 보기 -->
+          <button type="button" id="songguThumbBtn" onclick="openSongguZoom()" class="group relative block w-full aspect-video bg-duranno-950 overflow-hidden" aria-label="${escapeHtml(d.title)} 썸네일 원본 크게 보기">
+            <img id="songguThumbImg" src="${escapeHtml(d.thumbSrc)}" alt="${escapeHtml(d.thumbAlt)}" width="2048" height="1152" class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300">
+            <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-black/60 text-white text-xs sm:text-sm font-extrabold border border-white/25">🔍 눌러서 크게 보기</span>
+          </button>
+
+          <div class="p-4 sm:p-7 space-y-5">
+            <div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-star-orange/10 text-star-orange text-xs font-extrabold border border-star-orange/25">✦ 송구영신예배</span>
+              <h2 id="songguTitle" class="font-display text-2xl sm:text-3xl font-black text-duranno-800 mt-2">${escapeHtml(d.title)}</h2>
+              <p class="text-sm sm:text-base font-extrabold text-duranno-600 mt-1.5">${escapeHtml(d.summaryTime)}</p>
+            </div>
+
+            <!-- 핵심 안내 요약 바 -->
+            <div class="rounded-2xl bg-duranno-50 border border-duranno-100 p-4 sm:p-5 space-y-2.5">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] sm:text-lg font-black text-duranno-800">
+                <span aria-hidden="true">📅</span><span>${escapeHtml(d.dateLabel)}</span>
+                <span class="text-slate-300" aria-hidden="true">|</span>
+                <span class="text-duranno-600">1부 방화 저녁 9시</span>
+                <span class="text-slate-300" aria-hidden="true">|</span>
+                <span class="text-duranno-600">2부 운양 저녁 11시</span>
+              </div>
+              <p class="text-sm sm:text-base font-bold text-slate-700 leading-relaxed break-keep"><span class="text-star-orange font-extrabold">주제 말씀 · ${escapeHtml(d.scriptureRef)}</span> “${escapeHtml(d.scriptureText)}”</p>
+            </div>
+
+            <!-- 1부·2부 전환 탭 (예배당 필터와 연동) -->
+            <div class="grid grid-cols-2 gap-2.5" role="tablist" aria-label="송구영신예배 1부·2부 전환">${tabs}</div>
+
+            <!-- 선택된 예배당 안내 -->
+            <div class="rounded-2xl bg-gradient-to-r from-duranno-800 to-duranno-600 text-white p-4 sm:p-5">
+              <p class="font-display font-black text-lg sm:text-2xl leading-snug">${escapeHtml(c.part)} · ${escapeHtml(c.name)} <span class="text-star-gold">${escapeHtml(c.startTimeLabel)}</span></p>
+              <p class="text-xs sm:text-sm font-bold text-duranno-100 mt-1.5">예배 ${escapeHtml(c.dateTime)}</p>
+              <p class="text-xs sm:text-sm font-bold text-duranno-100">안수기도 ${escapeHtml(c.ansuTime)}</p>
+              <ul class="mt-2 space-y-0.5 text-xs sm:text-sm text-white/90 font-semibold">
+                ${(c.intro || []).map(line => `<li>· ${escapeHtml(line)}</li>`).join('')}
+              </ul>
+            </div>
+
+            <!-- 1부~5부 전체 예배 순서 -->
+            <div class="space-y-3">${sectionsHtml}</div>
+
+            <!-- 교회 소식 및 안내 -->
+            <div class="rounded-2xl border border-duranno-100 bg-duranno-50/60 p-4 sm:p-5">
+              <h3 class="font-display font-black text-duranno-800 text-lg">📢 교회 소식 및 안내</h3>
+              <ul class="mt-2.5 space-y-2">${noticesHtml}</ul>
+            </div>
+
+            <!-- 하단 버튼 -->
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a href="${escapeHtml(youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none text-center px-5 py-3 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold transition">▶ YouTube 두목TV 라이브 참여</a>
+              <button type="button" onclick="openSongguZoom()" class="flex-1 sm:flex-none px-5 py-3 rounded-2xl bg-duranno-50 hover:bg-duranno-100 text-duranno-700 border border-duranno-200 text-sm font-extrabold transition">🔍 썸네일 크게 보기</button>
+            </div>
+          </div>
+        </section>`;
     }
 
     // ==================== 행사 사진 앨범 ====================
@@ -6152,27 +6889,36 @@ const EVENT_PHOTO_UPCOMING = [];
         updateHeroPhotoEdges();
 
         const initialHash = (window.location.hash || '').replace('#', '');
-        /* '#event-photos' 는 행사 사진 탭, 예전에 공유된 '#union-events' 는 행사 사진의 '연합행사'로 연결합니다. */
+        /* '#event-photos' 는 행사 사진 탭, 예전에 공유된 '#union-events' 는 행사 사진의 '연합행사'로 연결합니다.
+           '#songgu' 는 송구영신예배 탭 — 만료(SONGGU_EXPIRE_AT) 후에는 '전체'(오.작.밤) 보기로 폴백합니다. */
         const HUB_HASH_LINKS = {
           'event-photos': { page: 'news', tab: 'events' },
-          'union-events': { page: 'news', tab: 'events', campus: 'union' }
+          'union-events': { page: 'news', tab: 'events', campus: 'union' },
+          'songgu': { page: 'posters', category: '송구영신예배' }
         };
         const initialHub = HUB_HASH_LINKS[initialHash] || null;
         const initialPage = initialHub
           ? initialHub.page
           : (VALID_PAGES.includes(initialHash) ? initialHash : 'home');
         navigateTo(initialPage, false);
-        if (initialHub && typeof switchHubTab === 'function') {
+        if (initialHub && initialHub.tab && typeof switchHubTab === 'function') {
           switchHubTab(initialHub.tab);
           if (initialHub.campus && typeof setEventCampus === 'function') setEventCampus(initialHub.campus);
         }
+        if (initialHub && initialHub.category && typeof applyPosterCategoryDeepLink === 'function') {
+          applyPosterCategoryDeepLink(initialHub.category);
+        }
         /* 첫 화면은 기록을 새로 쌓지 않고 replaceState 로 현재 항목만 맞춥니다.
-           하위 탭 주소(#event-photos · #union-events)는 그대로 두어 공유·새로고침에 씁니다. */
+           하위 탭 주소(#event-photos · #union-events · #songgu)는 그대로 두어 공유·새로고침에 씁니다. */
         try {
-          if (initialHub) history.replaceState({ page: initialPage, tab: initialHub.tab }, '', `#${initialHash}`);
+          if (initialHub) history.replaceState({ page: initialPage, tab: initialHub.tab || '', category: initialHub.category || '' }, '', `#${initialHash}`);
           else history.replaceState({ page: initialPage }, '', `#${initialPage}`);
         } catch (e) {}
         navHistoryStarted = true;
+
+        /* [2026-12-31] 홈 최초 접속 시 송구영신예배 안내 팝업 1회 표시 + 02:00 KST 자동 만료 감시 시작 */
+        try { if (typeof maybeShowSongguWelcome === 'function') maybeShowSongguWelcome(); } catch (e) {}
+        try { if (typeof startSongguExpiryWatch === 'function') startSongguExpiryWatch(); } catch (e) {}
 
       } catch (err) {
         console.error('두란노교회 홈페이지 초기화 중 오류:', err);
@@ -6181,6 +6927,11 @@ const EVENT_PHOTO_UPCOMING = [];
 
     window.addEventListener('hashchange', () => {
       const hashPage = (window.location.hash || '').replace('#', '');
+      if (hashPage === 'songgu') {
+        if (currentPage !== 'posters') navigateTo('posters', false);
+        if (typeof applyPosterCategoryDeepLink === 'function') applyPosterCategoryDeepLink('송구영신예배');
+        return;
+      }
       /* 하위 탭 딥링크: #event-photos → 행사 사진, #union-events → 행사 사진의 연합행사 */
       const hubLinkFromHash = {
         'event-photos': { tab: 'events' },
@@ -6200,6 +6951,12 @@ const EVENT_PHOTO_UPCOMING = [];
     /* 브라우저 뒤로가기/앞으로가기: 사이트를 벗어나지 않고 해당 페이지로 복원 */
     window.addEventListener('popstate', () => {
       const hashPage = (window.location.hash || '').replace('#', '');
+      if (hashPage === 'songgu') {
+        if (currentPage !== 'posters') navigateTo('posters', false, false);
+        if (typeof applyPosterCategoryDeepLink === 'function') applyPosterCategoryDeepLink('송구영신예배');
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        return;
+      }
       const hubLinkFromHash = {
         'event-photos': { tab: 'events' },
         'union-events': { tab: 'events', campus: 'union' }
@@ -6222,7 +6979,7 @@ const EVENT_PHOTO_UPCOMING = [];
     const NAV_GROUP_KEYS = ['about', 'pastor', 'worship', 'news', 'board', 'mission', 'location'];
     const MODAL_IDS = ['mokjangModal', 'bulletinModal', 'posterDetailModal', 'photoLightboxModal',
       'sermonQrModal', 'offeringQrModal', 'bulletinQrModal', 'boardWriteModal', 'boardPasswordModal',
-      'boardDetailModal', 'boardSuccessModal', 'worshipLiveModal'];
+      'boardDetailModal', 'boardSuccessModal', 'worshipLiveModal', 'songguWelcomeModal'];
 
     function closeAllNavDropdowns() {
       let closed = false;
@@ -7264,25 +8021,77 @@ const EVENT_PHOTO_UPCOMING = [];
         });
       });
 
-      /* [2026-12-25 추가] 모바일 사진 라이트박스 좌우 스와이프
-         - 왼쪽으로 밀면 다음 사진, 오른쪽으로 밀면 이전 사진(화살표 버튼과 같은 stepLightbox 사용)
-         - 행사 사진 앨범·게시판 첨부 사진·성전 사진 모두 같은 라이트박스를 씁니다.
-         - 세로로 그은 손가락·멀티터치(핀치줌)·짧은 움직임은 무시합니다. */
+      /* [2026-12-25 추가 / 2026-12-31 확대·이동 보강] 모바일 사진 라이트박스 좌우 스와이프 + 핀치 줌 + 확대 후 한 손가락 이동
+         - 1.0x 상태: 왼쪽으로 밀면 다음 사진, 오른쪽으로 밀면 이전 사진(화살표 버튼과 같은 stepLightbox 사용)
+         - 확대 상태(scale > 1.01): 한 손가락 드래그로 상하좌우 이동(넘기지 않음)
+         - 두 손가락 핀치: 손가락 사이 거리 비율로 확대·축소 (가운데 지점 기준)
+         - 행사 사진 앨범·게시판 첨부 사진·성전 사진·포스터 모두 같은 라이트박스를 씁니다.
+         - 세로로 그은 손가락·짧은 움직임은 무시합니다. */
       (function initLightboxSwipe() {
         const lb = document.getElementById('photoLightboxModal');
         if (!lb) return;
         const SWIPE_MIN_X = 45;
         let swipeStart = null;
+        let panStart = null;
+        let pinch = null;
         let lastSwipeAt = 0;
 
+        const touchDist = (a, b) => Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
+        const onZoomBar = (ev) => !!(ev.target && ev.target.closest && ev.target.closest('#lightboxZoomBar'));
+
         lb.addEventListener('touchstart', (ev) => {
-          if (lb.classList.contains('hidden') || ev.touches.length !== 1) { swipeStart = null; return; }
-          if (ev.target && ev.target.closest && ev.target.closest('button')) { swipeStart = null; return; }
+          if (lb.classList.contains('hidden')) { swipeStart = null; panStart = null; pinch = null; return; }
+          if (onZoomBar(ev)) { swipeStart = null; panStart = null; return; }
+          if (ev.touches.length === 2) {
+            /* 두 손가락 핀치 줌 시작 */
+            swipeStart = null;
+            panStart = null;
+            pinch = { dist: touchDist(ev.touches[0], ev.touches[1]) || 1, scale: lightboxZoomState.scale };
+            return;
+          }
+          if (ev.touches.length !== 1) { swipeStart = null; panStart = null; return; }
           const t = ev.touches[0];
+          if (ev.target && ev.target.closest && ev.target.closest('button')) { swipeStart = null; panStart = null; return; }
+          if (lightboxZoomState.scale > 1.01) {
+            /* 확대 상태: 한 손가락 드래그로 이동 */
+            panStart = { x: t.clientX, y: t.clientY, tx: lightboxZoomState.tx, ty: lightboxZoomState.ty, id: t.identifier };
+            swipeStart = null;
+            return;
+          }
+          panStart = null;
           swipeStart = { x: t.clientX, y: t.clientY, id: t.identifier };
         }, { passive: true });
 
+        lb.addEventListener('touchmove', (ev) => {
+          if (lb.classList.contains('hidden')) return;
+          if (ev.touches.length === 2 && pinch) {
+            ev.preventDefault();
+            const d = touchDist(ev.touches[0], ev.touches[1]);
+            const midX = (ev.touches[0].clientX + ev.touches[1].clientX) / 2;
+            const midY = (ev.touches[0].clientY + ev.touches[1].clientY) / 2;
+            zoomLightboxAt(pinch.scale * (d / pinch.dist), midX, midY, false);
+            return;
+          }
+          if (ev.touches.length === 1 && panStart) {
+            const t = ev.touches[0];
+            if (t.identifier !== panStart.id) return;
+            ev.preventDefault();
+            lightboxZoomState.tx = panStart.tx + (t.clientX - panStart.x);
+            lightboxZoomState.ty = panStart.ty + (t.clientY - panStart.y);
+            clampLightboxPan();
+            applyLightboxZoom(false);
+          }
+        }, { passive: false });
+
         lb.addEventListener('touchend', (ev) => {
+          if (pinch) {
+            if (ev.touches.length < 2) { pinch = null; swipeStart = null; panStart = null; }
+            return;
+          }
+          if (panStart) {
+            if (ev.touches.length === 0) panStart = null;
+            return;
+          }
           const start = swipeStart;
           swipeStart = null;
           if (!start || ev.changedTouches.length !== 1) return;
@@ -7296,7 +8105,7 @@ const EVENT_PHOTO_UPCOMING = [];
           stepLightbox(dx < 0 ? 1 : -1);             /* 왼쪽으로 → 다음, 오른쪽으로 → 이전 */
         }, { passive: true });
 
-        lb.addEventListener('touchcancel', () => { swipeStart = null; }, { passive: true });
+        lb.addEventListener('touchcancel', () => { swipeStart = null; panStart = null; pinch = null; }, { passive: true });
 
         /* 스와이프 직후 배경에서 올라온 클릭으로 모달이 닫히지 않게 막습니다. */
         lb.addEventListener('click', (ev) => {
@@ -7305,6 +8114,55 @@ const EVENT_PHOTO_UPCOMING = [];
             ev.preventDefault();
           }
         }, true);
+      })();
+
+      /* [2026-12-31 추가] 데스크톱 사진 라이트박스: 마우스 휠 줌 · 더블클릭 1x↔2x · 확대 후 드래그 이동 */
+      (function initLightboxZoomPan() {
+        const lb = document.getElementById('photoLightboxModal');
+        const stage = lightboxStageEl();
+        if (!lb || !stage) return;
+
+        /* 1) 마우스 휠: 커서 위치 기준으로 부드럽게 확대·축소 (1.0x ~ 4.0x) */
+        stage.addEventListener('wheel', (ev) => {
+          if (lb.classList.contains('hidden')) return;
+          if (ev.target && ev.target.closest && ev.target.closest('#lightboxZoomBar')) return;
+          ev.preventDefault();
+          const raw = (ev.deltaMode === 1) ? (ev.deltaY * 33) : ev.deltaY;
+          const factor = Math.exp(-raw * 0.002);
+          zoomLightboxAt(lightboxZoomState.scale * factor, ev.clientX, ev.clientY, false);
+        }, { passive: false });
+
+        /* 2) 더블클릭: 1x ↔ 2x 토글 (누른 지점 기준) */
+        stage.addEventListener('dblclick', (ev) => {
+          if (lb.classList.contains('hidden')) return;
+          if (ev.target && ev.target.closest && ev.target.closest('button')) return;
+          if (lightboxZoomState.scale > 1.01) resetLightboxZoom(true);
+          else zoomLightboxAt(2, ev.clientX, ev.clientY, true);
+        });
+
+        /* 3) 마우스 드래그 이동 — 확대 상태(scale > 1.01)에서만 */
+        let drag = null;
+        stage.addEventListener('mousedown', (ev) => {
+          if (lb.classList.contains('hidden') || ev.button !== 0) return;
+          if (ev.target && ev.target.closest && ev.target.closest('button')) return;
+          if (lightboxZoomState.scale <= 1.01) return;
+          ev.preventDefault();
+          drag = { x: ev.clientX, y: ev.clientY, tx: lightboxZoomState.tx, ty: lightboxZoomState.ty };
+          stage.classList.add('lb-dragging');
+        });
+        window.addEventListener('mousemove', (ev) => {
+          if (!drag) return;
+          ev.preventDefault();
+          lightboxZoomState.tx = drag.tx + (ev.clientX - drag.x);
+          lightboxZoomState.ty = drag.ty + (ev.clientY - drag.y);
+          clampLightboxPan();
+          applyLightboxZoom(false);
+        });
+        window.addEventListener('mouseup', () => {
+          if (!drag) return;
+          drag = null;
+          stage.classList.remove('lb-dragging');
+        });
       })();
     }
 
@@ -7511,6 +8369,8 @@ const EVENT_PHOTO_UPCOMING = [];
       worshipLiveSlot = slot || worshipLiveSlot;
       worshipLiveShownKey = liveSkipKey(worshipLiveSlot);
       stopWorshipLivePolling();
+      /* [2026-12-31] 예배 라이브 팝업이 열리면 송구영신예배 안내 팝업은 덮어쓰지 않고 닫습니다. */
+      if (typeof closeSongguWelcomeModal === 'function') closeSongguWelcomeModal();
       openModal('worshipLiveModal');
       return true;
     }
