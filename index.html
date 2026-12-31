@@ -4647,7 +4647,37 @@ const EVENT_PHOTO_UPCOMING = [];
         <p class="mt-3 text-[13px] sm:text-sm text-slate-700 leading-relaxed break-keep">
           <strong class="text-duranno-700">이사야 32:8</strong> “존귀한 자는 존귀한 일을 계획하나니 그는 항상 존귀한 일에 서리라”
         </p>
-        <button type="button" id="songguWelcomeCta" onclick="openSongguWorshipFromPopup()" class="mt-4 w-full py-3.5 rounded-2xl bg-duranno-600 hover:bg-duranno-700 text-white text-base font-extrabold shadow-sm transition">
+        <!-- [2026-12-31 21:40] 예배 라이브 바로가기 — 서울방화(두란노방화예배당)와 김포운양(두목TV)은 유튜브 채널이 달라 버튼 2개.
+             예배 라이브 API(?action=live) 결과가 방송 중이면 실제 라이브 영상 주소로 바뀌고 LIVE 배지가 붙습니다(applySongguLiveButtons).
+             지금 시간대 예배당(22:45 KST 전 방화 1부 / 그 뒤 운양 2부)에 빨간 테두리 강조. -->
+        <div class="mt-4 rounded-2xl border border-red-200 bg-red-50/70 p-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-[13px] sm:text-sm font-extrabold text-red-700 shrink-0">
+              <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+              예배 실시간 라이브
+            </span>
+            <span id="songguLiveStatus" class="text-[11px] sm:text-xs font-bold text-red-600 text-right leading-tight">유튜브 라이브로 바로 연결</span>
+          </div>
+          <div class="mt-2.5 grid grid-cols-2 gap-2">
+            <a id="songguLiveBtnBanghwa" href="https://www.youtube.com/@%EB%91%90%EB%9E%80%EB%85%B8%EB%B0%A9%ED%99%94%EC%98%88%EB%B0%B0%EB%8B%B9" data-channel="banghwa" data-live-label="서울방화 1부" target="_blank" rel="noopener noreferrer" aria-label="서울방화예배당 1부 예배 라이브 보기 (유튜브)" class="songgu-live-btn flex flex-col items-center justify-center gap-0.5 min-h-[54px] py-2.5 px-2 rounded-xl bg-red-600 hover:bg-red-700 text-white shadow-sm transition ring-2 ring-red-300 ring-offset-2">
+              <span class="inline-flex items-center flex-wrap justify-center gap-x-1 gap-y-0.5 text-[13px] sm:text-sm font-extrabold leading-tight">
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <span>방화 라이브 보기</span>
+                <span class="live-now-badge hidden items-center gap-1 px-1.5 py-0.5 rounded-md bg-white/25 text-[10px] font-black tracking-wider" aria-hidden="true"><span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>LIVE</span>
+              </span>
+              <span class="text-[10px] sm:text-[11px] font-bold text-white/85">서울방화 1부 · 저녁 9시</span>
+            </a>
+            <a id="songguLiveBtnUnyang" href="https://www.youtube.com/@durannotv/featured" data-channel="unyang" data-live-label="김포운양 2부" target="_blank" rel="noopener noreferrer" aria-label="김포운양예배당 2부 예배 라이브 보기 (유튜브)" class="songgu-live-btn flex flex-col items-center justify-center gap-0.5 min-h-[54px] py-2.5 px-2 rounded-xl bg-red-600 hover:bg-red-700 text-white shadow-sm transition">
+              <span class="inline-flex items-center flex-wrap justify-center gap-x-1 gap-y-0.5 text-[13px] sm:text-sm font-extrabold leading-tight">
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <span>운양 라이브 보기</span>
+                <span class="live-now-badge hidden items-center gap-1 px-1.5 py-0.5 rounded-md bg-white/25 text-[10px] font-black tracking-wider" aria-hidden="true"><span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>LIVE</span>
+              </span>
+              <span class="text-[10px] sm:text-[11px] font-bold text-white/85">김포운양 2부 · 저녁 11시</span>
+            </a>
+          </div>
+        </div>
+        <button type="button" id="songguWelcomeCta" onclick="openSongguWorshipFromPopup()" class="mt-2.5 w-full py-3.5 rounded-2xl bg-duranno-600 hover:bg-duranno-700 text-white text-base font-extrabold shadow-sm transition">
           예배 정보 · 순서 보기 →
         </button>
         <div class="mt-3 flex items-center justify-between gap-2">
@@ -6101,7 +6131,9 @@ const EVENT_PHOTO_UPCOMING = [];
     }
 
     // ==================== [2026-12-31] 송구영신예배 탭 · 메인 안내 팝업 (2027-01-01 02:00 KST 자동 만료) ====================
-    const SONGGU_WELCOME_HIDE_KEY = 'durannoSongguWelcomeHideUntil';   /* '오늘 하루 보지 않기' → 만료 시각(ms)까지 저장 */
+    /* [2026-12-31 21:40] 라이브 버튼을 넣은 새 팝업을, 이미 '오늘 하루 보지 않기'를 누른 사용자도 바로 볼 수 있게
+       키를 v2로 올렸습니다(기존 'durannoSongguWelcomeHideUntil'은 더 이상 읽지 않음). */
+    const SONGGU_WELCOME_HIDE_KEY = 'durannoSongguWelcomeHideUntilV2';   /* '오늘 하루 보지 않기' → 만료 시각(ms)까지 저장 */
     let songguWelcomeShownThisVisit = false;
     let songguExpiryTimer = null;
 
@@ -6168,6 +6200,60 @@ const EVENT_PHOTO_UPCOMING = [];
       } catch (e) { return false; }
     }
 
+    /* ---- [2026-12-31 21:40] 송구영신예배 안내 팝업의 라이브 버튼 ----
+       서울방화(두란노방화예배당)와 김포운양(두목TV)은 유튜브 채널이 달라 버튼이 2개입니다.
+       예배 라이브 API(?action=live) 결과가 방송 중(live && url)이면 그 라이브 영상 주소로, 아니면 채널 주소로 연결합니다.
+       22:45 KST 전에는 방화 1부(21:00), 그 뒤 SONGGU_EXPIRE_AT(2027-01-01 02:00 KST)까지는 운양 2부(23:00)를 테두리로 강조합니다. */
+    const SONGGU_LIVE_BUTTONS = {
+      banghwa: { id: 'songguLiveBtnBanghwa', name: '서울방화 1부', channelUrl: 'https://www.youtube.com/@%EB%91%90%EB%9E%80%EB%85%B8%EB%B0%A9%ED%99%94%EC%98%88%EB%B0%B0%EB%8B%B9' },
+      unyang: { id: 'songguLiveBtnUnyang', name: '김포운양 2부', channelUrl: 'https://www.youtube.com/@durannotv/featured' }
+    };
+    const SONGGU_LIVE_FOCUS_SWITCH_MIN = 22 * 60 + 45;   /* 22:45 KST — 운양 2부(23:00) 시간대로 강조 전환 */
+    let songguLiveData = null;
+
+    function songguLiveFocusCampus(now) {
+      const cal = kstCalendarParts(now || new Date());
+      return cal.minutes < SONGGU_LIVE_FOCUS_SWITCH_MIN ? 'banghwa' : 'unyang';
+    }
+
+    function applySongguLiveButtons(data) {
+      if (data) songguLiveData = data;
+      const info = songguLiveData || {};
+      const focus = songguLiveFocusCampus();
+      const liveNames = [];
+      Object.keys(SONGGU_LIVE_BUTTONS).forEach(key => {
+        const cfg = SONGGU_LIVE_BUTTONS[key];
+        const btn = document.getElementById(cfg.id);
+        if (!btn) return;
+        const st = info[key] || {};
+        const isLive = !!(st.live && st.url);
+        btn.href = isLive ? st.url : (st.channelUrl || cfg.channelUrl);
+        btn.setAttribute('data-focus', key === focus ? '1' : '0');
+        if (isLive) btn.setAttribute('data-live', '1'); else btn.removeAttribute('data-live');
+        const badge = btn.querySelector('.live-now-badge');
+        if (badge) { badge.classList.toggle('hidden', !isLive); badge.classList.toggle('inline-flex', isLive); }
+        /* 지금 시간대 예배당만 빨간 테두리(ring) — 둘 다 누를 수 있음 */
+        ['ring-2', 'ring-red-300', 'ring-offset-2'].forEach(c => btn.classList.toggle(c, key === focus));
+        if (isLive) liveNames.push(cfg.name);
+      });
+      const status = document.getElementById('songguLiveStatus');
+      if (status) {
+        status.textContent = liveNames.length
+          ? (liveNames.join(' · ') + ' 방송 중')
+          : '방송 중이면 라이브 영상으로 연결';
+      }
+    }
+
+    /* 송구영신예배 팝업을 열 때·열어 둔 채 시간이 지날 때 라이브 상태를 다시 확인해 버튼 링크를 갱신합니다. */
+    function refreshSongguLiveStatus() {
+      applySongguLiveButtons(null);
+      if (typeof liveStatusFromServer !== 'function') return Promise.resolve(null);
+      return liveStatusFromServer().then(data => {
+        if (data) applyLiveStatusToHeader(data);   /* 헤더 라이브 버튼 + 송구영신예배 팝업 라이브 버튼 함께 갱신 */
+        return data;
+      }).catch(() => null);
+    }
+
     /* 홈 최초 접속 시 1회 자동 표시. 만료 후·오늘 하루 보지 않기·라이브 팝업이 떠 있을 때는 띄우지 않습니다. */
     function maybeShowSongguWelcome() {
       if (!isSongguActive()) return false;
@@ -6180,6 +6266,7 @@ const EVENT_PHOTO_UPCOMING = [];
       const anyOpen = Array.from(document.querySelectorAll('.fixed.inset-0.z-50')).some(el => !el.classList.contains('hidden'));
       if (anyOpen) return false;
       songguWelcomeShownThisVisit = true;
+      applySongguLiveButtons(null);   /* 현재 시간대 예배당 강조 + 버튼 기본 링크 세팅 */
       openModal('songguWelcomeModal');
       return true;
     }
@@ -8217,6 +8304,14 @@ const EVENT_PHOTO_UPCOMING = [];
       return { dateStr: dateStr, dow: dow, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
     }
 
+    /* [2026-12-31 21:40] 송구영신예배(방화 1부 21:00 · 운양 2부 23:00) 당일 — SONGGU_EXPIRE_AT(2027-01-01 02:00 KST) 전 —
+       에는 별도 예배 라이브 팝업(#worshipLiveModal)을 자동으로 띄우지 않고, 송구영신예배 안내 팝업(#songguWelcomeModal)의
+       라이브 버튼으로 대신 연결합니다. 만료 시각이 지나면 isSongguActive()가 false가 되어 기존 라이브 팝업 로직이 그대로 동작합니다. */
+    function isWorshipLivePopupSuppressed(now) {
+      const t = (typeof now === 'number') ? now : Date.now();
+      return (typeof isSongguActive === 'function') && isSongguActive(t);
+    }
+
     function liveTimeToMinutes(hhmm) {
       const p = String(hhmm).split(':');
       return Number(p[0]) * 60 + Number(p[1]);
@@ -8299,6 +8394,8 @@ const EVENT_PHOTO_UPCOMING = [];
           if (badge) { badge.classList.add('hidden'); badge.classList.remove('inline-flex'); }
         }
       });
+      /* [2026-12-31 21:40] 송구영신예배 안내 팝업의 라이브 버튼도 같은 결과로 갱신 */
+      if (typeof applySongguLiveButtons === 'function') applySongguLiveButtons(data);
     }
 
     /* [2026-12-27 추가] 유튜브 주소에서 11자리 영상 ID만 안전하게 뽑습니다.
@@ -8357,6 +8454,8 @@ const EVENT_PHOTO_UPCOMING = [];
     /* 방송 중인 예배당만 카드로 그립니다. (둘 다 방송 중이면 2장) */
     function showWorshipLive(slot, data) {
       if (!data) return false;
+      /* [2026-12-31 21:40] 송구영신예배 당일에는 별도 라이브 팝업 대신 송구영신예배 안내 팝업의 라이브 버튼으로 연결 */
+      if (isWorshipLivePopupSuppressed()) { applySongguLiveButtons(data); return false; }
       const cards = [];
       if (data.unyang && data.unyang.live && data.unyang.url) cards.push(worshipLiveCardHtml('unyang', data.unyang));
       if (data.banghwa && data.banghwa.live && data.banghwa.url) cards.push(worshipLiveCardHtml('banghwa', data.banghwa));
@@ -8381,6 +8480,7 @@ const EVENT_PHOTO_UPCOMING = [];
       stopWorshipLivePolling();
       worshipLiveTimer = setTimeout(async () => {
         worshipLiveTries += 1;
+        if (isWorshipLivePopupSuppressed()) { stopWorshipLivePolling(); return; }   /* [2026-12-31 21:40] 송구영신예배 당일 억제 */
         const slotNow = currentWorshipLiveSlot(new Date());
         if (!slotNow || isWorshipLiveSkipped(slotNow)) { stopWorshipLivePolling(); return; }
         const data = await liveStatusFromServer();
@@ -8404,6 +8504,9 @@ const EVENT_PHOTO_UPCOMING = [];
 
     function checkWorshipLiveSlot() {
       if (document.hidden) return;
+      /* [2026-12-31 21:40] 송구영신예배 당일에는 별도 라이브 팝업을 띄우지 않고, 송구영신예배 안내 팝업의
+         라이브 버튼·상단 라이브 버튼만 최신 상태로 갱신합니다. (만료 뒤에는 아래 기존 로직 그대로) */
+      if (isWorshipLivePopupSuppressed()) { refreshSongguLiveStatus(); return; }
       const slot = currentWorshipLiveSlot(new Date());
       if (!slot) return;
       const key = liveSkipKey(slot);
@@ -8422,6 +8525,8 @@ const EVENT_PHOTO_UPCOMING = [];
         const slot = currentWorshipLiveSlot(new Date());
         const data = await liveStatusFromServer();
         applyLiveStatusToHeader(data);
+        /* [2026-12-31 21:40] 송구영신예배 당일에는 별도 예배 라이브 팝업을 띄우지 않습니다(02:00 KST 이후 자동 복귀). */
+        if (isWorshipLivePopupSuppressed()) return;
         if (!slot) return;                       /* 예배 시간대가 아니면 팝업은 띄우지 않음 */
         if (isWorshipLiveSkipped(slot)) return;
         worshipLiveSlot = slot;

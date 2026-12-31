@@ -491,6 +491,7 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
   - 아직 방송이 안 켜졌으면 **30초 간격으로 15회(약 7~8분)** 다시 확인하고, 켜지는 순간 팝업을 띄웁니다 (`LIVE_POLL_INTERVAL_MS`, `LIVE_POLL_MAX_TRIES`).
   - **"오늘 이 예배 다시 보지 않기"** → `localStorage['durannoWorshipLiveSkip']` 에 `날짜:예배키` 저장 → 같은 날 그 예배는 다시 띄우지 않습니다.
   - 예배 시간대가 아니어도 **상단 `김포운양 라이브` · `서울방화 라이브` 버튼**은 페이지 로드 때 한 번 확인해, 방송 중이면 `watch?v=...` 로 연결하고 `LIVE` 배지를 붙입니다(아니면 채널 주소 유지).
+- **송구영신예배 당일 억제 (2026-12-31 21:40 추가)**: `isWorshipLivePopupSuppressed()`가 `isSongguActive()`(2027-01-01 02:00 KST 전)일 때 `#worshipLiveModal` 자동 표시를 막고, 대신 `#songguWelcomeModal`의 `방화 라이브 보기`·`운양 라이브 보기` 버튼으로 연결합니다(6.12 참고).
 - **서버 쪽(Apps Script)**: `?action=live` 분기와 `LIVE_CHANNELS`·`parseLivePage_`·`checkChannelLive_`. 서버 코드는 이 저장소에 없습니다.
   유튜브가 서버 요청에는 축약 페이지를 주기 때문에, **`currentVideoEndpoint`(현재 재생 영상) + `videoDetails` 가 함께 있고 `LIVE_STREAM_OFFLINE`이 아닐 때만** 방송 중으로 판단합니다. 이 조건은 방송 중/아님이 실제로 확인된 뒤 정한 것이므로 **임의로 바꾸지 마세요.**
 - **서버 코드에 `script.external_request` 권한이 추가되어 있습니다.** Apps Script 승인을 지우면 이 기능이 멈춥니다(게시판은 계속 동작).
@@ -560,8 +561,10 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
   - 홈 최초 접속 시 `maybeShowSongguWelcome()`이 **1회** 자동 표시(`songguWelcomeShownThisVisit`). 조건: 만료 전 · `currentPage === 'home'` · 오늘 하루 보지 않기 아님 · 예배 라이브 팝업/다른 모달이 떠 있지 않음.
   - 구성: 썸네일(`#songguWelcomeThumbBtn`) + `2026~2027 송구영신예배 안내` + `1부 · 서울방화 저녁 9시` / `2부 · 김포운양 저녁 11시` + 이사야 32:8 한 줄 + `예배 정보 · 순서 보기 →`(`#songguWelcomeCta`) + `오늘 하루 보지 않기`(`#songguWelcomeTodayBtn`) + `닫기`. 카드 `max-h-[90vh] overflow-y-auto`.
   - **썸네일 또는 CTA 클릭 → `openSongguWorshipFromPopup()`**: 팝업을 닫고 `openSongguTab()`이 `activePosterCategory='송구영신예배'`로 `renderPosters()` → `navigateTo('posters', true, false)` → `window.scrollTo(0, 0)`.
-  - **`오늘 하루 보지 않기`**: `localStorage['durannoSongguWelcomeHideUntil'] = String(SONGGU_EXPIRE_AT)` 저장 후 닫음(팝업 만료까지 다시 안 뜸). 지우면 다시 표시.
+  - **`오늘 하루 보지 않기`**: `localStorage['durannoSongguWelcomeHideUntilV2'] = String(SONGGU_EXPIRE_AT)` 저장 후 닫음(팝업 만료까지 다시 안 뜸). 지우면 다시 표시. (2026-12-31 21:40 라이브 버튼을 넣으며 키를 `…HideUntil` → `…HideUntilV2`로 올림 — 이전 키로 오늘 이미 숨긴 사용자도 새 팝업을 보게 함. 이전 키는 더 이상 읽지 않음.)
   - **충돌 방지**: `showWorshipLive()`가 `#worshipLiveModal`을 열기 전에 `closeSongguWelcomeModal()` 호출, 송구영신 팝업은 라이브 팝업이 떠 있으면 뜨지 않음.
+  - **팝업 안 라이브 버튼 (2026-12-31 21:40 추가)**: 이사야 32:8 아래 빨간 박스에 `#songguLiveBtnBanghwa`(`방화 라이브 보기`, 서울방화 1부 · 저녁 9시)와 `#songguLiveBtnUnyang`(`운양 라이브 보기`, 김포운양 2부 · 저녁 11시) 두 버튼. **서울방화(두란노방화예배당)·김포운양(두목TV)은 유튜브 채널이 달라 버튼이 2개**이며 둘 다 `target="_blank" rel="noopener noreferrer"`. `applySongguLiveButtons(data)`가 `?action=live` 결과(`live && url`)로 방송 중인 버튼을 실제 라이브 영상(`watch?v=…`)으로 연결하고 `LIVE` 배지를 붙이며, 아니면 `channelUrl`(없으면 기본 채널 주소)로 연결합니다. 22:45 KST 전에는 방화 1부, 그 뒤 02:00 KST까지는 운양 2부 버튼에 빨간 테두리(`ring-2 ring-red-300 ring-offset-2`) 강조. `#songguLiveStatus`에 `서울방화 1부 방송 중` 같은 상태 문구. `refreshSongguLiveStatus()`가 팝업을 열 때·억제 중 60초 감시(`checkWorshipLiveSlot`)마다 다시 확인합니다.
+- **당일 라이브 팝업 대체 (2026-12-31 21:40 추가, `isWorshipLivePopupSuppressed`)**: `isSongguActive()`(즉 `Date.now() < SONGGU_EXPIRE_AT`)인 동안에는 **별도 예배 라이브 팝업 `#worshipLiveModal`을 자동으로 띄우지 않습니다** — 방화 1부(21:00)뿐 아니라 운양 2부(23:00) 시간대까지 같은 기준입니다. `showWorshipLive()`·`pollWorshipLive()`·`checkWorshipLiveSlot()`·`initWorshipLive()` 네 곳에서 억제하며, 그동안에도 상단 라이브 버튼(`applyLiveStatusToHeader`)과 송구영신 팝업 라이브 버튼은 최신 라이브 상태로 갱신됩니다. **2027-01-01 02:00 KST가 지나 `isSongguActive()`가 false가 되면 기존 라이브 팝업 로직이 수정 없이 그대로 동작합니다.** 송구영신 관련 코드를 다시 쓸 때 이 억제 조건도 함께 확인하세요.
 - **자동 만료 (`Date.now() >= SONGGU_EXPIRE_AT`, 2027-01-01 02:00 KST)**
   - 팝업: 자동 표시 안 함, `maybeShowSongguWelcome()`·`openSongguWorshipFromPopup()`·`openSongguTab()` 모두 차단(수동 열기 불가).
   - 탭: 집회 구분 필터에서 `송구영신예배` 버튼 미생성, `#songguWorshipSection` 숨김·`innerHTML=''`, `activePosterCategory`가 `송구영신예배`면 `전체`로 폴백. `filterPosters('송구영신예배')`도 `전체`로 폴백.
