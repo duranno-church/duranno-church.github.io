@@ -5951,7 +5951,8 @@ const EVENT_PHOTO_UPCOMING = [];
 
       const filtersEl = document.getElementById('posterCategoryFilters');
       const categories = ['전체', ...new Set(POSTERS_DATA.map(p => p.category))];
-      if (songguOn && categories.indexOf('송구영신예배') < 0) categories.push('송구영신예배');
+      /* 2026-12-31: 집회 구분 순서 '전체 · 송구영신예배 · 오.작.밤' (만료 후에는 '전체 · 오.작.밤') */
+      if (songguOn && categories.indexOf('송구영신예배') < 0) categories.splice(1, 0, '송구영신예배');
       if (filtersEl) {
         filtersEl.innerHTML = categories.map(cat => `
           <button
