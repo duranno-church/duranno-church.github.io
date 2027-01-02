@@ -4827,7 +4827,7 @@ const EVENT_PHOTO_UPCOMING = [];
 
   <!-- ==================== [2027-01-02 추가] 오늘의 묵상 말씀 — 2027 두란노 성경읽기 매일 팝업 (2027-01-01 ~ 12-31 KST) ==================== -->
   <!-- 페이지 진입 시 1회 표시. 예배 라이브 팝업(#worshipLiveModal)이 먼저 뜨면 그게 닫힌 뒤에 이어서 뜹니다.
-       '오늘 하루 보지 않기'는 KST 날짜별(localStorage durannoDailyBibleHideDate), '통독표 전체 보기'는 모달을 닫고 소식·나눔 > 2027 두란노 성경읽기 탭으로 이동합니다. -->
+       '오늘의 말씀 보러가기 ↗'는 대한성서공회 공식 개역개정 성경읽기 페이지로 새 창 이동(본문 미저장·링크만 연결, 책이 2권 이상인 날은 책별 보조 링크 1개씩), '오늘 하루 보지 않기'는 KST 날짜별(localStorage durannoDailyBibleHideDate), '통독표 전체 보기'는 모달을 닫고 소식·나눔 > 2027 두란노 성경읽기 탭으로 이동합니다. -->
   <div id="dailyBibleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="dailyBibleTitle">
     <div class="relative bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-duranno-100">
       <div class="h-1.5 bg-gradient-to-r from-duranno-600 via-star-gold to-star-orange"></div>
@@ -4857,7 +4857,12 @@ const EVENT_PHOTO_UPCOMING = [];
             <span id="dailyBibleProgressPct" class="text-xs font-extrabold text-duranno-700 tabular-nums">0.5%</span>
           </div>
         </div>
-        <button type="button" id="dailyBibleGoTabBtn" onclick="openBibleReadingTabFromPopup()" class="mt-4 w-full py-3.5 rounded-2xl bg-duranno-600 hover:bg-duranno-700 text-white text-base font-extrabold shadow-sm transition">
+        <a id="dailyBibleReadLink" href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&amp;book=gen&amp;chap=4" target="_blank" rel="noopener noreferrer" class="mt-4 w-full inline-flex items-center justify-center gap-1.5 py-3.5 rounded-2xl bg-duranno-600 hover:bg-duranno-700 text-white text-base font-extrabold shadow-sm transition">
+          오늘의 말씀 보러가기 <span aria-hidden="true">↗</span>
+        </a>
+        <p class="mt-2 text-[11px] font-semibold text-slate-400 text-center leading-relaxed">대한성서공회 공식 개역개정 페이지가 새 창으로 열립니다.</p>
+        <div id="dailyBibleExtraLinks" class="hidden mt-2 flex-wrap items-center justify-center gap-x-3 gap-y-1"></div>
+        <button type="button" id="dailyBibleGoTabBtn" onclick="openBibleReadingTabFromPopup()" class="mt-3 w-full py-3 rounded-2xl bg-white hover:bg-duranno-50 text-duranno-700 border border-duranno-200 text-sm font-extrabold transition">
           통독표 전체 보기 →
         </button>
         <div class="mt-3 flex items-center justify-between gap-2">
@@ -8881,6 +8886,104 @@ const EVENT_PHOTO_UPCOMING = [];
       return String(reading || '').replace(/(\d+)-(\d+)(장)/g, '$1–$2$3');
     }
 
+    /* [2027-01-02 추가] 대한성서공회 공식 성경읽기(개역개정) 장 바로가기 — 본문은 저장하지 않고 링크만 연결합니다.
+       URL 규격: https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book={책코드}&chap={장}
+       책코드 66권은 대한성서공회 성경읽기 페이지가 쓰는 코드(bible.list.js szGAEBook) 그대로입니다.
+       화면 표기 '요한일서·요한이서·요한삼서' 는 공식 코드 이름 '요한1서·요한2서·요한3서' 에 대응합니다. */
+    const BIBLE_BSKOREA_READ_BASE = 'https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book=';
+    const BIBLE_BSKOREA_BOOK_CODES = {
+      '창세기': 'gen', '출애굽기': 'exo', '레위기': 'lev', '민수기': 'num', '신명기': 'deu',
+      '여호수아': 'jos', '사사기': 'jdg', '룻기': 'rut', '사무엘상': '1sa', '사무엘하': '2sa',
+      '열왕기상': '1ki', '열왕기하': '2ki', '역대상': '1ch', '역대하': '2ch', '에스라': 'ezr',
+      '느헤미야': 'neh', '에스더': 'est', '욥기': 'job', '시편': 'psa', '잠언': 'pro',
+      '전도서': 'ecc', '아가': 'sng', '이사야': 'isa', '예레미야': 'jer', '예레미야애가': 'lam',
+      '에스겔': 'ezk', '다니엘': 'dan', '호세아': 'hos', '요엘': 'jol', '아모스': 'amo',
+      '오바댜': 'oba', '요나': 'jnh', '미가': 'mic', '나훔': 'nam', '하박국': 'hab',
+      '스바냐': 'zep', '학개': 'hag', '스가랴': 'zec', '말라기': 'mal',
+      '마태복음': 'mat', '마가복음': 'mrk', '누가복음': 'luk', '요한복음': 'jhn', '사도행전': 'act',
+      '로마서': 'rom', '고린도전서': '1co', '고린도후서': '2co', '갈라디아서': 'gal', '에베소서': 'eph',
+      '빌립보서': 'php', '골로새서': 'col', '데살로니가전서': '1th', '데살로니가후서': '2th',
+      '디모데전서': '1ti', '디모데후서': '2ti', '디도서': 'tit', '빌레몬서': 'phm', '히브리서': 'heb',
+      '야고보서': 'jas', '베드로전서': '1pe', '베드로후서': '2pe', '요한일서': '1jn', '요한이서': '2jn',
+      '요한삼서': '3jn', '유다서': 'jud', '요한계시록': 'rev'
+    };
+
+    /* '창세기 4-6장 · 욥기 1장' → [{ book: '창세기', start: 4, end: 6 }, { book: '욥기', start: 1, end: 1 }] */
+    function parseBibleReadingParts(reading) {
+      return String(reading || '').split('·').map(function (p) { return p.trim(); }).filter(Boolean).map(function (p) {
+        const m = /^(\S+)\s+(\d+)(?:-(\d+))?장$/.exec(p);
+        if (!m) return null;
+        const start = parseInt(m[2], 10);
+        const end = m[3] ? parseInt(m[3], 10) : start;
+        return { book: m[1], start: start, end: end };
+      }).filter(Boolean);
+    }
+
+    /* 대한성서공회 공식 성경읽기(개역개정 GAE) 해당 책·장 URL. 모르는 책이면 빈 문자열. */
+    function buildBskoreaBibleUrl(book, chap) {
+      const code = BIBLE_BSKOREA_BOOK_CODES[book];
+      if (!code) return '';
+      return BIBLE_BSKOREA_READ_BASE + code + '&chap=' + chap;
+    }
+
+    /* 그날 말씀의 책별 바로가기 — 처음 나오는 책 순서대로, 책마다 그 책의 첫 장 1개.
+       예: '창세기 4-6장' → [창세기 4장] / '창세기 10-11장 · 욥기 1장' → [창세기 10장, 욥기 1장] */
+    function getBibleReadingBookLinks(reading) {
+      const parts = parseBibleReadingParts(reading);
+      const out = [];
+      const seen = {};
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
+        if (seen[p.book]) continue;
+        seen[p.book] = true;
+        out.push({ book: p.book, chap: p.start, label: p.book + ' ' + p.start + '장', url: buildBskoreaBibleUrl(p.book, p.start) });
+      }
+      return out;
+    }
+
+    /* 팝업의 '오늘의 말씀 보러가기 ↗'(첫 번째 책의 첫 장)와, 책이 2권 이상인 날의 책별 보조 링크를 채웁니다. */
+    function renderDailyBibleReadLinks(entry) {
+      const links = getBibleReadingBookLinks(entry && entry.reading);
+      const mainLink = links[0] || null;
+      const mainA = document.getElementById('dailyBibleReadLink');
+      if (mainA) {
+        if (mainLink && mainLink.url) {
+          mainA.href = mainLink.url;
+          mainA.setAttribute('aria-label', '오늘의 말씀 보러가기 — ' + mainLink.label + ' (대한성서공회 개역개정, 새 창)');
+          mainA.classList.remove('hidden');
+        } else {
+          mainA.removeAttribute('href');
+          mainA.classList.add('hidden');
+        }
+      }
+      const extraWrap = document.getElementById('dailyBibleExtraLinks');
+      if (!extraWrap) return;
+      while (extraWrap.firstChild) extraWrap.removeChild(extraWrap.firstChild);
+      const extras = links.slice(1).filter(function (x) { return !!x.url; });
+      if (!extras.length) {
+        extraWrap.classList.add('hidden');
+        extraWrap.classList.remove('flex');
+        return;
+      }
+      const lead = document.createElement('span');
+      lead.className = 'text-[11px] font-bold text-slate-400';
+      lead.textContent = '다른 책';
+      extraWrap.appendChild(lead);
+      for (let i = 0; i < extras.length; i++) {
+        const x = extras[i];
+        const a = document.createElement('a');
+        a.href = x.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'inline-flex items-center gap-0.5 text-xs font-extrabold text-duranno-600 hover:text-duranno-800 underline underline-offset-2 decoration-duranno-300 transition';
+        a.textContent = x.label + '부터 보기 ↗';
+        a.setAttribute('aria-label', x.label + '부터 보기 (대한성서공회 개역개정, 새 창)');
+        extraWrap.appendChild(a);
+      }
+      extraWrap.classList.remove('hidden');
+      extraWrap.classList.add('flex');
+    }
+
     function formatBibleKoreanDate(dateStr) {
       const p = String(dateStr || '').split('-');
       if (p.length !== 3) return dateStr || '';
@@ -8943,6 +9046,7 @@ const EVENT_PHOTO_UPCOMING = [];
       setTextById('dailyBibleProgressPct', info.pct + '%');
       const bar = document.getElementById('dailyBibleProgressBar');
       if (bar) bar.style.width = Math.max(0.5, info.pct) + '%';
+      renderDailyBibleReadLinks(e);
     }
 
     function isDailyBibleHiddenToday(now) {
