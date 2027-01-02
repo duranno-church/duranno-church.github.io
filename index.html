@@ -1538,6 +1538,14 @@ const EVENT_PHOTO_UPCOMING = [];
                   <span class="block text-sm font-medium text-slate-500 leading-snug">행사별 사진 앨범 · 방화·운양·연합행사</span>
                 </span>
               </button>
+              <!-- [2027-01-02 추가] 2027 두란노 성경읽기 -->
+              <button type="button" role="menuitem" class="nav-drop-link" onclick="navGo('news','hubPanel-bible',{hub:'bible'})">
+                <span class="nav-drop-mark" aria-hidden="true">📖</span>
+                <span class="min-w-0">
+                  <span class="block font-extrabold text-duranno-800 leading-snug">2027 두란노 성경읽기</span>
+                  <span class="block text-sm font-medium text-slate-500 leading-snug">연대기 1년 통독표 · 오늘의 묵상 말씀</span>
+                </span>
+              </button>
             </div>
           </div>
         </div>
@@ -1783,6 +1791,11 @@ const EVENT_PHOTO_UPCOMING = [];
             <button type="button" onclick="navGo('news','hubPanel-events',{hub:'events'})" class="w-full text-left px-3.5 py-2.5 rounded-lg bg-white hover:bg-duranno-50 text-slate-700 border border-duranno-100">
               <span class="font-extrabold text-duranno-800">· 행사 사진</span>
               <span class="block text-sm font-medium text-slate-500">행사별 사진 앨범 · 방화·운양·연합행사</span>
+            </button>
+            <!-- [2027-01-02 추가] 2027 두란노 성경읽기 -->
+            <button type="button" onclick="navGo('news','hubPanel-bible',{hub:'bible'})" class="w-full text-left px-3.5 py-2.5 rounded-lg bg-white hover:bg-duranno-50 text-slate-700 border border-duranno-100">
+              <span class="font-extrabold text-duranno-800">· 2027 두란노 성경읽기</span>
+              <span class="block text-sm font-medium text-slate-500">연대기 1년 통독표 · 오늘의 묵상 말씀</span>
             </button>
             </div>
           </div>
@@ -3123,6 +3136,8 @@ const EVENT_PHOTO_UPCOMING = [];
               <button type="button" id="hubTab-relay" onclick="switchHubTab('relay')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-50 text-slate-700 hover:bg-duranno-100 transition">월간 릴레이 기도표</button>
               <button type="button" id="hubTab-clubs" onclick="switchHubTab('clubs')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-50 text-slate-700 hover:bg-duranno-100 transition">동아리 안내</button>
               <button type="button" id="hubTab-business" onclick="switchHubTab('business')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-50 text-slate-700 hover:bg-duranno-100 transition">가족 사업장 소개</button>
+              <!-- [2027-01-02 추가] 2027 두란노 성경읽기 탭 (연대기 1년 통독표 + 오늘의 묵상 말씀 진행 카드) -->
+              <button type="button" id="hubTab-bible" onclick="switchHubTab('bible')" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-duranno-50 text-slate-700 hover:bg-duranno-100 transition">2027 두란노 성경읽기</button>
             </div>
           </div>
 
@@ -3543,6 +3558,128 @@ const EVENT_PHOTO_UPCOMING = [];
 
             <div class="bg-duranno-50 rounded-2xl p-4 border border-duranno-100 text-sm text-slate-700 leading-relaxed">
               <strong class="text-duranno-800">사진을 올리시려면</strong> — 행사 사진 원본을 교회 사무실(<span class="font-bold text-duranno-700">방화 02-2662-5591</span> · <span class="font-bold text-duranno-700">운양 031-987-9106</span>)로 전달해 주세요. 예배당·행사명·날짜와 함께 정리해 앨범으로 올려 드립니다. 연합행사는 주최(연합 이름)와 장소도 함께 알려 주세요.
+            </div>
+          </div>
+
+          <!-- 탭 7: 2027 두란노 성경읽기 ([2027-01-02 추가]) -->
+          <!-- 매일 '오늘의 묵상 말씀' 팝업(#dailyBibleModal)과 같은 데이터(BIBLE_READING_2027)를 씁니다.
+               위 진행 카드는 renderBibleReadingTodayCard()가 오늘(KST) 날짜로 채우고,
+               통독표 이미지 4장은 누르면 공용 #photoLightboxModal(휠·핀치 줌·드래그)로 크게 볼 수 있습니다. -->
+          <div id="hubPanel-bible" class="hidden space-y-5">
+            <div id="bibleTodayCard" class="rounded-3xl border border-duranno-100 bg-gradient-to-br from-duranno-50 via-white to-star-gold/10 p-5 sm:p-6 shadow-sm">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-duranno-600 text-white text-xs font-extrabold">✦ 2027 두란노 성경읽기</span>
+                <span id="bibleTodayStateBadge" class="hidden inline-flex items-center px-2.5 py-1 rounded-full bg-star-orange/10 text-star-orange border border-star-orange/25 text-xs font-extrabold"></span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-white text-duranno-700 border border-duranno-200 text-xs font-extrabold">연대기 1년 통독 · 1,189장</span>
+              </div>
+              <div class="mt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="min-w-0">
+                  <p id="bibleTodayDate" class="text-sm sm:text-base font-extrabold text-duranno-600">2027년 1월 2일 (토)</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span id="bibleTodayDay" class="font-display text-3xl sm:text-4xl font-black text-duranno-800 leading-none">2일차</span>
+                    <span class="text-sm font-extrabold text-slate-500">/ 365일</span>
+                    <span id="bibleTodaySection" class="inline-flex items-center px-2.5 py-1 rounded-full bg-star-orange/10 text-star-orange border border-star-orange/25 text-xs font-extrabold">태초·족장</span>
+                    <span id="bibleTodaySectionBooks" class="text-xs sm:text-sm font-bold text-slate-500">창세기 · 욥기</span>
+                  </div>
+                  <p class="mt-3.5 text-xs font-extrabold tracking-widest text-star-orange">오늘의 묵상 말씀</p>
+                  <p id="bibleTodayReading" class="font-display text-xl sm:text-2xl font-black text-duranno-800 leading-snug mt-0.5 break-keep">창세기 4–6장</p>
+                </div>
+                <div class="w-full sm:w-56 shrink-0">
+                  <div class="flex items-center justify-between text-xs font-extrabold text-slate-500 mb-1.5">
+                    <span>진행률</span><span id="bibleTodayProgressPct" class="text-duranno-700 tabular-nums">0.5%</span>
+                  </div>
+                  <div id="bibleTodayProgressWrap" class="h-2.5 rounded-full bg-duranno-100 overflow-hidden" role="progressbar" aria-label="2027 성경읽기 진행률" aria-valuemin="0" aria-valuemax="365" aria-valuenow="2">
+                    <div id="bibleTodayProgressBar" class="h-full rounded-full bg-gradient-to-r from-duranno-500 via-duranno-600 to-star-orange transition-all duration-500" style="width:0.5%"></div>
+                  </div>
+                  <p id="bibleTodayProgressText" class="text-xs font-bold text-slate-500 mt-1.5 text-right tabular-nums">2 / 365일</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+              <div>
+                <p class="font-display text-lg font-black text-duranno-800">2027 두란노 성경통독표</p>
+                <p class="text-sm text-slate-500 mt-0.5 break-keep">하루 한 장씩 1년에 1,189장을 읽습니다. 이미지를 누르면 크게 확대(휠·핀치)해서 볼 수 있습니다.</p>
+              </div>
+              <span class="text-xs font-bold text-slate-400">전체 4장 · 1/1(금) ~ 12/31(금)</span>
+            </div>
+            <div id="bibleReadingPages" class="space-y-5 max-w-3xl mx-auto w-full">
+            <figure class="rounded-2xl border border-duranno-100 bg-white overflow-hidden shadow-sm">
+              <figcaption class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2.5 bg-duranno-50 border-b border-duranno-100">
+                <span class="text-sm font-extrabold text-duranno-800">통독표 <span class="text-star-orange">1/4</span></span>
+                <span class="text-xs font-bold text-slate-500">1월 1일(금) ~ 4월 5일(월) · 1–95일차</span>
+              </figcaption>
+              <!-- 데스크톱·태블릿: 2단 원본 1장 (누르면 라이트박스에서 휠·핀치 확대) -->
+              <button type="button" class="hidden md:block w-full text-left" onclick="openBibleReadingLightbox(0)" aria-label="2027 두란노 성경통독표 1/4 크게 보기 (1월 1일(금) ~ 4월 5일(월))">
+                <img src="assets/bible-reading-2027-1.jpg" alt="2027 두란노 성경통독표 1/4 — 1월 1일(금)부터 4월 5일(월)까지" width="1448" height="2048" loading="lazy" decoding="async" class="block w-full h-auto">
+              </button>
+              <!-- 모바일(767px 이하): 좌·우 단을 나눠 세로로 이어 붙여 글씨를 크게 보여 줍니다 -->
+              <div class="md:hidden">
+                <button type="button" class="block w-full text-left" onclick="openBibleReadingLightbox(0)" aria-label="2027 두란노 성경통독표 1/4 왼쪽 단 크게 보기 (1월 1일(금)부터 2월 16일(화)까지)">
+                  <img src="assets/bible-reading-2027-1-col1.jpg" alt="2027 두란노 성경통독표 1/4 왼쪽 단 — 1월 1일(금)부터 2월 16일(화)까지" width="645" height="1823" loading="lazy" decoding="async" class="block w-full h-auto">
+                </button>
+                <button type="button" class="block w-full text-left border-t border-duranno-100" onclick="openBibleReadingLightbox(0)" aria-label="2027 두란노 성경통독표 1/4 오른쪽 단 크게 보기 (2월 17일(수)부터 4월 5일(월)까지)">
+                  <img src="assets/bible-reading-2027-1-col2.jpg" alt="2027 두란노 성경통독표 1/4 오른쪽 단 — 2월 17일(수)부터 4월 5일(월)까지" width="645" height="1823" loading="lazy" decoding="async" class="block w-full h-auto">
+                </button>
+              </div>
+            </figure>
+            <figure class="rounded-2xl border border-duranno-100 bg-white overflow-hidden shadow-sm">
+              <figcaption class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2.5 bg-duranno-50 border-b border-duranno-100">
+                <span class="text-sm font-extrabold text-duranno-800">통독표 <span class="text-star-orange">2/4</span></span>
+                <span class="text-xs font-bold text-slate-500">4월 6일(화) ~ 7월 9일(금) · 96–190일차</span>
+              </figcaption>
+              <!-- 데스크톱·태블릿: 2단 원본 1장 (누르면 라이트박스에서 휠·핀치 확대) -->
+              <button type="button" class="hidden md:block w-full text-left" onclick="openBibleReadingLightbox(1)" aria-label="2027 두란노 성경통독표 2/4 크게 보기 (4월 6일(화) ~ 7월 9일(금))">
+                <img src="assets/bible-reading-2027-2.jpg" alt="2027 두란노 성경통독표 2/4 — 4월 6일(화)부터 7월 9일(금)까지" width="1448" height="2048" loading="lazy" decoding="async" class="block w-full h-auto">
+              </button>
+              <!-- 모바일(767px 이하): 좌·우 단을 나눠 세로로 이어 붙여 글씨를 크게 보여 줍니다 -->
+              <div class="md:hidden">
+                <button type="button" class="block w-full text-left" onclick="openBibleReadingLightbox(1)" aria-label="2027 두란노 성경통독표 2/4 왼쪽 단 크게 보기 (4월 6일(화)부터 5월 23일(일)까지)">
+                  <img src="assets/bible-reading-2027-2-col1.jpg" alt="2027 두란노 성경통독표 2/4 왼쪽 단 — 4월 6일(화)부터 5월 23일(일)까지" width="645" height="1823" loading="lazy" decoding="async" class="block w-full h-auto">
+                </button>
+                <button type="button" class="block w-full text-left border-t border-duranno-100" onclick="openBibleReadingLightbox(1)" aria-label="2027 두란노 성경통독표 2/4 오른쪽 단 크게 보기 (5월 24일(월)부터 7월 9일(금)까지)">
+                  <img src="assets/bible-reading-2027-2-col2.jpg" alt="2027 두란노 성경통독표 2/4 오른쪽 단 — 5월 24일(월)부터 7월 9일(금)까지" width="645" height="1823" loading="lazy" decoding="async" class="block w-full h-auto">
+                </button>
+              </div>
+            </figure>
+            <figure class="rounded-2xl border border-duranno-100 bg-white overflow-hidden shadow-sm">
+              <figcaption class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2.5 bg-duranno-50 border-b border-duranno-100">
+                <span class="text-sm font-extrabold text-duranno-800">통독표 <span class="text-star-orange">3/4</span></span>
+                <span class="text-xs font-bold text-slate-500">7월 10일(토) ~ 10월 12일(화) · 191–285일차</span>
+              </figcaption>
+              <!-- 데스크톱·태블릿: 2단 원본 1장 (누르면 라이트박스에서 휠·핀치 확대) -->
+              <button type="button" class="hidden md:block w-full text-left" onclick="openBibleReadingLightbox(2)" aria-label="2027 두란노 성경통독표 3/4 크게 보기 (7월 10일(토) ~ 10월 12일(화))">
+                <img src="assets/bible-reading-2027-3.jpg" alt="2027 두란노 성경통독표 3/4 — 7월 10일(토)부터 10월 12일(화)까지" width="1448" height="2048" loading="lazy" decoding="async" class="block w-full h-auto">
+              </button>
+              <!-- 모바일(767px 이하): 좌·우 단을 나눠 세로로 이어 붙여 글씨를 크게 보여 줍니다 -->
+              <div class="md:hidden">
+                <button type="button" class="block w-full text-left" onclick="openBibleReadingLightbox(2)" aria-label="2027 두란노 성경통독표 3/4 왼쪽 단 크게 보기 (7월 10일(토)부터 8월 26일(목)까지)">
+                  <img src="assets/bible-reading-2027-3-col1.jpg" alt="2027 두란노 성경통독표 3/4 왼쪽 단 — 7월 10일(토)부터 8월 26일(목)까지" width="645" height="1823" loading="lazy" decoding="async" class="block w-full h-auto">
+                </button>
+                <button type="button" class="block w-full text-left border-t border-duranno-100" onclick="openBibleReadingLightbox(2)" aria-label="2027 두란노 성경통독표 3/4 오른쪽 단 크게 보기 (8월 27일(금)부터 10월 12일(화)까지)">
+                  <img src="assets/bible-reading-2027-3-col2.jpg" alt="2027 두란노 성경통독표 3/4 오른쪽 단 — 8월 27일(금)부터 10월 12일(화)까지" width="645" height="1823" loading="lazy" decoding="async" class="block w-full h-auto">
+                </button>
+              </div>
+            </figure>
+            <figure class="rounded-2xl border border-duranno-100 bg-white overflow-hidden shadow-sm">
+              <figcaption class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 px-4 py-2.5 bg-duranno-50 border-b border-duranno-100">
+                <span class="text-sm font-extrabold text-duranno-800">통독표 <span class="text-star-orange">4/4</span></span>
+                <span class="text-xs font-bold text-slate-500">10월 13일(수) ~ 12월 31일(금) · 286–365일차</span>
+              </figcaption>
+              <!-- 데스크톱·태블릿: 2단 원본 1장 (누르면 라이트박스에서 휠·핀치 확대) -->
+              <button type="button" class="hidden md:block w-full text-left" onclick="openBibleReadingLightbox(3)" aria-label="2027 두란노 성경통독표 4/4 크게 보기 (10월 13일(수) ~ 12월 31일(금))">
+                <img src="assets/bible-reading-2027-4.jpg" alt="2027 두란노 성경통독표 4/4 — 10월 13일(수)부터 12월 31일(금)까지" width="1448" height="2048" loading="lazy" decoding="async" class="block w-full h-auto">
+              </button>
+              <!-- 모바일(767px 이하): 좌·우 단을 나눠 세로로 이어 붙여 글씨를 크게 보여 줍니다 -->
+              <div class="md:hidden">
+                <button type="button" class="block w-full text-left" onclick="openBibleReadingLightbox(3)" aria-label="2027 두란노 성경통독표 4/4 왼쪽 단 크게 보기 (10월 13일(수)부터 11월 29일(월)까지)">
+                  <img src="assets/bible-reading-2027-4-col1.jpg" alt="2027 두란노 성경통독표 4/4 왼쪽 단 — 10월 13일(수)부터 11월 29일(월)까지" width="645" height="1823" loading="lazy" decoding="async" class="block w-full h-auto">
+                </button>
+                <button type="button" class="block w-full text-left border-t border-duranno-100" onclick="openBibleReadingLightbox(3)" aria-label="2027 두란노 성경통독표 4/4 오른쪽 단 크게 보기 (11월 30일(화)부터 12월 31일(금)까지)">
+                  <img src="assets/bible-reading-2027-4-col2.jpg" alt="2027 두란노 성경통독표 4/4 오른쪽 단 — 11월 30일(화)부터 12월 31일(금)까지" width="645" height="1823" loading="lazy" decoding="async" class="block w-full h-auto">
+                </button>
+              </div>
+            </figure>
             </div>
           </div>
 
@@ -4688,6 +4825,49 @@ const EVENT_PHOTO_UPCOMING = [];
     </div>
   </div>
 
+  <!-- ==================== [2027-01-02 추가] 오늘의 묵상 말씀 — 2027 두란노 성경읽기 매일 팝업 (2027-01-01 ~ 12-31 KST) ==================== -->
+  <!-- 페이지 진입 시 1회 표시. 예배 라이브 팝업(#worshipLiveModal)이 먼저 뜨면 그게 닫힌 뒤에 이어서 뜹니다.
+       '오늘 하루 보지 않기'는 KST 날짜별(localStorage durannoDailyBibleHideDate), '통독표 전체 보기'는 모달을 닫고 소식·나눔 > 2027 두란노 성경읽기 탭으로 이동합니다. -->
+  <div id="dailyBibleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="dailyBibleTitle">
+    <div class="relative bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-duranno-100">
+      <div class="h-1.5 bg-gradient-to-r from-duranno-600 via-star-gold to-star-orange"></div>
+      <button type="button" onclick="closeDailyBibleModal()" aria-label="오늘의 묵상 말씀 팝업 닫기" class="absolute top-3.5 right-3.5 z-10 w-10 h-10 rounded-full bg-duranno-50 hover:bg-duranno-100 text-duranno-700 flex items-center justify-center transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div class="p-6 sm:p-7">
+        <div class="flex flex-wrap items-center gap-1.5 pr-10">
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-star-orange/10 text-star-orange text-xs font-extrabold border border-star-orange/25">✦ 오늘의 묵상 말씀</span>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-duranno-50 text-duranno-700 text-xs font-extrabold border border-duranno-100">2027 두란노 성경읽기</span>
+        </div>
+        <p id="dailyBibleDate" class="text-sm font-extrabold text-duranno-600 mt-3">2027년 1월 2일 (토)</p>
+        <h3 id="dailyBibleTitle" class="font-display text-2xl sm:text-[28px] font-black text-duranno-800 mt-1 leading-tight">
+          <span id="dailyBibleDayNum">2일차</span><span class="text-base sm:text-lg font-extrabold text-slate-400 ml-1.5">/ 365일 중</span>
+        </h3>
+        <div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span id="dailyBibleSection" class="inline-flex items-center px-2.5 py-1 rounded-full bg-star-orange/10 text-star-orange border border-star-orange/25 text-xs font-extrabold">태초·족장</span>
+          <span id="dailyBibleSectionBooks" class="text-xs font-bold text-slate-500">창세기 · 욥기</span>
+        </div>
+        <div class="mt-4 rounded-2xl bg-duranno-50/80 border border-duranno-100 p-4 sm:p-5">
+          <p class="text-xs font-extrabold tracking-widest text-star-orange">오늘의 말씀</p>
+          <p id="dailyBibleReading" class="font-display text-2xl sm:text-3xl font-black text-duranno-800 leading-snug mt-1.5 break-keep">창세기 4–6장</p>
+          <div class="mt-4 flex items-center gap-2.5">
+            <div class="flex-1 h-2.5 rounded-full bg-white border border-duranno-100 overflow-hidden" role="progressbar" aria-label="2027 성경읽기 진행률" aria-valuemin="0" aria-valuemax="365">
+              <div id="dailyBibleProgressBar" class="h-full rounded-full bg-gradient-to-r from-duranno-500 via-duranno-600 to-star-orange" style="width:0.5%"></div>
+            </div>
+            <span id="dailyBibleProgressPct" class="text-xs font-extrabold text-duranno-700 tabular-nums">0.5%</span>
+          </div>
+        </div>
+        <button type="button" id="dailyBibleGoTabBtn" onclick="openBibleReadingTabFromPopup()" class="mt-4 w-full py-3.5 rounded-2xl bg-duranno-600 hover:bg-duranno-700 text-white text-base font-extrabold shadow-sm transition">
+          통독표 전체 보기 →
+        </button>
+        <div class="mt-3 flex items-center justify-between gap-2">
+          <button type="button" id="dailyBibleTodayBtn" onclick="dismissDailyBibleToday()" class="px-2 py-2 text-xs font-bold text-slate-400 hover:text-slate-600 transition">오늘 하루 보지 않기</button>
+          <button type="button" id="dailyBibleConfirmBtn" onclick="closeDailyBibleModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">확인</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 토스트 알림창 -->
 
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-duranno-800 text-white text-sm font-bold shadow-2xl border border-star-gold/50">
@@ -5112,6 +5292,9 @@ const EVENT_PHOTO_UPCOMING = [];
           if (typeof resetLightboxZoom === 'function') resetLightboxZoom(false);
           if (typeof syncPastorSlideshow === 'function') syncPastorSlideshow(true);
         }
+        /* [2027-01-02] 예배 라이브 팝업 → 오늘의 묵상 말씀 팝업 순서 연결(닫힘 애니메이션이 끝난 뒤 처리) */
+        if (modalId === 'worshipLiveModal' && typeof onWorshipLiveModalClosed === 'function') onWorshipLiveModalClosed();
+        if (modalId === 'dailyBibleModal' && typeof onDailyBibleModalClosed === 'function') onDailyBibleModalClosed();
       };
 
       /* 이미 닫히는 중이거나 애니메이션을 끈 설정이면 바로 숨깁니다. */
@@ -6805,8 +6988,9 @@ const EVENT_PHOTO_UPCOMING = [];
 
     // ==================== 소식 · 봉사자 · 릴레이 기도 · 동아리 허브 ====================
     function switchHubTab(tabKey) {
-      const keys = ['news', 'events', 'volunteers', 'relay', 'clubs', 'business'];
+      const keys = ['news', 'events', 'volunteers', 'relay', 'clubs', 'business', 'bible'];
       if (tabKey === 'events' && typeof renderEventPhotos === 'function') renderEventPhotos();
+      if (tabKey === 'bible' && typeof renderBibleReadingTodayCard === 'function') renderBibleReadingTodayCard();
       keys.forEach(k => {
         const btn = document.getElementById(`hubTab-${k}`);
         const panel = document.getElementById(`hubPanel-${k}`);
@@ -7067,7 +7251,7 @@ const EVENT_PHOTO_UPCOMING = [];
     const NAV_GROUP_KEYS = ['about', 'pastor', 'worship', 'news', 'board', 'mission', 'location'];
     const MODAL_IDS = ['mokjangModal', 'bulletinModal', 'posterDetailModal', 'photoLightboxModal',
       'sermonQrModal', 'offeringQrModal', 'bulletinQrModal', 'boardWriteModal', 'boardPasswordModal',
-      'boardDetailModal', 'boardSuccessModal', 'worshipLiveModal', 'songguWelcomeModal'];
+      'boardDetailModal', 'boardSuccessModal', 'worshipLiveModal', 'songguWelcomeModal', 'dailyBibleModal'];
 
     function closeAllNavDropdowns() {
       let closed = false;
@@ -8255,6 +8439,650 @@ const EVENT_PHOTO_UPCOMING = [];
     }
 
     /* =====================================================================
+       [2027-01-02 추가] 2027 두란노 성경읽기 — 매일 '오늘의 묵상 말씀' 팝업 + 소식·나눔 탭
+       - 2027-01-01 ~ 2027-12-31(KST) 하루 1회 #dailyBibleModal 을 띄웁니다(기간 외 자동 숨김).
+       - 예배 라이브 팝업(#worshipLiveModal)이 먼저 뜨면 그것을 닫은 뒤에 이어서 뜹니다(겹침 없음).
+       - '오늘 하루 보지 않기' 는 KST 날짜별(localStorage durannoDailyBibleHideDate)로 기억합니다.
+       - 365일 데이터는 '2027 두란노 성경통독표' 이미지 4장(총 1,189장)에서 옮겼고,
+         총 365일 · 날짜 연속 · 66권 1,189장이 빠짐없이 한 번씩 들어 있는지 교차 검증했습니다.
+       ===================================================================== */
+    const BIBLE_READING_START = '2027-01-01';
+    const BIBLE_READING_END = '2027-12-31';
+    const DAILY_BIBLE_HIDE_KEY = 'durannoDailyBibleHideDate';   /* '오늘 하루 보지 않기' → KST 날짜 'YYYY-MM-DD' */
+    const BIBLE_WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+    const BIBLE_READING_SECTIONS = [
+      { name: '태초·족장', start: 1, end: 30, books: '창세기 · 욥기' },
+      { name: '출애굽·광야', start: 31, end: 81, books: '출·레·민·신 · 시편90' },
+      { name: '정복·사사', start: 82, end: 97, books: '여호수아 · 사사기 · 룻기' },
+      { name: '사울·다윗', start: 98, end: 153, books: '삼상·삼하·대상 · 시편' },
+      { name: '솔로몬·지혜', start: 154, end: 175, books: '왕상·대하 · 잠·아·전' },
+      { name: '분열왕국·선지', start: 176, end: 231, books: '왕상하·대하 · 선지서' },
+      { name: '유다 멸망·포로', start: 232, end: 259, books: '렘·애·겔·단' },
+      { name: '포로 귀환', start: 260, end: 273, books: '스·느·에 · 학·슥·말' },
+      { name: '복음서', start: 274, end: 317, books: '마·막·눅·요' },
+      { name: '초대교회·선교', start: 318, end: 346, books: '행·약·갈·살·고·롬' },
+      { name: '옥중·공동서신', start: 347, end: 360, books: '엡·골·빌·목회·히·벧·유·요일' },
+      { name: '요한계시록', start: 361, end: 365, books: '요이·요삼·계시록' }
+    ];
+    const BIBLE_READING_2027 = [
+      { date: '2027-01-01', day: 1, section: '태초·족장', reading: '창세기 1-3장' },
+      { date: '2027-01-02', day: 2, section: '태초·족장', reading: '창세기 4-6장' },
+      { date: '2027-01-03', day: 3, section: '태초·족장', reading: '창세기 7-9장' },
+      { date: '2027-01-04', day: 4, section: '태초·족장', reading: '창세기 10-11장 · 욥기 1장' },
+      { date: '2027-01-05', day: 5, section: '태초·족장', reading: '욥기 2-5장' },
+      { date: '2027-01-06', day: 6, section: '태초·족장', reading: '욥기 6-8장' },
+      { date: '2027-01-07', day: 7, section: '태초·족장', reading: '욥기 9-12장' },
+      { date: '2027-01-08', day: 8, section: '태초·족장', reading: '욥기 13-15장' },
+      { date: '2027-01-09', day: 9, section: '태초·족장', reading: '욥기 16-19장' },
+      { date: '2027-01-10', day: 10, section: '태초·족장', reading: '욥기 20-22장' },
+      { date: '2027-01-11', day: 11, section: '태초·족장', reading: '욥기 23-27장' },
+      { date: '2027-01-12', day: 12, section: '태초·족장', reading: '욥기 28-30장' },
+      { date: '2027-01-13', day: 13, section: '태초·족장', reading: '욥기 31-33장' },
+      { date: '2027-01-14', day: 14, section: '태초·족장', reading: '욥기 34-36장' },
+      { date: '2027-01-15', day: 15, section: '태초·족장', reading: '욥기 37-39장' },
+      { date: '2027-01-16', day: 16, section: '태초·족장', reading: '욥기 40-42장 · 창세기 12장' },
+      { date: '2027-01-17', day: 17, section: '태초·족장', reading: '창세기 13-16장' },
+      { date: '2027-01-18', day: 18, section: '태초·족장', reading: '창세기 17-19장' },
+      { date: '2027-01-19', day: 19, section: '태초·족장', reading: '창세기 20-22장' },
+      { date: '2027-01-20', day: 20, section: '태초·족장', reading: '창세기 23-24장' },
+      { date: '2027-01-21', day: 21, section: '태초·족장', reading: '창세기 25-26장' },
+      { date: '2027-01-22', day: 22, section: '태초·족장', reading: '창세기 27-29장' },
+      { date: '2027-01-23', day: 23, section: '태초·족장', reading: '창세기 30-31장' },
+      { date: '2027-01-24', day: 24, section: '태초·족장', reading: '창세기 32-34장' },
+      { date: '2027-01-25', day: 25, section: '태초·족장', reading: '창세기 35-36장' },
+      { date: '2027-01-26', day: 26, section: '태초·족장', reading: '창세기 37-39장' },
+      { date: '2027-01-27', day: 27, section: '태초·족장', reading: '창세기 40-41장' },
+      { date: '2027-01-28', day: 28, section: '태초·족장', reading: '창세기 42-43장' },
+      { date: '2027-01-29', day: 29, section: '태초·족장', reading: '창세기 44-46장' },
+      { date: '2027-01-30', day: 30, section: '태초·족장', reading: '창세기 47-49장' },
+      { date: '2027-01-31', day: 31, section: '출애굽·광야', reading: '창세기 50장 · 출애굽기 1-3장' },
+      { date: '2027-02-01', day: 32, section: '출애굽·광야', reading: '출애굽기 4-6장' },
+      { date: '2027-02-02', day: 33, section: '출애굽·광야', reading: '출애굽기 7-9장' },
+      { date: '2027-02-03', day: 34, section: '출애굽·광야', reading: '출애굽기 10-12장' },
+      { date: '2027-02-04', day: 35, section: '출애굽·광야', reading: '출애굽기 13-15장' },
+      { date: '2027-02-05', day: 36, section: '출애굽·광야', reading: '출애굽기 16-18장' },
+      { date: '2027-02-06', day: 37, section: '출애굽·광야', reading: '출애굽기 19-21장' },
+      { date: '2027-02-07', day: 38, section: '출애굽·광야', reading: '출애굽기 22-24장' },
+      { date: '2027-02-08', day: 39, section: '출애굽·광야', reading: '출애굽기 25-27장' },
+      { date: '2027-02-09', day: 40, section: '출애굽·광야', reading: '출애굽기 28-29장' },
+      { date: '2027-02-10', day: 41, section: '출애굽·광야', reading: '출애굽기 30-32장' },
+      { date: '2027-02-11', day: 42, section: '출애굽·광야', reading: '출애굽기 33-35장' },
+      { date: '2027-02-12', day: 43, section: '출애굽·광야', reading: '출애굽기 36-37장' },
+      { date: '2027-02-13', day: 44, section: '출애굽·광야', reading: '출애굽기 38-39장' },
+      { date: '2027-02-14', day: 45, section: '출애굽·광야', reading: '출애굽기 40장 · 레위기 1-3장' },
+      { date: '2027-02-15', day: 46, section: '출애굽·광야', reading: '레위기 4-6장' },
+      { date: '2027-02-16', day: 47, section: '출애굽·광야', reading: '레위기 7-8장' },
+      { date: '2027-02-17', day: 48, section: '출애굽·광야', reading: '레위기 9-11장' },
+      { date: '2027-02-18', day: 49, section: '출애굽·광야', reading: '레위기 12-13장' },
+      { date: '2027-02-19', day: 50, section: '출애굽·광야', reading: '레위기 14-15장' },
+      { date: '2027-02-20', day: 51, section: '출애굽·광야', reading: '레위기 16-18장' },
+      { date: '2027-02-21', day: 52, section: '출애굽·광야', reading: '레위기 19-21장' },
+      { date: '2027-02-22', day: 53, section: '출애굽·광야', reading: '레위기 22-24장' },
+      { date: '2027-02-23', day: 54, section: '출애굽·광야', reading: '레위기 25-26장' },
+      { date: '2027-02-24', day: 55, section: '출애굽·광야', reading: '레위기 27장 · 민수기 1장' },
+      { date: '2027-02-25', day: 56, section: '출애굽·광야', reading: '민수기 2-3장' },
+      { date: '2027-02-26', day: 57, section: '출애굽·광야', reading: '민수기 4-6장' },
+      { date: '2027-02-27', day: 58, section: '출애굽·광야', reading: '민수기 7장' },
+      { date: '2027-02-28', day: 59, section: '출애굽·광야', reading: '민수기 8-10장' },
+      { date: '2027-03-01', day: 60, section: '출애굽·광야', reading: '민수기 11-13장' },
+      { date: '2027-03-02', day: 61, section: '출애굽·광야', reading: '민수기 14-15장' },
+      { date: '2027-03-03', day: 62, section: '출애굽·광야', reading: '민수기 16-18장' },
+      { date: '2027-03-04', day: 63, section: '출애굽·광야', reading: '민수기 19-21장' },
+      { date: '2027-03-05', day: 64, section: '출애굽·광야', reading: '민수기 22-24장' },
+      { date: '2027-03-06', day: 65, section: '출애굽·광야', reading: '민수기 25-26장' },
+      { date: '2027-03-07', day: 66, section: '출애굽·광야', reading: '민수기 27-29장' },
+      { date: '2027-03-08', day: 67, section: '출애굽·광야', reading: '민수기 30-31장' },
+      { date: '2027-03-09', day: 68, section: '출애굽·광야', reading: '민수기 32-33장' },
+      { date: '2027-03-10', day: 69, section: '출애굽·광야', reading: '민수기 34-36장' },
+      { date: '2027-03-11', day: 70, section: '출애굽·광야', reading: '신명기 1-2장' },
+      { date: '2027-03-12', day: 71, section: '출애굽·광야', reading: '신명기 3-4장' },
+      { date: '2027-03-13', day: 72, section: '출애굽·광야', reading: '신명기 5-7장' },
+      { date: '2027-03-14', day: 73, section: '출애굽·광야', reading: '신명기 8-10장' },
+      { date: '2027-03-15', day: 74, section: '출애굽·광야', reading: '신명기 11-13장' },
+      { date: '2027-03-16', day: 75, section: '출애굽·광야', reading: '신명기 14-16장' },
+      { date: '2027-03-17', day: 76, section: '출애굽·광야', reading: '신명기 17-20장' },
+      { date: '2027-03-18', day: 77, section: '출애굽·광야', reading: '신명기 21-23장' },
+      { date: '2027-03-19', day: 78, section: '출애굽·광야', reading: '신명기 24-27장' },
+      { date: '2027-03-20', day: 79, section: '출애굽·광야', reading: '신명기 28-29장' },
+      { date: '2027-03-21', day: 80, section: '출애굽·광야', reading: '신명기 30-32장' },
+      { date: '2027-03-22', day: 81, section: '출애굽·광야', reading: '신명기 33-34장 · 시편 90장 · 여호수아 1장' },
+      { date: '2027-03-23', day: 82, section: '정복·사사', reading: '여호수아 2-5장' },
+      { date: '2027-03-24', day: 83, section: '정복·사사', reading: '여호수아 6-8장' },
+      { date: '2027-03-25', day: 84, section: '정복·사사', reading: '여호수아 9-11장' },
+      { date: '2027-03-26', day: 85, section: '정복·사사', reading: '여호수아 12-14장' },
+      { date: '2027-03-27', day: 86, section: '정복·사사', reading: '여호수아 15-17장' },
+      { date: '2027-03-28', day: 87, section: '정복·사사', reading: '여호수아 18-19장' },
+      { date: '2027-03-29', day: 88, section: '정복·사사', reading: '여호수아 20-22장' },
+      { date: '2027-03-30', day: 89, section: '정복·사사', reading: '여호수아 23-24장 · 사사기 1장' },
+      { date: '2027-03-31', day: 90, section: '정복·사사', reading: '사사기 2-4장' },
+      { date: '2027-04-01', day: 91, section: '정복·사사', reading: '사사기 5-7장' },
+      { date: '2027-04-02', day: 92, section: '정복·사사', reading: '사사기 8-9장' },
+      { date: '2027-04-03', day: 93, section: '정복·사사', reading: '사사기 10-12장' },
+      { date: '2027-04-04', day: 94, section: '정복·사사', reading: '사사기 13-16장' },
+      { date: '2027-04-05', day: 95, section: '정복·사사', reading: '사사기 17-19장' },
+      { date: '2027-04-06', day: 96, section: '정복·사사', reading: '사사기 20-21장 · 룻기 1장' },
+      { date: '2027-04-07', day: 97, section: '정복·사사', reading: '룻기 2-4장 · 사무엘상 1장' },
+      { date: '2027-04-08', day: 98, section: '사울·다윗', reading: '사무엘상 2-5장' },
+      { date: '2027-04-09', day: 99, section: '사울·다윗', reading: '사무엘상 6-9장' },
+      { date: '2027-04-10', day: 100, section: '사울·다윗', reading: '사무엘상 10-13장' },
+      { date: '2027-04-11', day: 101, section: '사울·다윗', reading: '사무엘상 14-15장' },
+      { date: '2027-04-12', day: 102, section: '사울·다윗', reading: '사무엘상 16-17장' },
+      { date: '2027-04-13', day: 103, section: '사울·다윗', reading: '사무엘상 18-19장 · 시편 59장' },
+      { date: '2027-04-14', day: 104, section: '사울·다윗', reading: '사무엘상 20-21장 · 시편 34장 · 시편 56장' },
+      { date: '2027-04-15', day: 105, section: '사울·다윗', reading: '사무엘상 22장 · 시편 52장 · 시편 57장 · 시편 142장 · 사무엘상 23장' },
+      { date: '2027-04-16', day: 106, section: '사울·다윗', reading: '시편 54장 · 사무엘상 24-25장' },
+      { date: '2027-04-17', day: 107, section: '사울·다윗', reading: '사무엘상 26-29장' },
+      { date: '2027-04-18', day: 108, section: '사울·다윗', reading: '사무엘상 30-31장 · 역대상 1장' },
+      { date: '2027-04-19', day: 109, section: '사울·다윗', reading: '역대상 2-3장' },
+      { date: '2027-04-20', day: 110, section: '사울·다윗', reading: '역대상 4-5장' },
+      { date: '2027-04-21', day: 111, section: '사울·다윗', reading: '역대상 6장' },
+      { date: '2027-04-22', day: 112, section: '사울·다윗', reading: '역대상 7-8장' },
+      { date: '2027-04-23', day: 113, section: '사울·다윗', reading: '역대상 9-10장 · 사무엘하 1장' },
+      { date: '2027-04-24', day: 114, section: '사울·다윗', reading: '사무엘하 2-4장' },
+      { date: '2027-04-25', day: 115, section: '사울·다윗', reading: '사무엘하 5장 · 역대상 11장' },
+      { date: '2027-04-26', day: 116, section: '사울·다윗', reading: '역대상 12장 · 사무엘하 6장 · 역대상 13-14장' },
+      { date: '2027-04-27', day: 117, section: '사울·다윗', reading: '역대상 15-16장 · 시편 96장' },
+      { date: '2027-04-28', day: 118, section: '사울·다윗', reading: '시편 105-106장' },
+      { date: '2027-04-29', day: 119, section: '사울·다윗', reading: '사무엘하 7장 · 역대상 17장 · 사무엘하 8장' },
+      { date: '2027-04-30', day: 120, section: '사울·다윗', reading: '사무엘하 9장 · 역대상 18장 · 시편 60장 · 사무엘하 10장 · 역대상 19장' },
+      { date: '2027-05-01', day: 121, section: '사울·다윗', reading: '사무엘하 11-12장 · 역대상 20장 · 시편 51장' },
+      { date: '2027-05-02', day: 122, section: '사울·다윗', reading: '시편 32장 · 사무엘하 13-14장' },
+      { date: '2027-05-03', day: 123, section: '사울·다윗', reading: '사무엘하 15장 · 시편 3장 · 시편 63장 · 사무엘하 16장' },
+      { date: '2027-05-04', day: 124, section: '사울·다윗', reading: '사무엘하 17-19장' },
+      { date: '2027-05-05', day: 125, section: '사울·다윗', reading: '사무엘하 20-22장' },
+      { date: '2027-05-06', day: 126, section: '사울·다윗', reading: '시편 18장 · 사무엘하 23장' },
+      { date: '2027-05-07', day: 127, section: '사울·다윗', reading: '사무엘하 24장 · 역대상 21-22장' },
+      { date: '2027-05-08', day: 128, section: '사울·다윗', reading: '역대상 23-25장' },
+      { date: '2027-05-09', day: 129, section: '사울·다윗', reading: '역대상 26-28장' },
+      { date: '2027-05-10', day: 130, section: '사울·다윗', reading: '시편 1-2장 · 시편 4-8장' },
+      { date: '2027-05-11', day: 131, section: '사울·다윗', reading: '시편 9-16장' },
+      { date: '2027-05-12', day: 132, section: '사울·다윗', reading: '시편 17장 · 시편 19-22장' },
+      { date: '2027-05-13', day: 133, section: '사울·다윗', reading: '시편 23-29장' },
+      { date: '2027-05-14', day: 134, section: '사울·다윗', reading: '시편 30-31장 · 시편 33장 · 시편 35장' },
+      { date: '2027-05-15', day: 135, section: '사울·다윗', reading: '시편 36-39장' },
+      { date: '2027-05-16', day: 136, section: '사울·다윗', reading: '시편 40-45장' },
+      { date: '2027-05-17', day: 137, section: '사울·다윗', reading: '시편 46-50장 · 시편 53장' },
+      { date: '2027-05-18', day: 138, section: '사울·다윗', reading: '시편 55장 · 시편 58장 · 시편 61-62장 · 시편 64-65장' },
+      { date: '2027-05-19', day: 139, section: '사울·다윗', reading: '시편 66-69장' },
+      { date: '2027-05-20', day: 140, section: '사울·다윗', reading: '시편 70-71장 · 시편 73장 · 시편 75-76장' },
+      { date: '2027-05-21', day: 141, section: '사울·다윗', reading: '시편 77-78장' },
+      { date: '2027-05-22', day: 142, section: '사울·다윗', reading: '시편 80-85장' },
+      { date: '2027-05-23', day: 143, section: '사울·다윗', reading: '시편 86-89장' },
+      { date: '2027-05-24', day: 144, section: '사울·다윗', reading: '시편 91-95장 · 시편 97장' },
+      { date: '2027-05-25', day: 145, section: '사울·다윗', reading: '시편 98-103장' },
+      { date: '2027-05-26', day: 146, section: '사울·다윗', reading: '시편 104장 · 시편 107장' },
+      { date: '2027-05-27', day: 147, section: '사울·다윗', reading: '시편 108-113장' },
+      { date: '2027-05-28', day: 148, section: '사울·다윗', reading: '시편 114-118장' },
+      { date: '2027-05-29', day: 149, section: '사울·다윗', reading: '시편 119장' },
+      { date: '2027-05-30', day: 150, section: '사울·다윗', reading: '시편 120-125장 · 시편 128-134장' },
+      { date: '2027-05-31', day: 151, section: '사울·다윗', reading: '시편 135-136장 · 시편 138-140장' },
+      { date: '2027-06-01', day: 152, section: '사울·다윗', reading: '시편 141장 · 시편 143-147장' },
+      { date: '2027-06-02', day: 153, section: '사울·다윗', reading: '시편 148-150장 · 열왕기상 1장' },
+      { date: '2027-06-03', day: 154, section: '솔로몬·지혜', reading: '열왕기상 2장 · 역대상 29장 · 역대하 1장' },
+      { date: '2027-06-04', day: 155, section: '솔로몬·지혜', reading: '열왕기상 3-4장 · 시편 72장 · 열왕기상 5장' },
+      { date: '2027-06-05', day: 156, section: '솔로몬·지혜', reading: '열왕기상 6-7장' },
+      { date: '2027-06-06', day: 157, section: '솔로몬·지혜', reading: '열왕기상 8장 · 역대하 2장' },
+      { date: '2027-06-07', day: 158, section: '솔로몬·지혜', reading: '역대하 3-6장' },
+      { date: '2027-06-08', day: 159, section: '솔로몬·지혜', reading: '역대하 7장 · 시편 127장 · 열왕기상 9-10장' },
+      { date: '2027-06-09', day: 160, section: '솔로몬·지혜', reading: '역대하 8-9장 · 잠언 1장' },
+      { date: '2027-06-10', day: 161, section: '솔로몬·지혜', reading: '잠언 2-4장' },
+      { date: '2027-06-11', day: 162, section: '솔로몬·지혜', reading: '잠언 5-7장' },
+      { date: '2027-06-12', day: 163, section: '솔로몬·지혜', reading: '잠언 8-10장' },
+      { date: '2027-06-13', day: 164, section: '솔로몬·지혜', reading: '잠언 11-13장' },
+      { date: '2027-06-14', day: 165, section: '솔로몬·지혜', reading: '잠언 14-16장' },
+      { date: '2027-06-15', day: 166, section: '솔로몬·지혜', reading: '잠언 17-19장' },
+      { date: '2027-06-16', day: 167, section: '솔로몬·지혜', reading: '잠언 20-22장' },
+      { date: '2027-06-17', day: 168, section: '솔로몬·지혜', reading: '잠언 23-25장' },
+      { date: '2027-06-18', day: 169, section: '솔로몬·지혜', reading: '잠언 26-28장' },
+      { date: '2027-06-19', day: 170, section: '솔로몬·지혜', reading: '잠언 29-31장' },
+      { date: '2027-06-20', day: 171, section: '솔로몬·지혜', reading: '아가 1-6장' },
+      { date: '2027-06-21', day: 172, section: '솔로몬·지혜', reading: '아가 7-8장 · 열왕기상 11장 · 전도서 1장' },
+      { date: '2027-06-22', day: 173, section: '솔로몬·지혜', reading: '전도서 2-5장' },
+      { date: '2027-06-23', day: 174, section: '솔로몬·지혜', reading: '전도서 6-9장' },
+      { date: '2027-06-24', day: 175, section: '솔로몬·지혜', reading: '전도서 10-12장 · 열왕기상 12장' },
+      { date: '2027-06-25', day: 176, section: '분열왕국·선지', reading: '열왕기상 13-14장 · 역대하 10장' },
+      { date: '2027-06-26', day: 177, section: '분열왕국·선지', reading: '역대하 11-12장 · 열왕기상 15장 · 역대하 13장' },
+      { date: '2027-06-27', day: 178, section: '분열왕국·선지', reading: '역대하 14-16장 · 열왕기상 16장' },
+      { date: '2027-06-28', day: 179, section: '분열왕국·선지', reading: '열왕기상 17-19장' },
+      { date: '2027-06-29', day: 180, section: '분열왕국·선지', reading: '열왕기상 20-21장' },
+      { date: '2027-06-30', day: 181, section: '분열왕국·선지', reading: '열왕기상 22장 · 역대하 17장' },
+      { date: '2027-07-01', day: 182, section: '분열왕국·선지', reading: '역대하 18-20장' },
+      { date: '2027-07-02', day: 183, section: '분열왕국·선지', reading: '열왕기하 1-3장' },
+      { date: '2027-07-03', day: 184, section: '분열왕국·선지', reading: '열왕기하 4-5장' },
+      { date: '2027-07-04', day: 185, section: '분열왕국·선지', reading: '열왕기하 6-8장' },
+      { date: '2027-07-05', day: 186, section: '분열왕국·선지', reading: '역대하 21장 · 오바댜 1장 · 열왕기하 9장' },
+      { date: '2027-07-06', day: 187, section: '분열왕국·선지', reading: '열왕기하 10-12장 · 역대하 22장' },
+      { date: '2027-07-07', day: 188, section: '분열왕국·선지', reading: '역대하 23-24장 · 요엘 1-2장' },
+      { date: '2027-07-08', day: 189, section: '분열왕국·선지', reading: '요엘 3장 · 열왕기하 13-14장' },
+      { date: '2027-07-09', day: 190, section: '분열왕국·선지', reading: '역대하 25장 · 요나 1-4장' },
+      { date: '2027-07-10', day: 191, section: '분열왕국·선지', reading: '열왕기하 15장 · 역대하 26-27장 · 아모스 1장' },
+      { date: '2027-07-11', day: 192, section: '분열왕국·선지', reading: '아모스 2-6장' },
+      { date: '2027-07-12', day: 193, section: '분열왕국·선지', reading: '아모스 7-9장 · 호세아 1-3장' },
+      { date: '2027-07-13', day: 194, section: '분열왕국·선지', reading: '호세아 4-9장' },
+      { date: '2027-07-14', day: 195, section: '분열왕국·선지', reading: '호세아 10-14장 · 열왕기하 16장' },
+      { date: '2027-07-15', day: 196, section: '분열왕국·선지', reading: '역대하 28장 · 미가 1-4장' },
+      { date: '2027-07-16', day: 197, section: '분열왕국·선지', reading: '미가 5-7장 · 이사야 1장' },
+      { date: '2027-07-17', day: 198, section: '분열왕국·선지', reading: '이사야 2-5장' },
+      { date: '2027-07-18', day: 199, section: '분열왕국·선지', reading: '이사야 6-9장' },
+      { date: '2027-07-19', day: 200, section: '분열왕국·선지', reading: '이사야 10-13장' },
+      { date: '2027-07-20', day: 201, section: '분열왕국·선지', reading: '이사야 14-18장' },
+      { date: '2027-07-21', day: 202, section: '분열왕국·선지', reading: '이사야 19-22장' },
+      { date: '2027-07-22', day: 203, section: '분열왕국·선지', reading: '이사야 23-27장' },
+      { date: '2027-07-23', day: 204, section: '분열왕국·선지', reading: '이사야 28-30장' },
+      { date: '2027-07-24', day: 205, section: '분열왕국·선지', reading: '이사야 31-35장' },
+      { date: '2027-07-25', day: 206, section: '분열왕국·선지', reading: '열왕기하 17-18장' },
+      { date: '2027-07-26', day: 207, section: '분열왕국·선지', reading: '열왕기하 19-20장 · 역대하 29장' },
+      { date: '2027-07-27', day: 208, section: '분열왕국·선지', reading: '역대하 30-32장' },
+      { date: '2027-07-28', day: 209, section: '분열왕국·선지', reading: '이사야 36-39장' },
+      { date: '2027-07-29', day: 210, section: '분열왕국·선지', reading: '이사야 40-42장' },
+      { date: '2027-07-30', day: 211, section: '분열왕국·선지', reading: '이사야 43-45장' },
+      { date: '2027-07-31', day: 212, section: '분열왕국·선지', reading: '이사야 46-50장' },
+      { date: '2027-08-01', day: 213, section: '분열왕국·선지', reading: '이사야 51-55장' },
+      { date: '2027-08-02', day: 214, section: '분열왕국·선지', reading: '이사야 56-60장' },
+      { date: '2027-08-03', day: 215, section: '분열왕국·선지', reading: '이사야 61-65장' },
+      { date: '2027-08-04', day: 216, section: '분열왕국·선지', reading: '이사야 66장 · 열왕기하 21장 · 역대하 33장 · 나훔 1장' },
+      { date: '2027-08-05', day: 217, section: '분열왕국·선지', reading: '나훔 2-3장 · 열왕기하 22-23장' },
+      { date: '2027-08-06', day: 218, section: '분열왕국·선지', reading: '역대하 34-35장 · 스바냐 1장' },
+      { date: '2027-08-07', day: 219, section: '분열왕국·선지', reading: '스바냐 2-3장 · 하박국 1-2장' },
+      { date: '2027-08-08', day: 220, section: '분열왕국·선지', reading: '하박국 3장 · 예레미야 1-2장' },
+      { date: '2027-08-09', day: 221, section: '분열왕국·선지', reading: '예레미야 3-5장' },
+      { date: '2027-08-10', day: 222, section: '분열왕국·선지', reading: '예레미야 6-8장' },
+      { date: '2027-08-11', day: 223, section: '분열왕국·선지', reading: '예레미야 9-12장' },
+      { date: '2027-08-12', day: 224, section: '분열왕국·선지', reading: '예레미야 13-16장' },
+      { date: '2027-08-13', day: 225, section: '분열왕국·선지', reading: '예레미야 17-20장' },
+      { date: '2027-08-14', day: 226, section: '분열왕국·선지', reading: '예레미야 21-23장' },
+      { date: '2027-08-15', day: 227, section: '분열왕국·선지', reading: '예레미야 24-27장' },
+      { date: '2027-08-16', day: 228, section: '분열왕국·선지', reading: '예레미야 28-30장' },
+      { date: '2027-08-17', day: 229, section: '분열왕국·선지', reading: '예레미야 31-32장' },
+      { date: '2027-08-18', day: 230, section: '분열왕국·선지', reading: '예레미야 33-36장' },
+      { date: '2027-08-19', day: 231, section: '분열왕국·선지', reading: '예레미야 37-39장 · 열왕기하 24장' },
+      { date: '2027-08-20', day: 232, section: '유다 멸망·포로', reading: '열왕기하 25장 · 역대하 36장 · 예레미야 40-41장' },
+      { date: '2027-08-21', day: 233, section: '유다 멸망·포로', reading: '예레미야 42-45장' },
+      { date: '2027-08-22', day: 234, section: '유다 멸망·포로', reading: '예레미야 46-48장' },
+      { date: '2027-08-23', day: 235, section: '유다 멸망·포로', reading: '예레미야 49-50장' },
+      { date: '2027-08-24', day: 236, section: '유다 멸망·포로', reading: '예레미야 51장' },
+      { date: '2027-08-25', day: 237, section: '유다 멸망·포로', reading: '예레미야 52장 · 예레미야애가 1-2장' },
+      { date: '2027-08-26', day: 238, section: '유다 멸망·포로', reading: '예레미야애가 3-4장' },
+      { date: '2027-08-27', day: 239, section: '유다 멸망·포로', reading: '예레미야애가 5장 · 시편 74장 · 시편 79장 · 시편 137장 · 에스겔 1장' },
+      { date: '2027-08-28', day: 240, section: '유다 멸망·포로', reading: '에스겔 2-6장' },
+      { date: '2027-08-29', day: 241, section: '유다 멸망·포로', reading: '에스겔 7-10장' },
+      { date: '2027-08-30', day: 242, section: '유다 멸망·포로', reading: '에스겔 11-13장' },
+      { date: '2027-08-31', day: 243, section: '유다 멸망·포로', reading: '에스겔 14-16장' },
+      { date: '2027-09-01', day: 244, section: '유다 멸망·포로', reading: '에스겔 17-19장' },
+      { date: '2027-09-02', day: 245, section: '유다 멸망·포로', reading: '에스겔 20-21장' },
+      { date: '2027-09-03', day: 246, section: '유다 멸망·포로', reading: '에스겔 22-23장' },
+      { date: '2027-09-04', day: 247, section: '유다 멸망·포로', reading: '에스겔 24-26장' },
+      { date: '2027-09-05', day: 248, section: '유다 멸망·포로', reading: '에스겔 27-29장' },
+      { date: '2027-09-06', day: 249, section: '유다 멸망·포로', reading: '에스겔 30-32장' },
+      { date: '2027-09-07', day: 250, section: '유다 멸망·포로', reading: '에스겔 33-35장' },
+      { date: '2027-09-08', day: 251, section: '유다 멸망·포로', reading: '에스겔 36-38장' },
+      { date: '2027-09-09', day: 252, section: '유다 멸망·포로', reading: '에스겔 39-40장' },
+      { date: '2027-09-10', day: 253, section: '유다 멸망·포로', reading: '에스겔 41-43장' },
+      { date: '2027-09-11', day: 254, section: '유다 멸망·포로', reading: '에스겔 44-46장' },
+      { date: '2027-09-12', day: 255, section: '유다 멸망·포로', reading: '에스겔 47-48장 · 다니엘 1장' },
+      { date: '2027-09-13', day: 256, section: '유다 멸망·포로', reading: '다니엘 2-3장' },
+      { date: '2027-09-14', day: 257, section: '유다 멸망·포로', reading: '다니엘 4-6장' },
+      { date: '2027-09-15', day: 258, section: '유다 멸망·포로', reading: '다니엘 7-9장' },
+      { date: '2027-09-16', day: 259, section: '유다 멸망·포로', reading: '다니엘 10-12장' },
+      { date: '2027-09-17', day: 260, section: '포로 귀환', reading: '에스라 1-2장' },
+      { date: '2027-09-18', day: 261, section: '포로 귀환', reading: '에스라 3장 · 시편 126장 · 에스라 4-6장' },
+      { date: '2027-09-19', day: 262, section: '포로 귀환', reading: '학개 1-2장 · 스가랴 1-3장' },
+      { date: '2027-09-20', day: 263, section: '포로 귀환', reading: '스가랴 4-8장' },
+      { date: '2027-09-21', day: 264, section: '포로 귀환', reading: '스가랴 9-14장' },
+      { date: '2027-09-22', day: 265, section: '포로 귀환', reading: '에스더 1-4장' },
+      { date: '2027-09-23', day: 266, section: '포로 귀환', reading: '에스더 5-9장' },
+      { date: '2027-09-24', day: 267, section: '포로 귀환', reading: '에스더 10장 · 에스라 7-9장' },
+      { date: '2027-09-25', day: 268, section: '포로 귀환', reading: '에스라 10장 · 느헤미야 1-2장' },
+      { date: '2027-09-26', day: 269, section: '포로 귀환', reading: '느헤미야 3-6장' },
+      { date: '2027-09-27', day: 270, section: '포로 귀환', reading: '느헤미야 7-8장' },
+      { date: '2027-09-28', day: 271, section: '포로 귀환', reading: '느헤미야 9-10장' },
+      { date: '2027-09-29', day: 272, section: '포로 귀환', reading: '느헤미야 11-12장' },
+      { date: '2027-09-30', day: 273, section: '포로 귀환', reading: '느헤미야 13장 · 말라기 1-4장' },
+      { date: '2027-10-01', day: 274, section: '복음서', reading: '마태복음 1-4장' },
+      { date: '2027-10-02', day: 275, section: '복음서', reading: '마태복음 5-6장' },
+      { date: '2027-10-03', day: 276, section: '복음서', reading: '마태복음 7-8장' },
+      { date: '2027-10-04', day: 277, section: '복음서', reading: '마태복음 9-10장' },
+      { date: '2027-10-05', day: 278, section: '복음서', reading: '마태복음 11-12장' },
+      { date: '2027-10-06', day: 279, section: '복음서', reading: '마태복음 13-14장' },
+      { date: '2027-10-07', day: 280, section: '복음서', reading: '마태복음 15-16장' },
+      { date: '2027-10-08', day: 281, section: '복음서', reading: '마태복음 17-19장' },
+      { date: '2027-10-09', day: 282, section: '복음서', reading: '마태복음 20-21장' },
+      { date: '2027-10-10', day: 283, section: '복음서', reading: '마태복음 22-23장' },
+      { date: '2027-10-11', day: 284, section: '복음서', reading: '마태복음 24-25장' },
+      { date: '2027-10-12', day: 285, section: '복음서', reading: '마태복음 26장' },
+      { date: '2027-10-13', day: 286, section: '복음서', reading: '마태복음 27-28장' },
+      { date: '2027-10-14', day: 287, section: '복음서', reading: '마가복음 1-3장' },
+      { date: '2027-10-15', day: 288, section: '복음서', reading: '마가복음 4-5장' },
+      { date: '2027-10-16', day: 289, section: '복음서', reading: '마가복음 6-7장' },
+      { date: '2027-10-17', day: 290, section: '복음서', reading: '마가복음 8-9장' },
+      { date: '2027-10-18', day: 291, section: '복음서', reading: '마가복음 10-11장' },
+      { date: '2027-10-19', day: 292, section: '복음서', reading: '마가복음 12-13장' },
+      { date: '2027-10-20', day: 293, section: '복음서', reading: '마가복음 14장' },
+      { date: '2027-10-21', day: 294, section: '복음서', reading: '마가복음 15-16장' },
+      { date: '2027-10-22', day: 295, section: '복음서', reading: '누가복음 1장' },
+      { date: '2027-10-23', day: 296, section: '복음서', reading: '누가복음 2-3장' },
+      { date: '2027-10-24', day: 297, section: '복음서', reading: '누가복음 4-5장' },
+      { date: '2027-10-25', day: 298, section: '복음서', reading: '누가복음 6-7장' },
+      { date: '2027-10-26', day: 299, section: '복음서', reading: '누가복음 8-9장' },
+      { date: '2027-10-27', day: 300, section: '복음서', reading: '누가복음 10-11장' },
+      { date: '2027-10-28', day: 301, section: '복음서', reading: '누가복음 12-13장' },
+      { date: '2027-10-29', day: 302, section: '복음서', reading: '누가복음 14-15장' },
+      { date: '2027-10-30', day: 303, section: '복음서', reading: '누가복음 16-17장' },
+      { date: '2027-10-31', day: 304, section: '복음서', reading: '누가복음 18-19장' },
+      { date: '2027-11-01', day: 305, section: '복음서', reading: '누가복음 20-21장' },
+      { date: '2027-11-02', day: 306, section: '복음서', reading: '누가복음 22장' },
+      { date: '2027-11-03', day: 307, section: '복음서', reading: '누가복음 23-24장' },
+      { date: '2027-11-04', day: 308, section: '복음서', reading: '요한복음 1-2장' },
+      { date: '2027-11-05', day: 309, section: '복음서', reading: '요한복음 3-4장' },
+      { date: '2027-11-06', day: 310, section: '복음서', reading: '요한복음 5-6장' },
+      { date: '2027-11-07', day: 311, section: '복음서', reading: '요한복음 7-8장' },
+      { date: '2027-11-08', day: 312, section: '복음서', reading: '요한복음 9-10장' },
+      { date: '2027-11-09', day: 313, section: '복음서', reading: '요한복음 11-12장' },
+      { date: '2027-11-10', day: 314, section: '복음서', reading: '요한복음 13-14장' },
+      { date: '2027-11-11', day: 315, section: '복음서', reading: '요한복음 15-17장' },
+      { date: '2027-11-12', day: 316, section: '복음서', reading: '요한복음 18-19장' },
+      { date: '2027-11-13', day: 317, section: '복음서', reading: '요한복음 20-21장 · 사도행전 1장' },
+      { date: '2027-11-14', day: 318, section: '초대교회·선교', reading: '사도행전 2-3장' },
+      { date: '2027-11-15', day: 319, section: '초대교회·선교', reading: '사도행전 4-6장' },
+      { date: '2027-11-16', day: 320, section: '초대교회·선교', reading: '사도행전 7-8장' },
+      { date: '2027-11-17', day: 321, section: '초대교회·선교', reading: '사도행전 9-10장' },
+      { date: '2027-11-18', day: 322, section: '초대교회·선교', reading: '사도행전 11-12장 · 야고보서 1장' },
+      { date: '2027-11-19', day: 323, section: '초대교회·선교', reading: '야고보서 2-5장' },
+      { date: '2027-11-20', day: 324, section: '초대교회·선교', reading: '사도행전 13-14장' },
+      { date: '2027-11-21', day: 325, section: '초대교회·선교', reading: '갈라디아서 1-3장' },
+      { date: '2027-11-22', day: 326, section: '초대교회·선교', reading: '갈라디아서 4-6장' },
+      { date: '2027-11-23', day: 327, section: '초대교회·선교', reading: '사도행전 15-16장' },
+      { date: '2027-11-24', day: 328, section: '초대교회·선교', reading: '사도행전 17장 · 데살로니가전서 1-3장' },
+      { date: '2027-11-25', day: 329, section: '초대교회·선교', reading: '데살로니가전서 4-5장 · 데살로니가후서 1-2장' },
+      { date: '2027-11-26', day: 330, section: '초대교회·선교', reading: '데살로니가후서 3장 · 사도행전 18-19장' },
+      { date: '2027-11-27', day: 331, section: '초대교회·선교', reading: '고린도전서 1-4장' },
+      { date: '2027-11-28', day: 332, section: '초대교회·선교', reading: '고린도전서 5-8장' },
+      { date: '2027-11-29', day: 333, section: '초대교회·선교', reading: '고린도전서 9-11장' },
+      { date: '2027-11-30', day: 334, section: '초대교회·선교', reading: '고린도전서 12-14장' },
+      { date: '2027-12-01', day: 335, section: '초대교회·선교', reading: '고린도전서 15-16장' },
+      { date: '2027-12-02', day: 336, section: '초대교회·선교', reading: '사도행전 20장 · 고린도후서 1-2장' },
+      { date: '2027-12-03', day: 337, section: '초대교회·선교', reading: '고린도후서 3-7장' },
+      { date: '2027-12-04', day: 338, section: '초대교회·선교', reading: '고린도후서 8-11장' },
+      { date: '2027-12-05', day: 339, section: '초대교회·선교', reading: '고린도후서 12-13장 · 로마서 1-2장' },
+      { date: '2027-12-06', day: 340, section: '초대교회·선교', reading: '로마서 3-5장' },
+      { date: '2027-12-07', day: 341, section: '초대교회·선교', reading: '로마서 6-8장' },
+      { date: '2027-12-08', day: 342, section: '초대교회·선교', reading: '로마서 9-11장' },
+      { date: '2027-12-09', day: 343, section: '초대교회·선교', reading: '로마서 12-15장' },
+      { date: '2027-12-10', day: 344, section: '초대교회·선교', reading: '로마서 16장 · 사도행전 21-22장' },
+      { date: '2027-12-11', day: 345, section: '초대교회·선교', reading: '사도행전 23-25장' },
+      { date: '2027-12-12', day: 346, section: '초대교회·선교', reading: '사도행전 26-27장' },
+      { date: '2027-12-13', day: 347, section: '옥중·공동서신', reading: '사도행전 28장 · 에베소서 1-3장' },
+      { date: '2027-12-14', day: 348, section: '옥중·공동서신', reading: '에베소서 4-6장' },
+      { date: '2027-12-15', day: 349, section: '옥중·공동서신', reading: '골로새서 1-4장' },
+      { date: '2027-12-16', day: 350, section: '옥중·공동서신', reading: '빌레몬서 1장 · 빌립보서 1-2장' },
+      { date: '2027-12-17', day: 351, section: '옥중·공동서신', reading: '빌립보서 3-4장 · 디모데전서 1-3장' },
+      { date: '2027-12-18', day: 352, section: '옥중·공동서신', reading: '디모데전서 4-6장 · 디도서 1-2장' },
+      { date: '2027-12-19', day: 353, section: '옥중·공동서신', reading: '디도서 3장 · 베드로전서 1-3장' },
+      { date: '2027-12-20', day: 354, section: '옥중·공동서신', reading: '베드로전서 4-5장 · 히브리서 1-3장' },
+      { date: '2027-12-21', day: 355, section: '옥중·공동서신', reading: '히브리서 4-7장' },
+      { date: '2027-12-22', day: 356, section: '옥중·공동서신', reading: '히브리서 8-10장' },
+      { date: '2027-12-23', day: 357, section: '옥중·공동서신', reading: '히브리서 11-13장' },
+      { date: '2027-12-24', day: 358, section: '옥중·공동서신', reading: '디모데후서 1-4장' },
+      { date: '2027-12-25', day: 359, section: '옥중·공동서신', reading: '베드로후서 1-3장 · 유다서 1장' },
+      { date: '2027-12-26', day: 360, section: '옥중·공동서신', reading: '요한일서 1-4장' },
+      { date: '2027-12-27', day: 361, section: '요한계시록', reading: '요한일서 5장 · 요한이서 1장 · 요한삼서 1장 · 요한계시록 1-2장' },
+      { date: '2027-12-28', day: 362, section: '요한계시록', reading: '요한계시록 3-8장' },
+      { date: '2027-12-29', day: 363, section: '요한계시록', reading: '요한계시록 9-13장' },
+      { date: '2027-12-30', day: 364, section: '요한계시록', reading: '요한계시록 14-18장' },
+      { date: '2027-12-31', day: 365, section: '요한계시록', reading: '요한계시록 19-22장' }
+    ];
+    const BIBLE_READING_IMAGES = [
+      { src: 'assets/bible-reading-2027-1.jpg', title: '2027 두란노 성경통독표 (1/4)', caption: '1월 1일(금) ~ 4월 5일(월) · 1–95일차' },
+      { src: 'assets/bible-reading-2027-2.jpg', title: '2027 두란노 성경통독표 (2/4)', caption: '4월 6일(화) ~ 7월 9일(금) · 96–190일차' },
+      { src: 'assets/bible-reading-2027-3.jpg', title: '2027 두란노 성경통독표 (3/4)', caption: '7월 10일(토) ~ 10월 12일(화) · 191–285일차' },
+      { src: 'assets/bible-reading-2027-4.jpg', title: '2027 두란노 성경통독표 (4/4)', caption: '10월 13일(수) ~ 12월 31일(금) · 286–365일차' }
+    ];
+
+    let dailyBiblePendingAfterLive = false;   /* 예배 라이브 팝업을 닫은 뒤 이어서 띄울지 */
+    let dailyBibleReopenAfterLive = false;    /* 떠 있던 오늘의 묵상 말씀 팝업을 라이브 팝업이 잠시 닫은 경우 */
+    let dailyBibleShownDate = '';             /* 이번 방문에서 이미 띄운 KST 날짜 */
+    let dailyBibleDismissedDate = '';         /* 사용자가 닫은 KST 날짜 (같은 날 다시 띄우지 않음) */
+    let dailyBibleRenderedDate = '';          /* 탭 진행 카드를 마지막으로 그린 KST 날짜 */
+    let dailyBibleWatchTimer = null;
+
+    function dailyBibleTodayStr(now) {
+      const d = (now instanceof Date) ? now : (typeof now === 'number' ? new Date(now) : new Date());
+      return kstCalendarParts(d).dateStr;
+    }
+
+    function isDailyBibleActive(now) {
+      const t = dailyBibleTodayStr(now);
+      return t >= BIBLE_READING_START && t <= BIBLE_READING_END;
+    }
+
+    function bibleEntryByDate(dateStr) {
+      for (let i = 0; i < BIBLE_READING_2027.length; i++) {
+        if (BIBLE_READING_2027[i].date === dateStr) return BIBLE_READING_2027[i];
+      }
+      return null;
+    }
+
+    function bibleEntryByDay(day) {
+      for (let i = 0; i < BIBLE_READING_2027.length; i++) {
+        if (BIBLE_READING_2027[i].day === day) return BIBLE_READING_2027[i];
+      }
+      return null;
+    }
+
+    function bibleSectionInfo(name) {
+      for (let i = 0; i < BIBLE_READING_SECTIONS.length; i++) {
+        if (BIBLE_READING_SECTIONS[i].name === name) return BIBLE_READING_SECTIONS[i];
+      }
+      return null;
+    }
+
+    /* 통독표의 '창세기 4-6장' 표기를 화면에는 '창세기 4–6장' 처럼 en dash 로 보여 줍니다. */
+    function formatBibleReading(reading) {
+      return String(reading || '').replace(/(\d+)-(\d+)(장)/g, '$1–$2$3');
+    }
+
+    function formatBibleKoreanDate(dateStr) {
+      const p = String(dateStr || '').split('-');
+      if (p.length !== 3) return dateStr || '';
+      const dt = new Date(dateStr + 'T00:00:00+09:00');
+      return Number(p[0]) + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일 (' + BIBLE_WEEKDAYS_KO[dt.getDay()] + ')';
+    }
+
+    function setTextById(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+      return el;
+    }
+
+    /* 오늘(KST)의 통독 정보. 기간 전에는 1월 1일, 기간 후에는 12월 31일 기준으로 보여 줍니다. */
+    function getBibleTodayInfo(now) {
+      const todayStr = dailyBibleTodayStr(now);
+      let entryDate = todayStr;
+      let state = 'today';
+      if (todayStr < BIBLE_READING_START) { entryDate = BIBLE_READING_START; state = 'before'; }
+      else if (todayStr > BIBLE_READING_END) { entryDate = BIBLE_READING_END; state = 'after'; }
+      const entry = bibleEntryByDate(entryDate) || BIBLE_READING_2027[0];
+      const section = bibleSectionInfo(entry.section) || { books: '' };
+      const pct = Math.round(entry.day / BIBLE_READING_2027.length * 1000) / 10;
+      return { state: state, todayStr: todayStr, entry: entry, section: section, pct: pct };
+    }
+
+    /* 소식·나눔 > 2027 두란노 성경읽기 탭 상단의 '오늘 진행 카드' */
+    function renderBibleReadingTodayCard(now) {
+      const info = getBibleTodayInfo(now);
+      const e = info.entry;
+      dailyBibleRenderedDate = info.todayStr;
+      setTextById('bibleTodayDate', formatBibleKoreanDate(e.date));
+      setTextById('bibleTodayDay', e.day + '일차');
+      setTextById('bibleTodaySection', e.section);
+      setTextById('bibleTodaySectionBooks', info.section.books || '');
+      setTextById('bibleTodayReading', formatBibleReading(e.reading));
+      setTextById('bibleTodayProgressPct', info.pct + '%');
+      setTextById('bibleTodayProgressText', e.day + ' / ' + BIBLE_READING_2027.length + '일');
+      const bar = document.getElementById('bibleTodayProgressBar');
+      if (bar) bar.style.width = Math.max(0.5, info.pct) + '%';
+      const wrap = document.getElementById('bibleTodayProgressWrap');
+      if (wrap) wrap.setAttribute('aria-valuenow', String(e.day));
+      const badge = document.getElementById('bibleTodayStateBadge');
+      if (badge) {
+        if (info.state === 'before') { badge.textContent = '2027년 1월 1일(금) 시작'; badge.classList.remove('hidden'); }
+        else if (info.state === 'after') { badge.textContent = '365일 통독 완료'; badge.classList.remove('hidden'); }
+        else { badge.textContent = ''; badge.classList.add('hidden'); }
+      }
+    }
+
+    /* 오늘의 묵상 말씀 팝업 내용 채우기 */
+    function refreshDailyBiblePopupContent(now) {
+      const info = getBibleTodayInfo(now);
+      const e = info.entry;
+      setTextById('dailyBibleDate', formatBibleKoreanDate(e.date));
+      setTextById('dailyBibleDayNum', e.day + '일차');
+      setTextById('dailyBibleSection', e.section);
+      setTextById('dailyBibleSectionBooks', info.section.books || '');
+      setTextById('dailyBibleReading', formatBibleReading(e.reading));
+      setTextById('dailyBibleProgressPct', info.pct + '%');
+      const bar = document.getElementById('dailyBibleProgressBar');
+      if (bar) bar.style.width = Math.max(0.5, info.pct) + '%';
+    }
+
+    function isDailyBibleHiddenToday(now) {
+      try { return localStorage.getItem(DAILY_BIBLE_HIDE_KEY) === dailyBibleTodayStr(now); } catch (err) { return false; }
+    }
+
+    function isWorshipLiveModalOpen() {
+      const m = document.getElementById('worshipLiveModal');
+      return !!m && !m.classList.contains('hidden');
+    }
+
+    function isDailyBibleModalOpen() {
+      const m = document.getElementById('dailyBibleModal');
+      return !!m && !m.classList.contains('hidden');
+    }
+
+    function hasAnyOpenModal() {
+      return Array.from(document.querySelectorAll('.fixed.inset-0.z-50')).some(el => !el.classList.contains('hidden'));
+    }
+
+    function maybeShowDailyBible(now, opts) {
+      opts = opts || {};
+      const t = (now instanceof Date) ? now : (typeof now === 'number' ? new Date(now) : new Date());
+      if (!isDailyBibleActive(t)) return false;
+      if (isDailyBibleHiddenToday(t)) return false;
+      const todayStr = dailyBibleTodayStr(t);
+      if (dailyBibleDismissedDate === todayStr) return false;
+      if (!opts.force && dailyBibleShownDate === todayStr) return false;
+      /* 예배 라이브 팝업이 먼저 떠야 하므로, 그게 열려 있으면 닫힌 뒤로 미룹니다. */
+      if (isWorshipLiveModalOpen()) { dailyBiblePendingAfterLive = true; return false; }
+      /* 다른 모달(안내 팝업·사진 크게 보기 등)이 떠 있으면 겹치지 않게 띄우지 않습니다. */
+      if (hasAnyOpenModal()) return false;
+      refreshDailyBiblePopupContent(t);
+      dailyBibleShownDate = todayStr;
+      dailyBibleDismissedDate = '';
+      openModal('dailyBibleModal');
+      return true;
+    }
+
+    /* 라이브 팝업이 열리기 직전에 호출 — 오늘의 묵상 말씀 팝업이 떠 있으면 닫고, 라이브 팝업이 닫힌 뒤 다시 띄웁니다. */
+    function handleDailyBibleBeforeWorshipLive() {
+      if (!isDailyBibleModalOpen()) return;
+      dailyBibleReopenAfterLive = true;
+      closeModal('dailyBibleModal');
+    }
+
+    function markDailyBiblePendingAfterLive() {
+      dailyBiblePendingAfterLive = true;
+    }
+
+    /* closeModal('worshipLiveModal') 이 실제로 끝났을 때 — 이어서 오늘의 묵상 말씀 팝업을 띄웁니다. */
+    function onWorshipLiveModalClosed() {
+      const pending = dailyBiblePendingAfterLive;
+      const reopen = dailyBibleReopenAfterLive;
+      dailyBiblePendingAfterLive = false;
+      dailyBibleReopenAfterLive = false;
+      if (!pending && !reopen) return;
+      window.setTimeout(() => {
+        maybeShowDailyBible(undefined, { force: reopen });
+      }, 180);
+    }
+
+    /* closeModal('dailyBibleModal') 이 실제로 끝났을 때 — 사용자가 닫은 날짜를 기억합니다(라이브에 잠시 덮인 경우는 제외). */
+    function onDailyBibleModalClosed() {
+      if (dailyBibleReopenAfterLive) return;
+      dailyBibleDismissedDate = dailyBibleTodayStr();
+    }
+
+    function closeDailyBibleModal() {
+      closeModal('dailyBibleModal');
+    }
+
+    function dismissDailyBibleToday() {
+      const todayStr = dailyBibleTodayStr();
+      try { localStorage.setItem(DAILY_BIBLE_HIDE_KEY, todayStr); } catch (err) {}
+      dailyBibleDismissedDate = todayStr;
+      closeModal('dailyBibleModal');
+      if (typeof showToast === 'function') showToast('오늘은 오늘의 묵상 말씀 팝업을 다시 띄우지 않습니다.');
+    }
+
+    /* 팝업의 '통독표 전체 보기' → 모달을 닫고 소식·나눔 > 2027 두란노 성경읽기 탭으로 부드럽게 이동 */
+    function openBibleReadingTabFromPopup() {
+      closeDailyBibleModal();
+      window.setTimeout(() => {
+        if (typeof navGo === 'function') navGo('news', 'hubPanel-bible', { hub: 'bible' });
+      }, 320);
+    }
+
+    /* 통독표 이미지(1~4번째)를 공용 사진 크게 보기(#photoLightboxModal · 휠·핀치 줌·드래그)로 엽니다. */
+    function openBibleReadingLightbox(index) {
+      if (typeof openLightbox !== 'function') return;
+      const i = Number(index) || 0;
+      const idx = Math.max(0, Math.min(BIBLE_READING_IMAGES.length - 1, i));
+      openLightbox(BIBLE_READING_IMAGES, idx, '✦ 2027 두란노 성경읽기');
+    }
+
+    /* 페이지를 열어 둔 채 자정이 지나면 탭 카드·팝업 내용을 새 날짜로 바꾸고, 새 날짜 팝업을 한 번 띄웁니다.
+       2027-12-31 24:00(KST)이 지나면 열려 있는 팝업을 자동으로 닫습니다. */
+    function checkDailyBibleDayChange() {
+      if (document.hidden) return;
+      const todayStr = dailyBibleTodayStr();
+      if (todayStr !== dailyBibleRenderedDate) {
+        renderBibleReadingTodayCard();
+        if (isDailyBibleModalOpen()) {
+          if (isDailyBibleActive()) refreshDailyBiblePopupContent();
+          else closeModal('dailyBibleModal');
+        }
+        if (isDailyBibleActive() && dailyBibleShownDate !== todayStr && !isDailyBibleHiddenToday()) {
+          maybeShowDailyBible();
+        }
+        return;
+      }
+      if (!isDailyBibleActive() && isDailyBibleModalOpen()) closeModal('dailyBibleModal');
+    }
+
+    function startDailyBibleWatch() {
+      if (dailyBibleWatchTimer) return;
+      dailyBibleWatchTimer = window.setInterval(checkDailyBibleDayChange, 30000);
+    }
+
+    /* 페이지 진입 시: 예배 시간대가 아니면 바로, 예배 시간대면 라이브 확인 결과를 기다렸다가
+       라이브 팝업이 먼저 뜨면 그게 닫힌 뒤에 띄웁니다(응답이 없으면 최대 4초 뒤 바로 띄움). */
+    async function initDailyBiblePopup() {
+      renderBibleReadingTodayCard();
+      startDailyBibleWatch();
+      if (!isDailyBibleActive()) return;
+      if (isWorshipLivePopupSuppressed() || !currentWorshipLiveSlot(new Date())) {
+        maybeShowDailyBible();
+        return;
+      }
+      const timeout = new Promise(resolve => window.setTimeout(() => resolve('timeout'), 4000));
+      const check = (worshipLiveInitPromise && typeof worshipLiveInitPromise.then === 'function')
+        ? worshipLiveInitPromise.catch(() => null)
+        : Promise.resolve(null);
+      await Promise.race([check, timeout]);
+      if (isWorshipLiveModalOpen()) { dailyBiblePendingAfterLive = true; return; }
+      maybeShowDailyBible();
+    }
+
+    /* =====================================================================
        [2026-12-11 추가] 예배 실시간 라이브 팝업 + 상단 라이브 버튼 실시간 연결
        - 예배 시작 5분 전부터 예배 시간대까지, Apps Script 의 ?action=live 로
          두 유튜브 채널(운양·두목TV / 방화·방화예배당)이 지금 방송 중인지 확인합니다.
@@ -8471,6 +9299,9 @@ const EVENT_PHOTO_UPCOMING = [];
       stopWorshipLivePolling();
       /* [2026-12-31] 예배 라이브 팝업이 열리면 송구영신예배 안내 팝업은 덮어쓰지 않고 닫습니다. */
       if (typeof closeSongguWelcomeModal === 'function') closeSongguWelcomeModal();
+      /* [2027-01-02] 오늘의 묵상 말씀 팝업이 떠 있으면 겹치지 않게 잠시 닫아 두고, 이 라이브 팝업을 닫은 뒤 이어서 다시 띄웁니다. */
+      if (typeof handleDailyBibleBeforeWorshipLive === 'function') handleDailyBibleBeforeWorshipLive();
+      if (typeof markDailyBiblePendingAfterLive === 'function') markDailyBiblePendingAfterLive();
       openModal('worshipLiveModal');
       return true;
     }
@@ -8519,11 +9350,14 @@ const EVENT_PHOTO_UPCOMING = [];
       initWorshipLive();
     }
 
+    let worshipLiveInitPromise = null;   /* [2027-01-02] 오늘의 묵상 말씀 팝업이 라이브 확인 결과를 기다릴 때 쓰는 약속 */
     async function initWorshipLive() {
       startWorshipLiveWatch();
       try {
         const slot = currentWorshipLiveSlot(new Date());
-        const data = await liveStatusFromServer();
+        const liveFetch = liveStatusFromServer();
+        worshipLiveInitPromise = liveFetch;
+        const data = await liveFetch;
         applyLiveStatusToHeader(data);
         /* [2026-12-31 21:40] 송구영신예배 당일에는 별도 예배 라이브 팝업을 띄우지 않습니다(02:00 KST 이후 자동 복귀). */
         if (isWorshipLivePopupSuppressed()) return;
@@ -8549,6 +9383,7 @@ const EVENT_PHOTO_UPCOMING = [];
       }
       startWorshipLiveWatch();
       checkWorshipLiveSlot();
+      if (typeof checkDailyBibleDayChange === 'function') checkDailyBibleDayChange();
       if (currentPage === 'home') startHeroSlideshow();
       if (typeof syncPastorSlideshow === 'function') syncPastorSlideshow(false);
     });
@@ -8573,6 +9408,11 @@ const EVENT_PHOTO_UPCOMING = [];
         initWorshipLive();
       } catch (err) {
         console.warn('라이브 팝업 초기화를 건넜습니다:', err);
+      }
+      try {
+        if (typeof initDailyBiblePopup === 'function') initDailyBiblePopup();
+      } catch (err) {
+        console.warn('오늘의 묵상 말씀 팝업 초기화를 건넜습니다:', err);
       }
     });
   </script>

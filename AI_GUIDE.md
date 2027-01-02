@@ -11,7 +11,7 @@
 | 기술 | HTML + Tailwind CSS(CDN) + Vanilla JavaScript **단일 파일** (`index.html`) |
 | 빌드 | **없음.** 파일을 그대로 올리면 그대로 서비스됩니다. |
 | 서버 비용 | **0원** (GitHub Pages 무료 + Google Sheets/Apps Script 무료) |
-| 최종 확인 | **2026-12-31** 기준 `index.html` 1,027,022 bytes(약 1.00MB) · 2026~2027 **송구영신예배 탭·메인 안내 팝업**(2027-01-01 02:00 KST 자동 만료 `SONGGU_EXPIRE_AT`) · **사진 크게 보기 확대·이동**(휠·핀치 줌 1.0x~4.0x, 확대 후 드래그 이동, −/+/초기화, 더블클릭 1x↔2x) · 2027년 1월 오.작.밤 **연합 포스터 1장 통합**(방화·운양 5일 내내 연합, 홈 가로 썸네일 + 큼직한 연합·금식 강조 배너, 포스터 탭 와이드 대표 카드, 모달 연합 배너) · 푸터 헌금 계좌 2곳(운양 수협 1130-0051-7532 · 예금주 두란노교회 / 방화 수협 1010-0549-8379, 각각 복사 버튼) · 담임목사·섬기는 분들 2탭 분리(2026-12-30: `switchPastorTab`, 탭 1 `담임목사` / 탭 2 `섬기는 분들`, 드롭다운·모바일 메뉴 `navGo(..., {pastorTab})`, 앵커 `pastor-main`·`pastor-tv`·`pastor-staff`) · 교역자 명단 정리(2026-12-30: 유영빈 전도사 표기 3곳 제거, 이옥자 전도사를 협동전도사로 이동) · 2026-12-27 주보 반영(설교 「가는 세월 그 누구가 잡을 수 있나요」·목장 나눔지·교회 소식 11건·다음 주 봉사자·1월 릴레이 기도표·주보 모달·예배별 본문말씀보기 개역개정 갱신) · 성탄 행사 앨범 4개(성탄 감사예배·주일학교 성탄 발표회·청소년·청년부 성탄 발표회·헌아식 및 세례식)·18장 추가 · 행사 앨범 10개(59장) 사진별 caption 제거(앨범 제목·날짜·배지·설명은 유지) · 사진 라이트박스 모바일 좌우 스와이프 · 상단 헤더 스크롤 숨김·로고 투명 PNG 누끼·라이트 모드 고정 · 우측 하단 빠른 이동 메뉴 애니메이션 · 행사 앨범 10개·사진 59장 · 설교 영상 `&t=2560s`(42:40 설교 시작) · 교역자 명단 정리(유영빈 제거·이옥자 협동전도사) · Pages `built` · HTTPS 적용 |
+| 최종 확인 | **2027-01-02** 기준 `index.html` 1,110,732 bytes(약 1.06MB) · **2027 두란노 성경읽기 탭 · 매일 '오늘의 묵상 말씀' 팝업**(`#dailyBibleModal`, 2027-01-01~12-31 KST, 예배 라이브 팝업을 닫은 뒤 이어서, `localStorage.durannoDailyBibleHideDate`, 통독표 이미지 4장·모바일 좌우 단 크롭 8장) · 2026~2027 **송구영신예배 탭·메인 안내 팝업**(2027-01-01 02:00 KST 자동 만료 `SONGGU_EXPIRE_AT`) · **사진 크게 보기 확대·이동**(휠·핀치 줌 1.0x~4.0x, 확대 후 드래그 이동, −/+/초기화, 더블클릭 1x↔2x) · 2027년 1월 오.작.밤 **연합 포스터 1장 통합**(방화·운양 5일 내내 연합, 홈 가로 썸네일 + 큼직한 연합·금식 강조 배너, 포스터 탭 와이드 대표 카드, 모달 연합 배너) · 푸터 헌금 계좌 2곳(운양 수협 1130-0051-7532 · 예금주 두란노교회 / 방화 수협 1010-0549-8379, 각각 복사 버튼) · 담임목사·섬기는 분들 2탭 분리(2026-12-30: `switchPastorTab`, 탭 1 `담임목사` / 탭 2 `섬기는 분들`, 드롭다운·모바일 메뉴 `navGo(..., {pastorTab})`, 앵커 `pastor-main`·`pastor-tv`·`pastor-staff`) · 교역자 명단 정리(2026-12-30: 유영빈 전도사 표기 3곳 제거, 이옥자 전도사를 협동전도사로 이동) · 2026-12-27 주보 반영(설교 「가는 세월 그 누구가 잡을 수 있나요」·목장 나눔지·교회 소식 11건·다음 주 봉사자·1월 릴레이 기도표·주보 모달·예배별 본문말씀보기 개역개정 갱신) · 성탄 행사 앨범 4개(성탄 감사예배·주일학교 성탄 발표회·청소년·청년부 성탄 발표회·헌아식 및 세례식)·18장 추가 · 행사 앨범 10개(59장) 사진별 caption 제거(앨범 제목·날짜·배지·설명은 유지) · 사진 라이트박스 모바일 좌우 스와이프 · 상단 헤더 스크롤 숨김·로고 투명 PNG 누끼·라이트 모드 고정 · 우측 하단 빠른 이동 메뉴 애니메이션 · 행사 앨범 10개·사진 59장 · 설교 영상 `&t=2560s`(42:40 설교 시작) · 교역자 명단 정리(유영빈 제거·이옥자 협동전도사) · Pages `built` · HTTPS 적용 |
 
 ---
 
@@ -44,26 +44,28 @@
 - `CNAME` 파일 내용은 `durannochurch.com` 한 줄입니다. **지우면 커스텀 도메인이 풀립니다.**
 - HTTPS는 GitHub Pages의 Let's Encrypt 인증서로 자동 갱신됩니다. 인증서 파일을 저장소에 넣지 마세요.
 
-### 1-2. 2026-12-31 현재 상태 (12/27 주보·설교 영상 반영 후 · 교역자 명단 정리 · 담임목사·섬기는 분들 2탭 분리 · 푸터 헌금 계좌 2곳 · 담임목사 사진 슬라이드쇼·인사말·친필 서명 · 2027년 1월 오.작.밤 연합 포스터 1장 통합·홈 가로 썸네일 · 송구영신예배 탭·안내 팝업(02:00 KST 자동 만료) · 사진 라이트박스 확대·이동)
+### 1-2. 2027-01-02 현재 상태 (12/27 주보·설교 영상 반영 후 · 교역자 명단 정리 · 담임목사·섬기는 분들 2탭 분리 · 푸터 헌금 계좌 2곳 · 담임목사 사진 슬라이드쇼·인사말·친필 서명 · 2027년 1월 오.작.밤 연합 포스터 1장 통합·홈 가로 썸네일 · 송구영신예배 탭·안내 팝업(02:00 KST 자동 만료) · 사진 라이트박스 확대·이동 · **2027 두란노 성경읽기 탭·매일 '오늘의 묵상 말씀' 팝업(2027-01-01~12-31)**)
 
 | 항목 | 현재 값 |
 | --- | --- |
-| `index.html` | 1,027,022 bytes · **8,493줄** (단일 파일, 빌드 없음) |
+| `index.html` | 1,110,732 bytes · **9,438줄** (단일 파일, 빌드 없음) |
 | 최신 주보 | **2026-12-27 주보** 반영 — 주일 설교 「가는 세월 그 누구가 잡을 수 있나요」(창세기 16:15~17:1, 이상문 담임목사), 목장 나눔지(질문 6개·기도제목), 방화·운양 예배별 말씀 카드 10개(개역개정 `scriptureText` 갱신, 운양 주일저녁은 「시므온과 안나」 눅 2:34~40), 교회 소식 11건, 다음 주 봉사자, 1월 릴레이 기도표, 온라인 주보 모달, 오.작.밤 주기(매월 첫 주간·2월 셋째 주간) |
 | 설교 영상 | `WEEKLY_DATA.sermon.youtubeUrl` = `https://www.youtube.com/watch?v=YGo2zA85lpo&t=2560s` (12/27 송년주일 3부 `[두란노교회-두목TV] 26-12-27-주일-송년주일 3부`, `&t=2560s` = 42:40 설교 시작, 2026-12-27 반영) — 매주 주일 15:00 예약 작업이 새 영상으로 교체하고 설교 시작 시각을 `&t={초}s`로 붙임 |
 | 행사 사진 | 앨범 **10개 · 사진 59장** (`assets/events/` 폴더 10개) — 2026-12-25 성탄 앨범 4개·18장 추가, 같은 날 기존 6개 앨범 41장을 포함한 전 앨범의 사진별 `caption` 제거(앨범 `title`·`date`·`campusLabel`·`host`·`place`·`desc`는 유지) |
 | 가족 사업장 | 39곳 표 (검색 UI는 2026-12-06 제거, `693174a`) |
-| 모달 | 13종 (2026-12-11 예배 라이브 팝업 · 2026-12-31 송구영신예배 안내 팝업 `#songguWelcomeModal` 추가) |
+| 모달 | 14종 (2026-12-11 예배 라이브 팝업 · 2026-12-31 송구영신예배 안내 팝업 `#songguWelcomeModal` · 2027-01-02 매일 성경일독 팝업 `#dailyBibleModal` 추가) |
 | 온라인 헌금 계좌 | 푸터 `온라인 헌금 안내`에 두 줄: **운양 `수협 1130-0051-7532 (운양)` · 예금주: 두란노교회** / **방화 `수협 1010-0549-8379 (방화)`**(방화 계좌는 예금주 표기 없음 — 확인 전 임의 표기 금지). 줄마다 `복사` 버튼(`copyText('1130-0051-7532'…)` / `copyText('1010-0549-8379'…)`). 온라인 헌금 QR 모달 문구에도 두 계좌 병기(QR 이미지는 1130-0051-7532 계좌용 포스터) |
 | 오.작.밤 포스터 | **2027년 1월 오.작.밤 (방화·운양 5일 내내 연합 — 포스터 1장 통합)** — 세로 포스터 `assets/ojakbam-2027-poster.jpg`(1447×2048, 430,019 bytes)를 `POSTERS_DATA`의 단일 항목(`otnight-2027-01-union`, `campus: "union"`, `union: true`)으로 표시. 예배당 필터(전체/서울방화/김포운양) 어느 쪽에서도 이 1장이 보임. 홈 '다음 집회'는 가로 썸네일 `assets/ojakbam-2027-thumb.jpg`(2048×1152, 370,063 bytes) 폭 전체 배너 + 큼직한 연합·금식 강조 배너(`buildPosterNoticeHtml`: 파란 줄 📢 5일 내내 서울방화 · 김포운양 연합 집회 / 빨간 줄 🔥 전교인 5일 금식 (한 끼 & 하루 금식)). 포스터 탭은 가운데 정렬 와이드 대표 카드(`buildPosterFeatureCardHtml`), 상세 모달은 예배당 전환 탭 대신 큰 '방화 · 운양 5일 내내 연합' 배너(`#posterModalUnionBanner`) |
 | 송구영신예배 | **2026~2027 송구영신예배 탭 · 메인 안내 팝업** (2026-12-31 추가 · **2027-01-01 02:00 KST 자동 만료** `SONGGU_EXPIRE_AT`) — `#page-posters` 집회 구분에 `송구영신예배` 추가(순서 `전체`·`송구영신예배`·`오.작.밤`, 만료 후 `전체`·`오.작.밤`). `SONGGU_WORSHIP` 데이터에 방화 1부(21:00)·운양 2부(23:00) 1~5부 전체 순서·교회 소식 5건, 16:9 썸네일 `assets/songgu-2027-thumb.jpg`(2048×1152, 460,935 bytes, 클릭 → 라이트박스), 1부/2부 전환 탭(예배당 필터 서울방화↔1부·김포운양↔2부 연동), `전체` 보기에서는 송구영신예배 대표 카드 + 오.작.밤 대표 카드. 홈 최초 접속 팝업 `#songguWelcomeModal`(썸네일·CTA 클릭 → 팝업 닫고 송구영신예배 탭 이동, `오늘 하루 보지 않기` → `localStorage.durannoSongguWelcomeHideUntil`에 만료 시각 저장, 예배 라이브 팝업과 충돌 방지). **02:00 KST 이후에는 팝업·필터 탭·대표 카드·순서가 모두 자동으로 사라지고 오.작.밤 포스터만 남음** (수동 열기·URL 해시 `#songgu`도 `전체`로 폴백) |
 | 사진 크게 보기 확대·이동 | 공용 라이트박스 `#photoLightboxModal`(2026-12-31 추가) — 마우스 휠·두 손가락 핀치로 **1.0x~4.0x** 확대(커서·가운데 지점 기준), 확대 상태(`scale > 1.01`)에서 마우스·한 손가락 드래그로 이동, `#lightboxZoomBar`(`−` / 배율 `100%` / `+` / `초기화`), 더블클릭 1x↔2x, 닫기·사진 전환 시 자동 리셋. 1.0x 모바일 좌우 스와이프(이전/다음)는 그대로 |
+| 2027 두란노 성경읽기 | **소식·나눔 7번째 탭 `#hubPanel-bible`(2027-01-02 추가) + 매일 팝업 `#dailyBibleModal`** — 연대기 1년 통독표(2027-01-01~12-31, 총 365일·1,189장)를 `BIBLE_READING_2027`(365개)·`BIBLE_READING_SECTIONS`(12구간)에 담았습니다. 탭 상단 오늘 진행 카드(`renderBibleReadingTodayCard`: N일차/365일·구간·오늘의 말씀·진행률 바)와 통독표 이미지 4장(`assets/bible-reading-2027-1.jpg`~`-4.jpg`, 모바일은 좌·우 단 크롭 `-1-col1.jpg`~`-4-col2.jpg`를 세로로 이어 표시, 누르면 공용 `#photoLightboxModal` 휠·핀치 줌). 매일 1회 '오늘의 묵상 말씀' 팝업(오늘 날짜·N일차/365일 중·구간·오늘의 말씀·진행률, `통독표 전체 보기 →`·`오늘 하루 보지 않기`·`확인`). 2027-01-01~12-31(KST) 밖이면 자동 숨김 |
 | 배포 상태 | `gh-pages`·`main` 같은 커밋 · Pages `built` · `https_enforced: true` |
 
 #### 2026-12-05 ~ 12-31 최근 반영 이력 (최신순)
 
 | 커밋 | 내용 |
 | --- | --- |
+| (2027-01-02) | **2027 두란노 성경읽기 탭 + 매일 '오늘의 묵상 말씀' 팝업**: 통독표 이미지 4장(1448×2048)을 `assets/bible-reading-2027-1.jpg`~`-4.jpg`로 원본 그대로 저장하고, 모바일 가독용 좌·우 단 크롭 8장(`-1-col1.jpg`~`-4-col2.jpg`, 645px 폭)을 더했습니다. 4장에서 옮긴 365일 데이터(`BIBLE_READING_2027`: date·day·section·reading)는 총 365일·날짜 연속·총 1,189장·66권 1장~끝장이 빠짐없이 한 번씩 들어 있는지 파이썬으로 교차 검증했습니다. 소식·나눔에 `#hubTab-bible`·`#hubPanel-bible`(오늘 진행 카드 + 통독표 이미지 4장 → `openBibleReadingLightbox(i)`로 공용 `#photoLightboxModal`), 드롭다운·모바일 메뉴에 `navGo('news','hubPanel-bible',{hub:'bible'})` 추가. `#dailyBibleModal`은 2027-01-01~12-31(KST) 하루 1회 뜨고, 예배 라이브 팝업(`#worshipLiveModal`)이 먼저 뜨면 그것을 닫은 뒤에 이어서 뜹니다(`showWorshipLive`→`markDailyBiblePendingAfterLive`, `closeModal('worshipLiveModal')`→`onWorshipLiveModalClosed`). 60초 감시로 라이브가 나중에 뜨면 열려 있던 성경일독 팝업을 잠시 닫고(`handleDailyBibleBeforeWorshipLive`) 라이브 팝업을 닫으면 다시 띄웁니다. `오늘 하루 보지 않기`는 KST 날짜별 `localStorage.durannoDailyBibleHideDate`, 자정이 지나면 새 날짜로 갱신·만료 시 자동 닫힘(`checkDailyBibleDayChange`). AI_GUIDE 갱신 |
 | (2026-12-31 송구영신) | **2026~2027 송구영신예배 탭·메인 안내 팝업 + 2027-01-01 02:00 KST 자동 만료**: 원본 순서지 `(방화)송구영신순서지2025-2026 (1).hwp`·`(운양)송구영신순서지2026-2027 (2).hwp`와 썸네일 `attachments/2026-12-31/photo-a6e1469a…jpg`(2048×1152)에서 `assets/songgu-2027-thumb.jpg` 원본 그대로 추가(460,935 bytes, md5 `5c92cf205108bab2795420f2225f6655`). `SONGGU_EXPIRE_AT = Date.parse('2027-01-01T02:00:00+09:00')` 한 곳에서 만료 관리. `SONGGU_WORSHIP` — 방화 1부(서울방화예배당 21:00~22:10, 안수기도 22:10~22:40)·운양 2부(김포운양예배당 22:50~00:30, 안수기도 2027-01-01 00:20~01:00), 1부 경배와 찬양 ~ 5부 신년 축복 안수기도 전 순서(교독·성경봉독 이사야 32장 5~8절 본문·특별찬송·말씀 「존귀한 자는?」 이상문 목사·새벽의 말씀 대상 26:1~19)·교회 소식 및 안내 5건. 오탈자 교정(`각 부서에[서`→`각 부서에서`, `뒷쪽`→`뒤쪽`, `됩니다..`→`됩니다.`, `돋음같이`→`돋음 같이`, `목초파성회`→`목요초교파성회`, `22시 40분까지 입니다`→`22시 40분까지입니다`, `한번씩`→`한 번씩`)과 방화 4부 `찬양=담임목사·축도=다 같이` → `찬양=다 같이·축도=이상문 목사`(운양 순서지 대조 교정). `#page-posters`에 `#songguWorshipSection` 추가, `renderPosters()`가 집회 구분 `송구영신예배`에서 `buildSongguWorshipSectionHtml()`(16:9 썸네일→라이트박스, 요약 바, 1부/2부 탭 `#songguTab-banghwa`·`#songguTab-unyang`, `setSongguCampus`·`setPosterCampus` 연동, `buildSongguSectionCardHtml`·`buildSongguItemHtml`·`buildSongguReadoutHtml`·`buildSongguStepsHtml`), `전체` 보기에서 `buildSongguTeaserCardHtml()` 대표 카드 + 오.작.밤 포스터. 홈 팝업 `#songguWelcomeModal`(MODAL_IDS 등록, `maybeShowSongguWelcome`·`openSongguWorshipFromPopup`·`dismissSongguWelcomeToday`·`closeSongguWelcomeModal`, `openSongguTab`이 송구영신예배 탭으로 이동·상단 스크롤, `showWorshipLive`가 라이브 팝업 열 때 송구영신 팝업 닫음, `startSongguExpiryWatch` 30초 감시로 02:00 KST에 열린 팝업·탭 즉시 내림). URL 해시 `#songgu` 딥링크(만료 후 `전체` 폴백). 만료 후 `송구영신예배` 필터 버튼·대표 카드·순서·팝업 0건, 오.작.밤 포스터·기존 기능 그대로 |
 | (2026-12-31 줌) | **사진 크게 보기 확대·이동(줌/팬)**: 공용 라이트박스 `#photoLightboxModal`의 무대에 id `lightboxStage`, 이미지에 `draggable="false"`·`transform-origin: center`, 하단 `#lightboxZoomBar`(`#lightboxZoomOut` − / `#lightboxZoomLabel` 배율 / `#lightboxZoomIn` + / `#lightboxZoomReset` 초기화)와 안내 `#lightboxZoomHint`. `lightboxZoomState`·`zoomLightboxAt`(커서 기준, 1.0x~4.0x)·`adjustLightboxZoom`(±0.25)·`resetLightboxZoom`·`clampLightboxPan`(무대 밖 이탈 방지)·`applyLightboxZoom`(라벨 %·`dataset.zoom`·`.lb-zoomed`), `window.getLightboxZoom()` 상태 조회. 데스크톱 `wheel`(`passive:false`, `preventDefault`)·`dblclick` 1x↔2x·확대 후 `mousedown/mousemove` 드래그 이동, 모바일 `touchstart/touchmove/touchend` 핀치(두 손가락 거리 비율)·확대 후 한 손가락 이동(1.0x에서는 기존 좌우 스와이프 넘김 유지). `openLightbox`·`updateLightboxView`(사진 전환)·`closeModal('photoLightboxModal')`에서 자동 리셋 |
 | (2026-12-31 통합) | **오.작.밤 포스터 1장 통합 + 연합·금식 강조 확대**: "포스터 그냥 하나로 통일하는게 낫겠다 대신 연합이라고 좀 더 크게 강조하자" 요청으로 방화·운양 두 카드(`otnight-2027-01-banghwa` / `-unyang`)를 `otnight-2027-01-union`(`campus: "union"`, `campusLabel: "방화·운양 연합"`) 1장으로 통합. `posterMatchesCampus`가 `union`·`all` 포스터를 모든 예배당 필터(전체·서울방화·김포운양)에 표시. **홈 '다음 집회'**(`buildHomePosterPreviewHtml`): 가로 썸네일 배너 + 강조 배너만 두고, 같은 세로 포스터를 두 번 보여 주던 예배당 카드 2장 제거(자식 1개, `sm:col-span-2`). **`buildPosterNoticeHtml`**: amber 한 줄 공지 → 파란 줄 「📢 5일 내내 서울방화 · 김포운양 연합 집회」(홈 26px / 모달 18px / 카드 20px) + 「이번 집회는 5일 내내 방화·운양 연합으로 진행됩니다」, 빨간 줄 「🔥 전교인 5일 금식 (한 끼 & 하루 금식)」 두 줄 강조 배너(`variant` `banner`/`modal`/`card`). `notice` 필드 `{ unionLead, union, unionSub, fastLead, fastParen, fastSub }`. **포스터 탭**(`renderPosters`): 1장이면 `buildPosterFeatureCardHtml`(가운데 정렬 `max-w-4xl` 와이드 대표 카드 — 왼쪽 세로 포스터·오른쪽 강조 배너와 정보), 2장 이상이면 `buildPosterGridCardHtml`. 예배당 안내 문구 「방화·운양 연합 집회 포스터는 예배당 선택과 관계없이 함께 표시됩니다.」 **상세 모달**: `posterModalCampusBar`·`posterModalCampusSwitch`·`posterModalCampusNote` 제거, 그 자리에 `#posterModalUnionBanner` 「📢 방화 · 운양 5일 내내 연합」(파란 바·금색 구분선), 포스터 아래 `#posterModalNotice`는 `'modal'` 크기. 라이트박스·YouTube 버튼·닫기·말씀 인도 줄 조건부는 그대로 |
@@ -100,7 +102,7 @@
 | `2e94c15` | 부흥성회 종료 정리(광고 팝업·홈 배너·포스터 카드 내림) |
 | `c999dc7` · `ab05da9` · `55f5664` · `9980c4d` | 12월 6일 주보 반영(설교·소식·봉사자·주보 모달·영어주일학교·백영관대학·안내 문구) |
 
-> 이 문서(2026-12-06 최초 작성) 이후 바뀐 것은 **12/6 설교 영상 반영**, **개화산역 성탄트리 앨범**, **행사 사진 문체 통일**, **예배별 본문 말씀 보기(6.9)**, **상단 헤더 숨김·로고 누끼·라이트 모드 고정(2026-12-20)**, **12/20 설교 영상 반영**, **성탄 행사 앨범 4개 추가(2026-12-25)**, **성탄 앨범 사진별 설명 제거·모바일 스와이프(2026-12-25)**, **기존 앨범 6개 사진별 설명 제거(2026-12-25)**, **12/27 주보 반영(2026-12-26)**, **예배 라이브 팝업 썸네일(2026-12-27)**, **12/27 설교 영상 반영**, **설교 시작 시각(`&t=2560s`) 추가(2026-12-27)**, **교역자 명단 정리(2026-12-30)**, **담임목사·섬기는 분들 2탭 분리(2026-12-30)**, **푸터 헌금 계좌 2곳(2026-12-30)**, **담임목사 사진 확대·자동 슬라이드쇼(2026-12-30)**, **담임목사 인사말·목회 비전·친필 서명(2026-12-30)**, **송구영신예배 탭·안내 팝업·02:00 KST 자동 만료(2026-12-31)**, **사진 라이트박스 확대·이동(2026-12-31)** 스무 건이며, 이 문서에 함께 반영했습니다.
+> 이 문서(2026-12-06 최초 작성) 이후 바뀐 것은 **12/6 설교 영상 반영**, **개화산역 성탄트리 앨범**, **행사 사진 문체 통일**, **예배별 본문 말씀 보기(6.9)**, **상단 헤더 숨김·로고 누끼·라이트 모드 고정(2026-12-20)**, **12/20 설교 영상 반영**, **성탄 행사 앨범 4개 추가(2026-12-25)**, **성탄 앨범 사진별 설명 제거·모바일 스와이프(2026-12-25)**, **기존 앨범 6개 사진별 설명 제거(2026-12-25)**, **12/27 주보 반영(2026-12-26)**, **예배 라이브 팝업 썸네일(2026-12-27)**, **12/27 설교 영상 반영**, **설교 시작 시각(`&t=2560s`) 추가(2026-12-27)**, **교역자 명단 정리(2026-12-30)**, **담임목사·섬기는 분들 2탭 분리(2026-12-30)**, **푸터 헌금 계좌 2곳(2026-12-30)**, **담임목사 사진 확대·자동 슬라이드쇼(2026-12-30)**, **담임목사 인사말·목회 비전·친필 서명(2026-12-30)**, **송구영신예배 탭·안내 팝업·02:00 KST 자동 만료(2026-12-31)**, **사진 라이트박스 확대·이동(2026-12-31)**, **2027 두란노 성경읽기 탭·매일 '오늘의 묵상 말씀' 팝업(2027-01-02)** 스물한 건이며, 이 문서에 함께 반영했습니다.
 
 ---
 
@@ -173,6 +175,8 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
     ├── pastor-signature.png       담임목사님 친필 서명 `이상문` (526×209 투명 PNG, 분홍 꽃배경 제거)
     ├── youtube-dumok-banner.jpg   유튜브 두목TV 배너
     ├── songgu-2027-thumb.jpg      2026~2027 송구영신예배 16:9 썸네일 (2048×1152, 460,935 bytes · 2027-01-01 02:00 KST 자동 만료되는 탭·팝업에만 사용)
+    ├── bible-reading-2027-1.jpg ~ -4.jpg       2027 두란노 성경통독표 통독표 4장 (1448×2048, 1/4~4/4, 원본 첨부 그대로)
+    ├── bible-reading-2027-1-col1.jpg ~ -4-col2.jpg  같은 통독표의 모바일용 좌·우 단 크롭 8장 (645px 폭, `md:hidden`에서만 표시)
     ├── qr-youtube.jpg / qr-bulletin.jpg / qr-offering.jpg   QR 이미지 3종
     └── events/                    ★ 행사 사진 앨범 (2026-12-25 기준 10개 폴더 · 59장)
         ├── 2026-12-25-banghwa-christmas-worship/01.jpg ~ 04.jpg     성탄 감사예배 (서울방화)
@@ -247,13 +251,13 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 | `worship` | 예배·설교 | 예배·설교 (주일 설교·예배별 말씀·시간표·다음세대) |
 | `bulletin` | 주보 QR | (메뉴에서는 "두란노 주일 주보 QR") |
 | `posters` | 부흥회·포스터 | 부흥회·포스터 |
-| `news` | 소식·나눔 | 소식·나눔 (6개 탭) |
+| `news` | 소식·나눔 | 소식·나눔 (7개 탭) |
 | `board` | 새가족·기도게시판 | 새가족·기도게시판 |
 | `mission` | 선교·양육 | 선교·양육 |
 | `location` | 오시는 길 | 오시는 길 |
 
-- `news` 페이지 안의 6개 탭: 교회 소식 / 다음 주 봉사자·대표기도 / 월간 릴레이 기도 / 동아리 안내 / **가족 사업장** / **행사 사진**
-  (`switchHubTab('news'|'volunteers'|'relay'|'clubs'|'business'|'events')`, 패널 id `hubPanel-*`)
+- `news` 페이지 안의 7개 탭: 교회 소식 / 다음 주 봉사자·대표기도 / 월간 릴레이 기도 / 동아리 안내 / **가족 사업장** / **행사 사진** / **2027 두란노 성경읽기**(2027-01-02 추가, `#hubTab-bible`·`#hubPanel-bible`)
+  (`switchHubTab('news'|'volunteers'|'relay'|'clubs'|'business'|'events'|'bible')`, 패널 id `hubPanel-*`)
 - `pastor` 페이지 안의 2개 탭: **담임목사** / **섬기는 분들** (2026-12-30 추가)
   (`switchPastorTab('senior'|'staff')`, 탭 버튼 `#pastorTab-senior`·`#pastorTab-staff`, 패널 `#pastorPanel-senior`·`#pastorPanel-staff`, 앵커 `#pastor-main`·`#pastor-tv`(탭 1 안) / `#pastor-staff`(탭 2 안))
 - `posters` 페이지의 **집회 구분** 필터: `전체` / `송구영신예배` / `오.작.밤`(2026-12-31 추가, `SONGGU_EXPIRE_AT`=2027-01-01 02:00 KST 이후에는 `송구영신예배` 버튼과 해당 영역이 사라지고 `전체`로 폴백). **예배당** 필터 `서울방화`↔1부, `김포운양`↔2부 자동 연동. URL 해시 `#songgu`는 송구영신예배 탭 딥링크(만료 후 `전체`).
@@ -592,6 +596,35 @@ gh api repos/duranno-church/duranno-church.github.io/pages/builds/latest \
 
 ---
 
+### 6.14 2027 두란노 성경읽기 탭 · 매일 '오늘의 묵상 말씀' 팝업 (2027-01-02 추가)
+
+두란노교회가 2027년 한 해 동안 **연대기 1년 성경통독(1/1~12/31, 총 1,189장)** 을 하도록, 통독표 탭과 매일 뜨는 '오늘의 묵상 말씀' 팝업을 넣었습니다.
+
+- **데이터 (`index.html` 안)**
+  - `BIBLE_READING_2027` — 365개 항목 `{ date: '2027-MM-DD', day: 1..365, section: '구간명', reading: '범위' }` (예: `{ date: '2027-01-02', day: 2, section: '태초·족장', reading: '창세기 4-6장' }`). 화면에는 `-`를 en dash로 바꿔 `창세기 4–6장`처럼 보여 줍니다(`formatBibleReading`).
+  - `BIBLE_READING_SECTIONS` — 12개 구간 `{ name, start, end, books }` (태초·족장 1–30 → 요한계시록 361–365). 각 구간 끝 다음 날부터 다음 구간입니다.
+  - `BIBLE_READING_IMAGES` — 통독표 4장 라이트박스 항목(`src`, `title`, `caption`).
+  - 원본 통독표 이미지 4장(1/4: 1/1~4/5, 2/4: 4/6~7/9, 3/4: 7/10~10/12, 4/4: 10/13~12/31)에서 옮겼고 **365일·날짜 연속·총 1,189장·66권 각 장이 정확히 한 번씩** 들어 있는지 파이썬으로 검증했습니다. 통독표를 고치면 `BIBLE_READING_2027`과 `tools/bible_reading_2027_data.json`(원본 데이터)을 함께 고친 뒤 같은 검증을 다시 하세요.
+  - 기간 상수: `BIBLE_READING_START = '2027-01-01'`, `BIBLE_READING_END = '2027-12-31'` (KST 날짜 문자열 비교).
+- **소식·나눔 > 2027 두란노 성경읽기 탭 (`#hubPanel-bible`)**
+  - 탭 버튼 `#hubTab-bible` (탭 바 맨 끝) · 드롭다운 `#navDrop-news`·모바일 `#mobPanel-news` 항목은 `navGo('news','hubPanel-bible',{hub:'bible'})`.
+  - 상단 **오늘 진행 카드** `#bibleTodayCard`: `renderBibleReadingTodayCard()`가 오늘(KST) 기준으로 날짜(`#bibleTodayDate`)·`N일차`(`#bibleTodayDay`)·구간 배지(`#bibleTodaySection`)·구간 책(`#bibleTodaySectionBooks`)·오늘의 말씀(`#bibleTodayReading`)·진행률 바(`#bibleTodayProgressBar`·`#bibleTodayProgressPct`·`#bibleTodayProgressText`)를 채웁니다. `switchHubTab('bible')` 때 다시 그립니다.
+  - **통독표 이미지 4장** `#bibleReadingPages`: 데스크톱·태블릿(`md` 이상)은 2단 원본 1장, 모바일(767px 이하)은 좌·우 단을 나눈 세로 크롭 2장을 이어 붙여 글씨가 크게 보입니다. 이미지(버튼)를 누르면 `openBibleReadingLightbox(0~3)` → 공용 `#photoLightboxModal`(휠·핀치 줌 1.0x~4.0x, 확대 후 드래그, −/+/초기화). 이미지는 `loading="lazy"`.
+  - 기간 전에는 1월 1일(1일차)을 `2027년 1월 1일(금) 시작` 배지(`#bibleTodayStateBadge`)와 함께, 기간 후에는 12월 31일(365일차)을 `365일 통독 완료` 배지와 함께 보여 줍니다.
+- **매일 팝업 `#dailyBibleModal`**
+  - 2027-01-01 ~ 2027-12-31(KST)에만 자동으로 뜹니다(`isDailyBibleActive`). `MODAL_IDS`에 등록되어 배경 클릭·Escape로 닫히고, `max-h-[90vh] overflow-y-auto`.
+  - 내용: 배지 `오늘의 묵상 말씀` + `2027 두란노 성경읽기`, 날짜 `#dailyBibleDate`(예: `2027년 1월 2일 (토)`), `#dailyBibleDayNum` `N일차` + `/ 365일 중`, 구간 `#dailyBibleSection`·책 `#dailyBibleSectionBooks`, `오늘의 말씀` `#dailyBibleReading`(예: `창세기 4–6장`), 진행률 바.
+  - 버튼: `통독표 전체 보기 →`(`openBibleReadingTabFromPopup()` — 모달을 닫고 320ms 뒤 `navGo('news','hubPanel-bible',{hub:'bible'})`), `오늘 하루 보지 않기`(`dismissDailyBibleToday()` → `localStorage['durannoDailyBibleHideDate'] = KST 날짜 'YYYY-MM-DD'`), `확인`/`×`(`closeDailyBibleModal()` — 닫은 날짜는 `dailyBibleDismissedDate`에 기억해 이번 방문·그 날은 다시 띄우지 않음. 저장하지 않으므로 다음 방문에는 다시 뜹니다).
+  - **노출 순서(예배 라이브 팝업과의 관계)** — `initDailyBiblePopup()`가 `DOMContentLoaded`에서 `initWorshipLive()` 다음에 실행됩니다.
+    1. 예배 시간대가 아니면(`currentWorshipLiveSlot() === null`) 바로 `maybeShowDailyBible()`.
+    2. 예배 시간대면 `worshipLiveInitPromise`(라이브 API 확인, 최대 4초)를 기다립니다. 라이브면 `#worshipLiveModal`이 먼저 뜨고(그때 `markDailyBiblePendingAfterLive()`), 성경일독 팝업은 띄우지 않습니다. 라이브가 아니거나 응답이 실패·지연되면 바로 성경일독 팝업을 띄웁니다.
+    3. `#worshipLiveModal`이 어떻게 닫히든(닫기·×·배경 클릭·Escape·`오늘 이 예배 다시 보지 않기`) `closeModal('worshipLiveModal')`의 종료 처리에서 `onWorshipLiveModalClosed()`가 불려 180ms 뒤 성경일독 팝업을 이어서 띄웁니다.
+    4. 페이지를 열어 둔 채 60초 감시(`checkWorshipLiveSlot`)·30초 폴링으로 라이브가 나중에 뜨면 `showWorshipLive()`가 `handleDailyBibleBeforeWorshipLive()`로 열려 있던 성경일독 팝업을 잠시 닫고(`dailyBibleReopenAfterLive` — 사용자가 닫은 것으로 기록하지 않음) 라이브 팝업을 띄웁니다. 그 라이브 팝업을 닫으면 `onWorshipLiveModalClosed()`가 `force: true`로 성경일독 팝업을 다시 띄웁니다. 두 모달은 동시에 열지 않습니다.
+  - **자정·기간 만료**: 30초 간격 `checkDailyBibleDayChange()`(탭이 보일 때만)가 KST 날짜가 바뀌면 탭 카드·팝업 내용을 새 날짜로 바꾸고 새 날짜 팝업을 한 번 띄웁니다. 2027-12-31 24:00(KST)이 지나면 열려 있는 팝업을 닫습니다. `visibilitychange`로 돌아올 때도 확인합니다.
+- **주의**: `maybeShowDailyBible()`은 다른 모달이 이미 열려 있으면(`.fixed.inset-0.z-50`) 겹치지 않게 띄우지 않습니다. `worshipLiveInitPromise`는 `initWorshipLive()`가 채우는 전역 `let`입니다.
+
+---
+
 ## 7. 절대 지켜야 할 규칙 (보안·개인정보·연동)
 
 ### 7-1. 이 저장소는 **공개(Public)** 입니다
@@ -741,7 +774,9 @@ curl -sI https://durannochurch.com/AI_GUIDE.md | head -3
 - [ ] 아래로 스크롤하면 상단 헤더가 숨고, 위로 스크롤·최상단이면 다시 보인다 (전체메뉴·모달 열림 중에는 숨지 않는다)
 - [ ] 헤더 로고에 흰 네모 배경이 없고, 다크모드에서도 흰 화면(라이트 모드)으로 보인다
 - [ ] 예배·설교: 설교 제목·본문·3대 대지·예배별 말씀 카드가 새 주보와 일치한다
-- [ ] 소식·나눔 6개 탭: 교회 소식 / 봉사자 / 릴레이 기도 / 동아리 / 가족 사업장 / 행사 사진이 모두 보인다
+- [ ] 소식·나눔 7개 탭: 교회 소식 / 봉사자 / 릴레이 기도 / 동아리 / 가족 사업장 / 행사 사진 / 2027 두란노 성경읽기가 모두 보인다
+- [ ] 2027 두란노 성경읽기 탭: 오늘 진행 카드(N일차/365일·구간·오늘의 말씀·진행률)와 통독표 4장이 보이고, 이미지를 누르면 크게 보기(휠·핀치 줌)가 열린다
+- [ ] 매일 팝업: 2027-01-01~12-31(KST)에 하루 1회 '오늘의 묵상 말씀'이 뜨고, 예배 시간대에 라이브가 있으면 라이브 팝업을 닫은 뒤에 이어서 뜨며, `오늘 하루 보지 않기` 후에는 그 날 다시 뜨지 않는다
 - [ ] 행사 사진: 새 앨범이 **맨 앞**에 오고, 썸네일 클릭 → 라이트박스 → 좌우 넘기기/닫기가 된다
 - [ ] 모바일에서 사진을 좌우로 밀어(스와이프) 이전·다음 사진으로 넘어가고, 세로로 그은 손가락에는 넘어가지 않는다
 - [ ] 사진 크게 보기에서 마우스 휠·핀치로 확대(1.0x~4.0x)되고, 확대 상태에서 드래그로 이동하며, `−`/`+`/`초기화`·더블클릭 1x↔2x·Escape 리셋이 동작한다
